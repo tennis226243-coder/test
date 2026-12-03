@@ -72,3 +72,11 @@ test('同じ日に2回実行しても二重に数えない（Review Focus 5）',
   expect(a1.byHorizon['1d'].n).toBe(6);
   expect(a2.byHorizon['1d'].n).toBe(a1.byHorizon['1d'].n);
 });
+test('取得できず前回もない銘柄は missing に記録する', async () => {
+  const latest = await runDaily({ now, yf: fakeYf(histories, ['IONQ']), fetch: okFetch, sleep, store: memStore(), config });
+  expect(latest.missing).toEqual([{ symbol: 'IONQ', name: 'IonQ', kind: 'stock' }]);
+});
+test('全部取れれば missing は空', async () => {
+  const latest = await runDaily({ now, yf: fakeYf(histories), fetch: okFetch, sleep, store: memStore(), config });
+  expect(latest.missing).toEqual([]);
+});

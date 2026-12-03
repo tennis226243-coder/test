@@ -32,9 +32,11 @@ export async function runDaily({ now, yf, fetch, sleep, store, config }) {
   const prevAsset = (s) => prev?.assets?.find((a) => a.symbol === s);
   const prevIndicator = (s) => prev?.indicators?.find((a) => a.symbol === s);
   const assets = [];
+  const missing = [];
   for (const d of defs) {
     if (prices.ok[d.symbol]) assets.push(buildAsset(d, d.kind, prices.ok[d.symbol]));
     else if (prevAsset(d.symbol)) assets.push({ ...prevAsset(d.symbol), stale: true });
+    else missing.push({ symbol: d.symbol, name: d.name, kind: d.kind });
   }
   const indicators = [];
   for (const d of watchlist.indicators) {
@@ -55,6 +57,7 @@ export async function runDaily({ now, yf, fetch, sleep, store, config }) {
     date,
     newsAvailable: analysis.newsAvailable,
     failedQueries: failed,
+    missing,
     topics: analysis.topics,
     indicators,
     assets: finalAssets,

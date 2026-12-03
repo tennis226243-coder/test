@@ -1,4 +1,5 @@
 // data/*.json を読み込んで表示する（計算は GitHub Actions 側で済んでいる）
+import { initManager } from './manage.js';
 
 const HORIZONS = [['1d', '翌日'], ['1w', '1週間'], ['1m', '1か月']];
 const ARROW = { up: '▲', down: '▼', flat: '▶' };
@@ -47,6 +48,7 @@ function renderNotice(latest) {
   if (latest.reanalyzed) msgs.push('再分析の結果（保存されていません）');
   if (!latest.newsAvailable) msgs.push('ニュースの分析なし：ニュースを取得・判定できなかったため、計算式だけで予測しています。');
   if (latest.assets?.some((a) => a.stale)) msgs.push('⚠️ 一部の銘柄は株価を取得できず、前回のデータを表示しています。');
+  if (latest.missing?.length) msgs.push(`⚠️ 株価を取得できなかった銘柄: ${latest.missing.map((m) => `${m.name}（${m.symbol}）`).join('、')}。銘柄コードを確認してください。`);
   const n = $('notice') ?? document.querySelector('[data-testid=notice]');
   n.replaceChildren(...msgs.map((m) => el('div', { text: m })));
   n.hidden = msgs.length === 0;
@@ -250,10 +252,12 @@ async function main() {
   } catch (e) {
     console.error(e);
     showError();
+    initManager($('manage'), { latest: null });
     return;
   }
   const accuracy = await getJson('data/accuracy.json').catch(() => null);
   render(latest, accuracy);
+  initManager($('manage'), { latest });
 }
 
 main();
