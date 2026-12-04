@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-03T21:25:14.435Z",
+ "updatedAt": "2026-12-04T10:58:19.790Z",
  "byHorizon": {
   "1d": {
    "n": 118,
@@ -8,16 +8,16 @@
    "inRangeRate": 0.6610169491525424
   },
   "1w": {
-   "n": 100,
+   "n": 104,
    "hits": 31,
-   "hitRate": 0.31,
-   "inRangeRate": 0.59
+   "hitRate": 0.2980769230769231,
+   "inRangeRate": 0.5865384615384616
   },
   "1m": {
-   "n": 12,
-   "hits": 4,
-   "hitRate": 0.3333333333333333,
-   "inRangeRate": 0.9166666666666666
+   "n": 16,
+   "hits": 5,
+   "hitRate": 0.3125,
+   "inRangeRate": 0.9375
   }
  },
  "bySymbol": {
@@ -29,16 +29,16 @@
     "inRangeRate": 0.6470588235294118
    },
    "1w": {
-    "n": 14,
+    "n": 16,
     "hits": 9,
-    "hitRate": 0.6428571428571429,
-    "inRangeRate": 0.7142857142857143
+    "hitRate": 0.5625,
+    "inRangeRate": 0.6875
    },
    "1m": {
-    "n": 0,
-    "hits": 0,
-    "hitRate": null,
-    "inRangeRate": null
+    "n": 2,
+    "hits": 1,
+    "hitRate": 0.5,
+    "inRangeRate": 1
    }
   },
   "1306.T": {
@@ -49,16 +49,16 @@
     "inRangeRate": 0.7058823529411765
    },
    "1w": {
-    "n": 14,
+    "n": 16,
     "hits": 6,
-    "hitRate": 0.42857142857142855,
-    "inRangeRate": 0.6428571428571429
+    "hitRate": 0.375,
+    "inRangeRate": 0.625
    },
    "1m": {
-    "n": 0,
+    "n": 2,
     "hits": 0,
-    "hitRate": null,
-    "inRangeRate": null
+    "hitRate": 0,
+    "inRangeRate": 1
    }
   },
   "^GSPC": {
@@ -299,6 +299,20 @@
   },
   {
    "date": "2026-11-28",
+   "symbol": "^N225",
+   "horizon": "1w",
+   "direction": "flat",
+   "expectedPct": -0.7363309180283913,
+   "rangePct": [
+    -6.454571090016025,
+    4.981909253959242
+   ],
+   "actualPct": 2.1011714935764703,
+   "hit": false,
+   "inRange": true
+  },
+  {
+   "date": "2026-11-28",
    "symbol": "1306.T",
    "horizon": "1d",
    "direction": "flat",
@@ -308,6 +322,20 @@
     2.186571580535113
    ],
    "actualPct": 1.6193323614440036,
+   "hit": false,
+   "inRange": true
+  },
+  {
+   "date": "2026-11-28",
+   "symbol": "1306.T",
+   "horizon": "1w",
+   "direction": "flat",
+   "expectedPct": -0.6648201568304477,
+   "rangePct": [
+    -5.609760855039144,
+    4.280120541378248
+   ],
+   "actualPct": 2.4414595066172717,
    "hit": false,
    "inRange": true
   },
@@ -495,6 +523,20 @@
   },
   {
    "date": "2026-11-26",
+   "symbol": "^N225",
+   "horizon": "1w",
+   "direction": "down",
+   "expectedPct": -1.04442004766754,
+   "rangePct": [
+    -6.717124306115343,
+    4.628284210780263
+   ],
+   "actualPct": 6.454933032573029,
+   "hit": false,
+   "inRange": false
+  },
+  {
+   "date": "2026-11-26",
    "symbol": "1306.T",
    "horizon": "1d",
    "direction": "flat",
@@ -506,6 +548,20 @@
    "actualPct": 1.1083108051597845,
    "hit": false,
    "inRange": true
+  },
+  {
+   "date": "2026-11-26",
+   "symbol": "1306.T",
+   "horizon": "1w",
+   "direction": "down",
+   "expectedPct": -0.9056320243054775,
+   "rangePct": [
+    -5.764588020049504,
+    3.9533239714385493
+   ],
+   "actualPct": 5.491180804274243,
+   "hit": false,
+   "inRange": false
   },
   {
    "date": "2026-11-25",
@@ -1484,62 +1540,6 @@
     3.9908044360967216
    ],
    "actualPct": -2.30197717647741,
-   "hit": false,
-   "inRange": true
-  },
-  {
-   "date": "2026-11-17",
-   "symbol": "^GSPC",
-   "horizon": "1d",
-   "direction": "flat",
-   "expectedPct": 0.05642409371659532,
-   "rangePct": [
-    -1.393102429435599,
-    1.5059506168687897
-   ],
-   "actualPct": -1.0255395026037006,
-   "hit": false,
-   "inRange": true
-  },
-  {
-   "date": "2026-11-17",
-   "symbol": "^GSPC",
-   "horizon": "1w",
-   "direction": "flat",
-   "expectedPct": -0.3424059715220135,
-   "rangePct": [
-    -3.5836458124792427,
-    2.898833869435216
-   ],
-   "actualPct": -2.4191700721619136,
-   "hit": false,
-   "inRange": true
-  },
-  {
-   "date": "2026-11-17",
-   "symbol": "^IXIC",
-   "horizon": "1d",
-   "direction": "flat",
-   "expectedPct": 0.05678076612872571,
-   "rangePct": [
-    -1.8994848607015333,
-    2.0130463929589846
-   ],
-   "actualPct": -0.7400193609114258,
-   "hit": false,
-   "inRange": true
-  },
-  {
-   "date": "2026-11-17",
-   "symbol": "^IXIC",
-   "horizon": "1w",
-   "direction": "flat",
-   "expectedPct": -0.6499584803575948,
-   "rangePct": [
-    -5.02430140399629,
-    3.724384443281101
-   ],
-   "actualPct": -1.7144080689801777,
    "hit": false,
    "inRange": true
   }
