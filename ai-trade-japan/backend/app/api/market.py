@@ -38,6 +38,19 @@ def health(ctx: AppContext = Depends(get_ctx)):
             "push": ctx.push.enabled, "auth_required": bool(ctx.cfg.access_token)}
 
 
+@router.get("/status")
+def status(ctx: AppContext = Depends(get_ctx), db: Session = Depends(get_db)):
+    """画面上部のデータ状態表示用（軽量）。"""
+    from sqlalchemy import func
+
+    from app.db.models import Notification
+    now = ctx.now()
+    unread = db.scalar(select(func.count(Notification.id)).where(Notification.read.is_(False)))
+    return {**status_dict(ctx, now), "unread": unread, "mode": get_settings(db).mode,
+            "last_scan": ctx.last_scan.isoformat() if ctx.last_scan else None,
+            "last_scan_error": ctx.last_scan_error}
+
+
 @router.get("/market/overview")
 def overview(ctx: AppContext = Depends(get_ctx), db: Session = Depends(get_db)):
     now = ctx.now()

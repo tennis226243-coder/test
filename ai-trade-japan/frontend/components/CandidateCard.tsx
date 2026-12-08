@@ -1,0 +1,76 @@
+"use client";
+import Link from "next/link";
+import { changeColor, compact, dirColor, dirLabel, labelClass, num, pct } from "@/lib/format";
+import type { CandidateSummary } from "@/lib/types";
+
+export function ScoreBadge({ score }: { score: number }) {
+  return (
+    <div className="grid h-12 w-12 shrink-0 place-items-center rounded-full border-2 border-gold/60 bg-navy-900">
+      <span className="text-lg font-extrabold tabular-nums text-gold">{score}</span>
+    </div>
+  );
+}
+
+export function CandidateCard({ c, showPlan = true }: { c: CandidateSummary; showPlan?: boolean }) {
+  return (
+    <Link
+      href={`/analysis/${c.code}`}
+      data-testid="candidate"
+      data-code={c.code}
+      className="block rounded-2xl border border-navy-600/70 bg-navy-800/80 p-4 active:bg-navy-700"
+    >
+      <div className="flex items-start gap-3">
+        {c.rank !== null && <span className="mt-1 w-5 text-center text-sm font-bold text-ink-faint">{c.rank}</span>}
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className={`rounded-md border px-1.5 py-0.5 text-[11px] font-bold ${labelClass(c.label)}`}>{c.label}</span>
+            <span className={`text-sm font-extrabold ${dirColor(c.direction)}`}>{dirLabel(c.direction)}</span>
+            <span className="text-[11px] text-ink-faint">{c.market}</span>
+          </div>
+          <p className="mt-1 truncate font-bold">
+            {c.name} <span className="text-xs font-normal text-ink-muted">{c.code}</span>
+          </p>
+          <p className="text-sm tabular-nums">
+            {num(c.price)}円{" "}
+            <span className={changeColor(c.change)}>
+              {c.change > 0 ? "+" : ""}
+              {num(c.change)}（{pct(c.change_pct)}）
+            </span>
+          </p>
+          <p className="text-[11px] text-ink-muted">
+            出来高 {compact(c.volume)}株・売買代金 {compact(c.turnover)}円
+          </p>
+        </div>
+        <ScoreBadge score={c.score} />
+      </div>
+      {showPlan && (
+        <div className="mt-3 grid grid-cols-3 gap-2 rounded-xl bg-navy-900/70 p-2 text-center text-xs tabular-nums">
+          <div>
+            <p className="text-ink-muted">エントリー</p>
+            <p className="font-semibold">
+              {num(c.entry_low)}〜{num(c.entry_high)}
+            </p>
+          </div>
+          <div>
+            <p className="text-ink-muted">利確</p>
+            <p className="font-semibold text-buy">{num(c.take_profit)}</p>
+          </div>
+          <div>
+            <p className="text-ink-muted">損切</p>
+            <p className="font-semibold text-sell">{num(c.stop_loss)}</p>
+          </div>
+        </div>
+      )}
+      {c.reasons.length > 0 && (
+        <ul className="mt-2 space-y-0.5 text-xs text-ink-muted">
+          {c.reasons.slice(0, 2).map((r) => (
+            <li key={r}>・{r}</li>
+          ))}
+        </ul>
+      )}
+      {c.failed_gates.length > 0 && c.label === "様子見" && (
+        <p className="mt-2 text-[11px] text-warn">未達：{c.failed_gates.slice(0, 3).join("／")}</p>
+      )}
+    </Link>
+  );
+}

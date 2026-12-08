@@ -1,0 +1,224 @@
+"use client";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { useApp } from "@/components/AppContext";
+import { Button, Card, ErrorBox, Loading, Section } from "@/components/ui";
+import { ApiError, api, getToken, post, put, setToken } from "@/lib/api";
+import type { Health, NotifySettings, Settings } from "@/lib/types";
+import { useApi } from "@/lib/useApi";
+
+type NumKey = Exclude<keyof Settings, "mode" | "notify">;
+
+const FIELDS: { key: NumKey; label: string; step: string; hint?: string }[] = [
+  { key: "capital", label: "資金（円）", step: "10000" },
+  { key: "max_loss_per_trade_pct", label: "1回の最大損失（資金の%）", step: "0.1" },
+  { key: "daily_max_loss_pct", label: "1日の最大損失（資金の%）", step: "0.1" },
+  { key: "max_positions", label: "最大同時保有数", step: "1" },
+  { key: "max_consecutive_losses", label: "連敗で停止する回数", step: "1" },
+  { key: "min_rr", label: "必要なリスクリワード（1:x）", step: "0.1" },
+  { key: "fee_per_order_yen", label: "手数料（片道・定額円）", step: "1" },
+  { key: "fee_rate_pct", label: "手数料（片道・約定代金の%）", step: "0.001" },
+  { key: "slippage_ticks", label: "スリッページ（片道・呼値の数）", step: "1" },
+  { key: "min_avg_turnover_yen", label: "流動性の下限（20日平均売買代金・円）", step: "10000000" },
+  { key: "max_spread_ticks", label: "許容スプレッド（呼値の数）", step: "1" },
+  { key: "cautious_strong", label: "慎重：強い候補の点数", step: "1" },
+  { key: "cautious_candidate", label: "慎重：候補の点数", step: "1" },
+  { key: "aggressive_strong", label: "積極：強い候補の点数", step: "1" },
+  { key: "aggressive_candidate", label: "積極：候補の点数", step: "1" },
+  { key: "min_volume_ratio_cautious", label: "慎重：必要な出来高倍率", step: "0.1" },
+  { key: "volume_surge_ratio", label: "出来高急増とみなす倍率", step: "0.5" },
+  { key: "spike_pct", label: "急騰・急落とみなす5分間の変化（%）", step: "0.5" },
+];
+
+const NOTIFY: { key: keyof NotifySettings; label: string }[] = [
+  { key: "new_candidate", label: "新しい買い・売り候補" },
+  { key: "entry_ready", label: "エントリー条件の成立" },
+  { key: "take_profit", label: "利確価格への到達" },
+  { key: "stop_loss", label: "損切価格への到達" },
+  { key: "volume_surge", label: "出来高急増" },
+  { key: "price_spike", label: "急騰・急落" },
+  { key: "signal_invalidated", label: "シグナルの無効化" },
+];
+
+function b64ToBuffer(b64: string): ArrayBuffer {
+  const pad = "=".repeat((4 - (b64.length % 4)) % 4);
+  const raw = atob((b64 + pad).replace(/-/g, "+").replace(/_/g, "/"));
+  const buf = new ArrayBuffer(raw.length);
+  const view = new Uint8Array(buf);
+  for (let i = 0; i < raw.length; i++) view[i] = raw.charCodeAt(i);
+  return buf;
+}
+
+export default function SettingsPage() {
+  const { toast, refreshStatus } = useApp();
+  const { data, error, reload } = useApi<Settings>("/settings");
+  const health = useApi<Health>("/health");
+  const [form, setForm] = useState<Record<string, string>>({});
+  const [notify, setNotify] = useState<NotifySettings | null>(null);
+  const [token, setTok] = useState("");
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    if (!data) return;
+    setForm(Object.fromEntries(FIELDS.map((f) => [f.key, String(data[f.key])])));
+    setNotify(data.notify);
+  }, [data]);
+
+  useEffect(() => setTok(getToken()), []);
+
+  async function save() {
+    const patch: Record<string, unknown> = {};
+    for (const f of FIELDS) {
+      const v = Number(form[f.key]);
+      if (!Number.isFinite(v)) return toast(`${f.label} を数値で入力してください`, "error");
+      patch[f.key] = v;
+    }
+    patch.notify = notify;
+    setSaving(true);
+    try {
+      await put<Settings>("/settings", patch);
+      toast("設定を保存しました");
+      await reload();
+      await refreshStatus();
+    } catch (e) {
+      toast(e instanceof ApiError ? e.message : "保存できませんでした", "error");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function enablePush() {
+    try {
+      const key = await api<{ enabled: boolean; public_key: string | null }>("/push/public-key");
+      if (!key.enabled || !key.public_key) return toast("サーバーに Web Push の鍵が設定されていません", "error");
+      if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
+        return toast("この端末・ブラウザはプッシュ通知に対応していません（iPhone はホーム画面に追加してから）", "error");
+      }
+      const perm = await Notification.requestPermission();
+      if (perm !== "granted") return toast("通知が許可されませんでした", "error");
+      const reg = await navigator.serviceWorker.register("/sw.js");
+      await navigator.serviceWorker.ready;
+      const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBuffer(key.public_key) });
+      const json = sub.toJSON();
+      await post("/push/subscribe", { endpoint: json.endpoint, keys: json.keys });
+      toast("プッシュ通知を有効にしました");
+    } catch (e) {
+      toast(e instanceof ApiError ? e.message : "プッシュ通知を有効にできませんでした", "error");
+    }
+  }
+
+  async function testPush() {
+    try {
+      const r = await post<{ sent: number }>("/push/test");
+      toast(r.sent ? "テスト通知を送りました" : "送信先の端末が登録されていません");
+    } catch (e) {
+      toast(e instanceof ApiError ? e.message : "送信できませんでした", "error");
+    }
+  }
+
+  return (
+    <div data-testid="page-settings">
+      <h1 className="text-lg font-extrabold">設定</h1>
+      <div className="mt-3 grid grid-cols-2 gap-3">
+        <Link href="/backtest" data-testid="link-backtest" className="grid min-h-[56px] place-items-center rounded-2xl border border-navy-600 bg-navy-800 text-sm font-bold">
+          バックテスト
+        </Link>
+        <Link href="/notifications" className="grid min-h-[56px] place-items-center rounded-2xl border border-navy-600 bg-navy-800 text-sm font-bold">
+          通知一覧
+        </Link>
+      </div>
+
+      {health.data && (
+        <Card className="mt-3 text-xs text-ink-muted" testId="health">
+          <p>株価データ：{health.data.provider === "sample" ? "サンプル（実際の株価ではありません）" : health.data.provider}</p>
+          <p>AI の解説（LLM）：{health.data.llm ? "利用可能" : "未設定（定型文で表示）"}</p>
+          <p>プッシュ通知：{health.data.push ? "サーバー設定済み" : "未設定（アプリ内の通知一覧のみ）"}</p>
+          <p>合言葉：{health.data.auth_required ? "必要" : "不要（サーバーで未設定）"}</p>
+        </Card>
+      )}
+
+      <Section title="合言葉（アクセス用トークン）">
+        <Card>
+          <p className="mb-2 text-xs text-ink-muted">サーバーに APP_ACCESS_TOKEN を設定した場合に入力します。この端末にだけ保存されます。</p>
+          <div className="flex gap-2">
+            <input
+              type="password"
+              value={token}
+              onChange={(e) => setTok(e.target.value)}
+              aria-label="合言葉"
+              data-testid="token-input"
+              autoComplete="off"
+              className="min-h-[48px] flex-1 rounded-xl border border-navy-500 bg-navy-900 px-3"
+            />
+            <Button
+              variant="ghost"
+              testId="token-save"
+              onClick={() => {
+                setToken(token.trim());
+                toast(token.trim() ? "合言葉を保存しました" : "合言葉を消去しました");
+              }}
+            >
+              保存
+            </Button>
+          </div>
+        </Card>
+      </Section>
+
+      {error && <ErrorBox message={error} onRetry={reload} />}
+      {!data && !error && <Loading />}
+      {data && notify && (
+        <>
+          <Section title="資金管理・判定">
+            <Card>
+              <div className="grid grid-cols-1 gap-3">
+                {FIELDS.map((f) => (
+                  <label key={f.key} className="text-xs text-ink-muted">
+                    {f.label}
+                    <input
+                      type="number"
+                      inputMode="decimal"
+                      step={f.step}
+                      value={form[f.key] ?? ""}
+                      onChange={(e) => setForm((s) => ({ ...s, [f.key]: e.target.value }))}
+                      data-testid={`setting-${f.key}`}
+                      className="mt-1 min-h-[48px] w-full rounded-xl border border-navy-500 bg-navy-900 px-3 tabular-nums text-ink"
+                    />
+                  </label>
+                ))}
+              </div>
+            </Card>
+          </Section>
+          <Section title="通知する出来事">
+            <Card>
+              <ul className="space-y-1">
+                {NOTIFY.map((n) => (
+                  <li key={n.key}>
+                    <label className="flex min-h-[44px] items-center justify-between text-sm">
+                      {n.label}
+                      <input
+                        type="checkbox"
+                        checked={notify[n.key]}
+                        onChange={(e) => setNotify({ ...notify, [n.key]: e.target.checked })}
+                        data-testid={`notify-${n.key}`}
+                        className="h-5 w-5 accent-[#d6b25e]"
+                      />
+                    </label>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-3 grid grid-cols-2 gap-2">
+                <Button variant="ghost" onClick={enablePush} testId="push-enable">プッシュ通知を有効化</Button>
+                <Button variant="ghost" onClick={testPush} testId="push-test">テスト送信</Button>
+              </div>
+            </Card>
+          </Section>
+          <div className="sticky bottom-[calc(72px+env(safe-area-inset-bottom))] mt-4">
+            <Button onClick={save} disabled={saving} className="w-full shadow-xl" testId="settings-save">
+              {saving ? "保存中…" : "設定を保存"}
+            </Button>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}

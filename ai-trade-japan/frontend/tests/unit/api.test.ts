@@ -1,0 +1,53 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { ApiError, api, post, setToken } from "@/lib/api";
+
+function mockFetch(status: number, body: string) {
+  const fn = vi.fn(async (_url: string, _init?: RequestInit) => new Response(status === 204 ? null : body, { status }));
+  vi.stubGlobal("fetch", fn);
+  return fn;
+}
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  setToken("");
+});
+
+describe("api", () => {
+  it("成功時は JSON を返し /api を前置する", async () => {
+    const f = mockFetch(200, '{"ok":true}');
+    await expect(api<{ ok: boolean }>("/health")).resolves.toEqual({ ok: true });
+    expect(f.mock.calls[0]?.[0]).toBe("/api/health");
+  });
+  it("サーバーの detail を日本語メッセージとして使う", async () => {
+    mockFetch(404, '{"detail":"銘柄が見つかりません"}');
+    await expect(api("/stocks/0000")).rejects.toMatchObject({ status: 404, message: "銘柄が見つかりません" });
+  });
+  it("detail が無い場合はステータス別の文言", async () => {
+    mockFetch(401, "");
+    await expect(api("/x")).rejects.toMatchObject({ message: expect.stringContaining("合言葉") });
+    mockFetch(503, "<html>");
+    await expect(api("/x")).rejects.toMatchObject({ status: 503, message: expect.stringContaining("株価データ") });
+  });
+  it("接続失敗は ApiError(0)", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => { throw new TypeError("failed"); }));
+    const err = await api("/x").catch((e: unknown) => e);
+    expect(err).toBeInstanceOf(ApiError);
+    expect((err as ApiError).status).toBe(0);
+  });
+  it("壊れた JSON の成功応答はエラー", async () => {
+    mockFetch(200, "not json");
+    await expect(api("/x")).rejects.toMatchObject({ message: "サーバーの応答を読み取れません" });
+  });
+  it("204 は undefined", async () => {
+    mockFetch(204, "");
+    await expect(api("/x")).resolves.toBeUndefined();
+  });
+  it("トークンと Content-Type を付ける", async () => {
+    setToken("secret");
+    const f = mockFetch(200, "{}");
+    await post("/trades", { a: 1 });
+    const h = new Headers(f.mock.calls[0]?.[1]?.headers);
+    expect(h.get("Authorization")).toBe("Bearer secret");
+    expect(h.get("Content-Type")).toBe("application/json");
+  });
+});

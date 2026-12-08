@@ -8,6 +8,8 @@ from tests.conftest import make_ctx
 
 def test_health_and_overview(client):
     assert client.get("/api/health").json()["provider"] == "sample"
+    st = client.get("/api/status").json()
+    assert st["state"] == "sample" and st["unread"] == 0 and st["mode"] == "cautious"
     o = client.get("/api/market/overview").json()
     assert o["status"]["state"] == "sample" and o["status"]["as_of"]
     assert [i["code"] for i in o["indices"]] == ["N225", "TOPIX"]

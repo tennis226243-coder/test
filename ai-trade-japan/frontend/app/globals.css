@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+html,
+body {
+  background: #05070d;
+  color: #e8edf6;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  background-image: radial-gradient(1200px 500px at 50% -200px, #12203f 0%, #05070d 70%);
+  background-attachment: fixed;
+}
+input,
+select,
+textarea {
+  font-size: 16px; /* iPhone で入力時に拡大されないように */
+}
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

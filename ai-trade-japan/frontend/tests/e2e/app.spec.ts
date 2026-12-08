@@ -1,0 +1,140 @@
+import { expect, test, type Page } from "@playwright/test";
+
+async function toast(page: Page, text: string | RegExp) {
+  await expect(page.getByTestId("toast").filter({ hasText: text })).toBeVisible();
+}
+
+test.describe.configure({ mode: "serial" });
+
+test("ホーム：相場概況と下部タブの移動", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByTestId("page-home")).toBeVisible();
+  await expect(page.getByTestId("data-status")).toContainText("サンプル");
+  await expect(page.getByTestId("indices")).toContainText("TOPIX");
+  for (const [tab, pageId] of [
+    ["screening", "page-screening"],
+    ["analysis", "page-analysis"],
+    ["watchlist", "page-watchlist"],
+    ["portfolio", "page-portfolio"],
+    ["home", "page-home"],
+  ] as const) {
+    await page.getByTestId(`tab-${tab}`).click();
+    await expect(page.getByTestId(pageId)).toBeVisible();
+  }
+  await page.getByTestId("nav-settings").click();
+  await expect(page.getByTestId("page-settings")).toBeVisible();
+  await page.getByTestId("nav-notifications").click();
+  await expect(page.getByTestId("page-notifications")).toBeVisible();
+});
+
+test("モード切替と銘柄選定 → 売買分析 → AI解説", async ({ page }) => {
+  await page.goto("/screening");
+  await page.getByTestId("mode-aggressive").click();
+  await expect(page.getByTestId("mode-aggressive")).toHaveAttribute("aria-checked", "true");
+  await toast(page, /積極/);
+  const first = page.getByTestId("candidate").first();
+  await expect(first).toBeVisible();
+  await first.click();
+  await expect(page.getByTestId("page-analysis-detail")).toBeVisible();
+  await expect(page.getByTestId("plan-entry")).toContainText("〜");
+  await expect(page.getByTestId("gates")).toBeVisible();
+  await expect(page.getByTestId("price-chart")).toBeVisible();
+  await page.getByTestId("tf-15m").click();
+  await page.getByTestId("explain").click();
+  await expect(page.getByTestId("explanation-summary")).not.toBeEmpty();
+  await expect(page.getByTestId("explanation")).toContainText("定型文");
+});
+
+test("銘柄コード入力と存在しない銘柄のエラー表示", async ({ page }) => {
+  await page.goto("/analysis");
+  await expect(page.getByTestId("code-go")).toBeDisabled();
+  await page.getByTestId("code-input").fill("7203");
+  await page.getByTestId("code-go").click();
+  await expect(page.getByTestId("stock-name")).toHaveText("トヨタ自動車");
+  await page.goto("/analysis/0000");
+  await expect(page.getByTestId("error")).toContainText("銘柄が見つかりません");
+});
+
+test("取引を記録 → 保有中 → 決済 → 履歴と損益", async ({ page }) => {
+  await page.goto("/analysis/7203");
+  await page.getByTestId("open-trade-form").click();
+  await page.getByTestId("trade-dir-buy").click();
+  await page.getByTestId("trade-price").fill("2850");
+  await page.getByTestId("trade-shares").fill("100");
+  await page.getByTestId("trade-submit").click();
+  await expect(page).toHaveURL(/\/portfolio$/);
+  const open = page.getByTestId("open-trade");
+  await expect(open).toHaveCount(1);
+  await open.getByTestId("open-close-form").click();
+  await page.getByTestId("close-price").fill("2900");
+  await page.getByTestId("close-submit").click();
+  await expect(page.getByTestId("closed-trade")).toHaveCount(1);
+  await expect(page.getByTestId("open-trade")).toHaveCount(0);
+  // (2900-2850)*100 = 5,000円 から手数料を引いた値（プラス）
+  await expect(page.getByTestId("realized-total")).toContainText("+");
+  await expect(page.getByTestId("win-rate")).toContainText("100");
+  await page.getByTestId("run-review").click();
+  await expect(page.getByTestId("review-narrative").first()).not.toBeEmpty();
+});
+
+test("ウォッチリストの追加と削除", async ({ page }) => {
+  await page.goto("/watchlist");
+  await page.getByTestId("watch-search").fill("ソニー");
+  await page.getByTestId("watch-search-go").click();
+  await page.getByTestId("watch-add-6758").click();
+  const item = page.locator('[data-testid="watch-item"][data-code="6758"]');
+  await expect(item).toBeVisible();
+  page.once("dialog", (d) => void d.accept());
+  await item.getByTestId("watch-remove").click();
+  await expect(item).toHaveCount(0);
+});
+
+test("設定の保存と入力チェック", async ({ page }) => {
+  await page.goto("/settings");
+  await expect(page.getByTestId("health")).toContainText("サンプル");
+  const capital = page.getByTestId("setting-capital");
+  await expect(capital).not.toHaveValue("");
+  await capital.fill("2000000");
+  await page.getByTestId("notify-volume_surge").uncheck();
+  await page.getByTestId("settings-save").click();
+  await toast(page, "設定を保存しました");
+  await page.reload();
+  await expect(page.getByTestId("setting-capital")).toHaveValue("2000000");
+  await expect(page.getByTestId("notify-volume_surge")).not.toBeChecked();
+  // サーバー側の検証エラーが日本語で表示される
+  await page.getByTestId("setting-max_loss_per_trade_pct").fill("50");
+  await page.getByTestId("settings-save").click();
+  await expect(page.getByTestId("toast").last()).not.toContainText("保存しました");
+});
+
+test("バックテストの実行と結果表示", async ({ page }) => {
+  await page.goto("/settings");
+  await page.getByTestId("link-backtest").click();
+  await expect(page.getByTestId("page-backtest")).toBeVisible();
+  await page.getByTestId("bt-mode-aggressive").click();
+  await page.getByTestId("bt-days").selectOption("3");
+  await page.getByTestId("bt-run").click();
+  await expect(page.getByTestId("bt-result")).toBeVisible({ timeout: 45_000 });
+  await expect(page.getByTestId("bt-trades")).not.toBeEmpty();
+});
+
+test("走査で通知が作られ、既読にできる", async ({ page }) => {
+  await page.goto("/screening");
+  await page.getByTestId("scan").click();
+  await toast(page, /走査しました|新しい通知/);
+  await page.goto("/notifications");
+  const notices = page.getByTestId("notice");
+  if ((await notices.count()) > 0) {
+    await page.getByTestId("read-all").click();
+    await expect(page.getByTestId("read-all")).toBeDisabled();
+  } else {
+    await expect(page.getByTestId("page-notifications")).toContainText("通知");
+  }
+});
+
+test("存在しないページ", async ({ page }) => {
+  await page.goto("/no-such-page");
+  await expect(page.getByText("ページが見つかりません")).toBeVisible();
+  await page.getByRole("link", { name: "ホームへ戻る" }).click();
+  await expect(page.getByTestId("page-home")).toBeVisible();
+});

@@ -1,0 +1,404 @@
+// バックエンド API の応答の型
+
+export type Mode = "cautious" | "aggressive";
+export type Direction = "buy" | "sell";
+export type Label = "強い候補" | "候補" | "様子見";
+export type DataState = "realtime" | "delayed" | "sample" | "error";
+export type Timeframe = "1m" | "3m" | "5m" | "15m" | "30m" | "1d";
+
+export interface DataStatus {
+  state: DataState;
+  as_of: string | null;
+  provider: string;
+  message: string;
+  phase: "pre" | "open" | "lunch" | "closed";
+  now: string;
+}
+
+export interface RiskStatus {
+  allow_new: boolean;
+  reasons: string[];
+  daily_pnl: number;
+  daily_loss_limit: number;
+  remaining_loss_budget: number;
+  open_positions: number;
+  consecutive_losses: number;
+  capital_in_use: number;
+  capital_available: number;
+}
+
+export interface CandidateSummary {
+  rank: number | null;
+  code: string;
+  name: string;
+  market: string;
+  price: number;
+  change: number;
+  change_pct: number;
+  volume: number;
+  turnover: number;
+  score: number;
+  label: Label;
+  direction: Direction;
+  entry_low: number;
+  entry_high: number;
+  take_profit: number;
+  stop_loss: number;
+  shares: number;
+  rr: number | null;
+  reasons: string[];
+  triggers: string[];
+  failed_gates: string[];
+  as_of: string;
+}
+
+export interface IndexQuote {
+  code: string;
+  name: string;
+  price: number | null;
+  change: number | null;
+  change_pct: number | null;
+  spark: number[];
+  as_of: string | null;
+  error: string | null;
+}
+
+export interface Mover {
+  code: string;
+  name: string;
+  price: number;
+  change_pct: number;
+}
+
+export interface Overview {
+  status: DataStatus;
+  session: string;
+  mode: Mode;
+  indices: IndexQuote[];
+  breadth: { advancers: number; decliners: number; unchanged: number; universe: number };
+  gainers: Mover[];
+  losers: Mover[];
+  signals: CandidateSummary[];
+  featured: CandidateSummary[];
+  risk: RiskStatus;
+}
+
+export interface Screening {
+  as_of: string | null;
+  mode: Mode;
+  candidates: CandidateSummary[];
+  watch: CandidateSummary[];
+  excluded: Record<string, number>;
+  scanned: number;
+  status: DataStatus;
+  risk: RiskStatus;
+  thresholds: { strong: number; candidate: number };
+}
+
+export interface Gate {
+  key: string;
+  label: string;
+  passed: boolean;
+}
+
+export interface Component {
+  key: string;
+  name: string;
+  score: number;
+  max: number;
+}
+
+export interface Plan {
+  direction: Direction;
+  entry: number;
+  entry_low: number;
+  entry_high: number;
+  stop_loss: number;
+  take_profit: number;
+  risk_per_share: number;
+  reward_per_share: number;
+  rr_gross: number;
+  rr_net: number | null;
+  shares: number;
+  capital_needed: number;
+  expected_profit: number;
+  expected_loss: number;
+  costs: number;
+  tp_basis: string;
+  sl_basis: string;
+  ok: boolean;
+  problems: string[];
+  notes: string[];
+}
+
+export interface SideAnalysis {
+  direction: Direction;
+  score: number;
+  components: Component[];
+  reasons: string[];
+  triggers: { key: string; name: string }[];
+  gates: Gate[];
+  label: Label;
+  plan: Plan;
+}
+
+export interface Features {
+  price: number;
+  prev_close: number;
+  change: number;
+  change_pct: number;
+  volume: number;
+  turnover: number;
+  vwap: number | null;
+  m5_rsi: number | null;
+  m5_atr: number | null;
+  m5_vol_ratio: number | null;
+  m5_macd_hist: number | null;
+  m15_sma5: number | null;
+  m15_sma25: number | null;
+  m15_sma75: number | null;
+  as_of: string;
+}
+
+export interface AnalysisBase {
+  code: string;
+  name: string;
+  market: string;
+  mode: Mode;
+  status: DataStatus;
+}
+
+export type Analysis =
+  | (AnalysisBase & { available: false; reason: string })
+  | (AnalysisBase & {
+      available: true;
+      shortable: boolean;
+      label: Label;
+      direction: Direction;
+      score: number;
+      features: Features;
+      best: SideAnalysis;
+      other: SideAnalysis;
+      blocked_by_risk: string[];
+      thresholds: { strong: number; candidate: number };
+      settings: { capital: number; min_rr: number; max_loss_per_trade_pct: number };
+    });
+
+export interface Explanation {
+  source: "llm" | "template";
+  as_of: string;
+  summary: string;
+  points: string[];
+  risks: string[];
+  note: string;
+}
+
+export interface ChartPoint {
+  time: number;
+  value: number;
+}
+
+export interface BarsResponse {
+  code: string;
+  tf: Timeframe;
+  status: DataStatus;
+  bars: { time: number; open: number; high: number; low: number; close: number; volume: number }[];
+  overlays: Partial<Record<"sma5" | "sma25" | "sma75" | "bb_upper" | "bb_lower" | "vwap", ChartPoint[]>>;
+  oscillators?: { rsi: ChartPoint[]; macd: ChartPoint[]; signal: ChartPoint[]; hist: ChartPoint[] };
+}
+
+export interface NotifySettings {
+  new_candidate: boolean;
+  entry_ready: boolean;
+  take_profit: boolean;
+  stop_loss: boolean;
+  volume_surge: boolean;
+  price_spike: boolean;
+  signal_invalidated: boolean;
+}
+
+export interface Settings {
+  mode: Mode;
+  capital: number;
+  max_loss_per_trade_pct: number;
+  daily_max_loss_pct: number;
+  max_positions: number;
+  max_consecutive_losses: number;
+  min_rr: number;
+  fee_per_order_yen: number;
+  fee_rate_pct: number;
+  slippage_ticks: number;
+  min_avg_turnover_yen: number;
+  max_spread_ticks: number;
+  cautious_strong: number;
+  cautious_candidate: number;
+  aggressive_strong: number;
+  aggressive_candidate: number;
+  min_volume_ratio_cautious: number;
+  volume_surge_ratio: number;
+  spike_pct: number;
+  max_candidates: number;
+  notify: NotifySettings;
+}
+
+export interface WatchItem {
+  code: string;
+  name: string;
+  note: string;
+  price: number | null;
+  change_pct: number | null;
+  label: Label | null;
+  direction: Direction | null;
+  score: number | null;
+  error: string | null;
+}
+
+export interface StockHit {
+  code: string;
+  name: string;
+  market: string;
+  shortable: boolean;
+}
+
+export interface Trade {
+  id: number;
+  code: string;
+  name: string;
+  direction: Direction;
+  mode: Mode;
+  signal_id: number | null;
+  entry_price: number;
+  exit_price: number | null;
+  shares: number;
+  fee: number;
+  opened_at: string;
+  closed_at: string | null;
+  planned_entry_low: number | null;
+  planned_entry_high: number | null;
+  planned_tp: number | null;
+  planned_sl: number | null;
+  exit_reason: "take_profit" | "stop_loss" | "manual" | null;
+  pnl: number | null;
+  note: string;
+  current_price: number | null;
+  unrealized: number | null;
+}
+
+export interface Portfolio {
+  capital: number;
+  equity: number;
+  realized_total: number;
+  today_realized: number;
+  unrealized: number;
+  trades_closed: number;
+  wins: number;
+  win_rate: number | null;
+  risk: RiskStatus;
+  as_of: string;
+}
+
+export interface Notice {
+  id: number;
+  type: string;
+  type_name: string;
+  code: string | null;
+  title: string;
+  body: string;
+  created_at: string;
+  read: boolean;
+}
+
+export interface Health {
+  ok: boolean;
+  provider: string;
+  llm: boolean;
+  push: boolean;
+  auth_required: boolean;
+}
+
+export interface BtMetrics {
+  trades: number;
+  wins: number;
+  losses: number;
+  win_rate: number;
+  total_pnl: number;
+  avg_win: number;
+  avg_loss: number;
+  profit_factor: number | null;
+  max_drawdown: number;
+  expectancy: number;
+  max_win_streak: number;
+  max_loss_streak: number;
+}
+
+export interface BtTrade {
+  day: string;
+  code: string;
+  name: string;
+  direction: Direction;
+  score: number;
+  triggers: string[];
+  entry_time: string;
+  entry: number;
+  exit_time: string;
+  exit: number;
+  shares: number;
+  reason: "take_profit" | "stop_loss" | "close";
+  pnl: number;
+  hold_minutes: number;
+}
+
+export interface BacktestRun {
+  id: number;
+  created_at: string;
+  status: "running" | "done" | "error";
+  params: { mode: Mode; days: number; codes: string[] | null; provider: string };
+  metrics: BtMetrics | null;
+  error: string | null;
+  result?: { mode: Mode; days: string[]; metrics: BtMetrics; trades: BtTrade[]; equity: { day: string; time: string; equity: number }[] } | null;
+}
+
+export interface GroupStat {
+  n: number;
+  win_rate: number;
+  pnl: number;
+  avg: number;
+}
+
+export interface ReviewStats {
+  n: number;
+  win_rate?: number;
+  total_pnl?: number;
+  by_mode?: Record<string, GroupStat>;
+  by_direction?: Record<string, GroupStat>;
+  by_trigger?: Record<string, GroupStat>;
+  by_hour?: Record<string, GroupStat>;
+  by_score?: Record<string, GroupStat>;
+  entry_accuracy?: number | null;
+  take_profit_rate?: number;
+  stop_loss_rate?: number;
+  avg_hold_win?: number | null;
+  avg_hold_loss?: number | null;
+  win_patterns?: string[];
+  loss_patterns?: string[];
+}
+
+export interface Proposal {
+  id: number;
+  key: string;
+  current_value: number;
+  proposed_value: number;
+  reason: string;
+  status: "pending" | "approved" | "rejected";
+}
+
+export interface Review {
+  id: number;
+  created_at: string;
+  period_from: string | null;
+  period_to: string | null;
+  stats: ReviewStats;
+  narrative: string;
+  narrative_source: "llm" | "template";
+  proposals: Proposal[];
+}
