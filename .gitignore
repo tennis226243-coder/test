@@ -3,3 +3,6 @@ _site/
 test-results/
 playwright-report/
 .superpowers/
+
+# Day Trader skill の作業フォルダ（個人の売買記録・設定）
+trader/
