@@ -1,0 +1,9 @@
+fastapi==0.165.2
+uvicorn==0.56.0
+sqlalchemy==2.1.10
+pydantic==2.14.4
+httpx==0.29.0
+numpy==2.5.5
+anthropic==2.18.0
+pywebpush==2.5.0
+psycopg[binary]==3.2.13
