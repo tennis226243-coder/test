@@ -46,10 +46,17 @@ class Analysis:
     best: SideAnalysis
     other: SideAnalysis
     blocked_by_risk: list[str] = field(default_factory=list)
+    data_state: str = "sample"  # realtime / delayed / sample / stale など（app.data.store.StockQuality）
+    blocked_by_data: list[str] = field(default_factory=list)
 
     @property
     def label(self) -> Label:
-        return "様子見" if self.blocked_by_risk else self.best.label
+        return "様子見" if self.blocked_by_risk or self.blocked_by_data else self.best.label
+
+    @property
+    def reference_only(self) -> bool:
+        """遅延データ：エントリー価格・条件成立を保証しない参考表示。"""
+        return self.data_state == "delayed"
 
     def to_dict(self) -> dict:
         return {
@@ -57,7 +64,8 @@ class Analysis:
             "shortable": self.features.shortable, "mode": self.mode, "label": self.label,
             "direction": self.best.direction, "score": self.best.score,
             "features": self.features.to_dict(), "best": self.best.to_dict(), "other": self.other.to_dict(),
-            "blocked_by_risk": self.blocked_by_risk,
+            "blocked_by_risk": self.blocked_by_risk, "blocked_by_data": self.blocked_by_data,
+            "data_state": self.data_state, "reference_only": self.reference_only,
         }
 
 
@@ -115,19 +123,34 @@ def summary(a: Analysis, rank: int | None) -> dict:
         "take_profit": b.plan.take_profit, "stop_loss": b.plan.stop_loss, "shares": b.plan.shares,
         "rr": b.plan.rr_net, "reasons": b.reasons[:4],
         "triggers": [TRIGGER_NAMES[t] for t in b.triggers],
-        "failed_gates": [g.label for g in b.gates if not g.passed] + a.blocked_by_risk,
-        "as_of": f.as_of.isoformat(),
+        "failed_gates": [g.label for g in b.gates if not g.passed] + a.blocked_by_risk + a.blocked_by_data,
+        "as_of": f.as_of.isoformat(), "data_state": a.data_state, "reference_only": a.reference_only,
     }
 
 
+# データ状態ごとの扱い（新規候補を出さない状態と、画面に出す除外理由）
+EXCLUDE_REASON = {
+    "error": "取得エラー", "invalid": "データ不整合", "stale": "データが古い", "daily": "日足のみ",
+    "insufficient": "データ不足", "none": "未取得",
+}
+
+
 def screen(provider: MarketDataProvider, settings: Settings, mode: Mode, now: datetime,
-           risk: RiskStatus | None = None) -> ScreeningResult:
+           risk: RiskStatus | None = None, qualities: dict | None = None) -> ScreeningResult:
+    """qualities（銘柄コード → StockQuality）が渡されたら、データ状態で判定の可否を決める。"""
     session = latest_session_date(now)
     excluded: Counter[str] = Counter()
     analyses: list[Analysis] = []
     as_of = None
     universe = provider.universe()
     for info in universe:
+        state = qualities[info.code].state if qualities and info.code in qualities else "sample"
+        if state in EXCLUDE_REASON:
+            excluded[EXCLUDE_REASON[state]] += 1
+            continue
+        if state == "delayed" and settings.delayed_policy == "exclude":
+            excluded["遅延データ"] += 1
+            continue
         f = load_features(provider, info, session, now)
         if f is None:
             excluded["データ不足"] += 1
@@ -136,7 +159,9 @@ def screen(provider: MarketDataProvider, settings: Settings, mode: Mode, now: da
             excluded["流動性不足"] += 1
             continue
         as_of = max(as_of, f.as_of) if as_of else f.as_of
-        analyses.append(analyze(f, settings, mode, risk))
+        a = analyze(f, settings, mode, risk)
+        a.data_state = state
+        analyses.append(a)
     ranked = sorted(analyses, key=lambda a: (_RANK[a.label], a.best.score), reverse=True)
     candidates = [a for a in ranked if a.label != "様子見"][: settings.max_candidates]
     watch = [a for a in ranked if a.label == "様子見"][:5]

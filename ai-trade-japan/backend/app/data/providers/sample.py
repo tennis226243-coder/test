@@ -16,7 +16,7 @@ from app.data.market import (
     JST, is_trading_day, latest_session_date, previous_trading_day, round_array_to_tick, round_to_tick,
     session_minutes, tick_size, trading_days_back,
 )
-from app.data.providers.base import Bar, DataStatus, MarketDataProvider, Quote
+from app.data.providers.base import Bar, Capabilities, DataStatus, MarketDataProvider, Quote
 from app.data.universe import SAMPLE_INDICES, SAMPLE_UNIVERSE, IndexInfo, StockInfo
 
 EPOCH = date(2025, 6, 2)
@@ -151,6 +151,13 @@ def _completed(bars: tuple[Bar, ...], now: datetime) -> list[Bar]:
 
 class SampleProvider(MarketDataProvider):
     name = "sample"
+    label = "サンプル（合成データ）"
+    capabilities = Capabilities(
+        m1="native", m5="aggregated", m15="aggregated", daily="native", quote=True, volume=True, vwap=True,
+        intraday_today=True, history_intraday=True, latency="sample", min_refresh_interval_sec=30,
+        indices=("N225", "TOPIX"),
+        notes="画面と計算を確かめるための合成データです。実際の株価ではなく、投資判断には使えません。",
+    )
 
     def __init__(self, stocks: list[StockInfo] | None = None, indices: list[IndexInfo] | None = None):
         self._stocks = stocks or SAMPLE_UNIVERSE

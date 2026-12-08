@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import json
 import logging
+import time
+from collections.abc import Callable
 from dataclasses import dataclass
 
 import anthropic
@@ -58,13 +60,31 @@ class LlmResult:
 
 class Explainer:
     def __init__(self, api_key: str | None, model: str, enabled: bool = True,
-                 client: anthropic.Anthropic | None = None):
+                 client: anthropic.Anthropic | None = None, usage_sink: Callable[[dict], None] | None = None):
         self.model = model
+        self._usage_sink = usage_sink
         self.enabled = enabled and (api_key is not None or client is not None)
         self._client = client or (anthropic.Anthropic(api_key=api_key, timeout=40.0, max_retries=1)
                                   if self.enabled else None)
 
-    def _call(self, system: str, payload: dict, schema: dict) -> dict | None:
+    def _record(self, purpose: str, started: float, ok: bool, error: str | None, resp=None) -> None:
+        if self._usage_sink is None:
+            return
+        usage = getattr(resp, "usage", None)
+        self._usage_sink({
+            "purpose": purpose, "model": str(getattr(resp, "model", None) or self.model), "ok": ok, "error": error,
+            "input_tokens": int(getattr(usage, "input_tokens", 0) or 0),
+            "output_tokens": int(getattr(usage, "output_tokens", 0) or 0),
+            "latency_ms": int((time.monotonic() - started) * 1000),
+        })
+
+    def _call(self, system: str, payload: dict, schema: dict, purpose: str = "explain") -> dict | None:
+        assert self._client is not None
+        started = time.monotonic()
+        data = self._call_inner(system, payload, schema, purpose, started)
+        return data
+
+    def _call_inner(self, system: str, payload: dict, schema: dict, purpose: str, started: float) -> dict | None:
         assert self._client is not None
         try:
             resp = self._client.beta.messages.create(
@@ -77,28 +97,39 @@ class Explainer:
                 messages=[{"role": "user", "content": json.dumps(payload, ensure_ascii=False, sort_keys=True)}],
             )
         except anthropic.AuthenticationError:
-            log.warning("Anthropic API キーが無効です")
+            log.warning("Anthropic API キーが無効です")  # キーそのものはログに出さない
+            self._record(purpose, started, False, "auth")
             return None
         except anthropic.RateLimitError:
             log.warning("Anthropic API の利用上限に達しました")
+            self._record(purpose, started, False, "rate_limit")
+            return None
+        except anthropic.APITimeoutError:
+            log.warning("Anthropic API の応答がありません（タイムアウト）")
+            self._record(purpose, started, False, "timeout")
             return None
         except anthropic.APIStatusError as e:
             log.warning("Anthropic API エラー: %s", e.status_code)
+            self._record(purpose, started, False, f"status_{e.status_code}")
             return None
         except anthropic.APIConnectionError:
             log.warning("Anthropic API に接続できません")
+            self._record(purpose, started, False, "connection")
             return None
         if resp.stop_reason in ("refusal", "max_tokens"):
             log.warning("LLM の応答を使えません: %s", resp.stop_reason)
+            self._record(purpose, started, False, str(resp.stop_reason), resp)
             return None
         text = next((b.text for b in resp.content if b.type == "text"), None)
-        if text is None:
-            return None
-        try:
-            data = json.loads(text)
-        except json.JSONDecodeError:
-            return None
-        return data if isinstance(data, dict) else None
+        data = None
+        if text is not None:
+            try:
+                data = json.loads(text)
+            except json.JSONDecodeError:
+                data = None
+        ok = isinstance(data, dict)
+        self._record(purpose, started, ok, None if ok else "bad_json", resp)
+        return data if ok else None
 
     def explain(self, analysis: dict) -> LlmResult:
         fallback = templates.explanation(analysis)
@@ -121,7 +152,7 @@ class Explainer:
         fallback = {"narrative": template_narrative(stats)}
         if not self.enabled or stats.get("n", 0) == 0:
             return LlmResult(fallback, "template")
-        raw = self._call(REVIEW_SYSTEM, stats, REVIEW_SCHEMA)
+        raw = self._call(REVIEW_SYSTEM, stats, REVIEW_SCHEMA, "review")
         parsed = parse_review(raw) if raw else None
         if parsed is None or check_texts(parsed.texts(), stats):
             return LlmResult(fallback, "template", "AI の応答を使えなかったため、定型文で表示しています")

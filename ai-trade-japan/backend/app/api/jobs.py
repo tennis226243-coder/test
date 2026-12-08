@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import logging
 import threading
+import uuid
 from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -15,6 +16,7 @@ from app.core.backtest import run_backtest
 from app.core.review import ClosedTrade, propose, proposals_to_dicts, review_stats
 from app.core.settings_model import TUNABLE_KEYS, Settings
 from app.data.market import latest_session_date
+from app.data.quality import expected_daily_date
 from app.db.models import BacktestRun, Review, ReviewProposal, Trade
 from app.db.repo import aware, get_settings, save_settings
 from app.schemas import BacktestIn, ReviewIn
@@ -42,36 +44,58 @@ def _bt_dict(r: BacktestRun, full: bool) -> dict:
     return d
 
 
-def _run_bt(ctx: AppContext, run_id: int, body: BacktestIn, settings: Settings) -> None:
-    with ctx.db.SessionLocal() as db:
-        run = db.get(BacktestRun, run_id)
-        try:
-            end = latest_session_date(ctx.now())
-            res = run_backtest(ctx.provider, settings, body.mode, end, body.days, body.codes)
-            d = res.to_dict()
-            run.status, run.metrics, run.result = "done", d["metrics"], d
-        except Exception as e:  # 結果画面に失敗を表示するため保存する
-            log.exception("バックテスト失敗")
-            run.status, run.error = "error", f"バックテストに失敗しました：{e}"
-        db.commit()
+def _run_bt(ctx: AppContext, run_ids: list[int], modes: list[str], body: BacktestIn, settings: Settings) -> None:
+    src = ctx.backtest_source()
+    for run_id, mode in zip(run_ids, modes):
+        with ctx.db.SessionLocal() as db:
+            run = db.get(BacktestRun, run_id)
+            try:
+                if src is None:
+                    raise RuntimeError("過去の分足を取得できるデータ提供元がありません")
+                end = latest_session_date(ctx.now())
+                if not src.capabilities.intraday_today:
+                    end = expected_daily_date(ctx.now())  # 分足は前営業日までしか取得できない
+                res = run_backtest(src, settings, mode, end, body.days, body.codes)
+                d = res.to_dict()
+                run.status, run.metrics, run.result = "done", d["metrics"], d
+            except Exception as e:  # 結果画面に失敗を表示するため保存する
+                log.exception("バックテスト失敗")
+                run.status, run.error = "error", f"バックテストに失敗しました：{e}"
+            db.commit()
 
 
 @router.post("/backtest", dependencies=MUT, status_code=202)
 def start_backtest(body: BacktestIn, ctx: AppContext = Depends(get_ctx), db: Session = Depends(get_db)):
     if db.scalar(select(BacktestRun.id).where(BacktestRun.status == "running")):
         raise HTTPException(409, "実行中のバックテストがあります。終わってから実行してください")
+    src = ctx.backtest_source()
+    if src is None:
+        raise HTTPException(409, "日足のみのデータ提供元では、デイトレードのバックテストは実行できません"
+                                 "（過去の分足が必要です。J-Quants の場合は分足アドオンが必要）")
     settings = get_settings(db)
-    run = BacktestRun(status="running", params={**body.model_dump(), "provider": ctx.provider.name,
-                                                 "settings": settings.model_dump()})
-    db.add(run)
+    modes = ["cautious", "aggressive"] if body.mode == "compare" else [body.mode]
+    group = uuid.uuid4().hex[:12] if body.mode == "compare" else None
+    data_kind = "sample" if src.is_sample else "real"
+    runs = []
+    for m in modes:
+        run = BacktestRun(status="running", params={**body.model_dump(), "mode": m, "group": group,
+                                                     "provider": src.name, "provider_label": src.label,
+                                                     "data_kind": data_kind, "settings": settings.model_dump()})
+        db.add(run)
+        runs.append(run)
     db.commit()
-    threading.Thread(target=_run_bt, args=(ctx, run.id, body, settings), daemon=True).start()
-    return _bt_dict(run, False)
+    threading.Thread(target=_run_bt, args=(ctx, [r.id for r in runs], modes, body, settings), daemon=True).start()
+    out = _bt_dict(runs[0], False)
+    out["group_ids"] = [r.id for r in runs]
+    return out
 
 
 @router.get("/backtest")
-def list_backtests(db: Session = Depends(get_db)):
-    rows = db.scalars(select(BacktestRun).order_by(BacktestRun.id.desc()).limit(20)).all()
+def list_backtests(kind: str | None = None, db: Session = Depends(get_db)):
+    rows = db.scalars(select(BacktestRun).order_by(BacktestRun.id.desc()).limit(60)).all()
+    if kind in ("sample", "real"):  # サンプルと実データの成績を分けて表示する
+        rows = [r for r in rows if (r.params or {}).get("data_kind", "sample") == kind]
+    rows = rows[:20]
     return [_bt_dict(r, False) for r in rows]
 
 

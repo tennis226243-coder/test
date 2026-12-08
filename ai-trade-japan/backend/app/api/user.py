@@ -17,7 +17,7 @@ from app.data.market import JST, latest_session_date
 from app.data.providers.base import ProviderError
 from app.db.models import Notification, PushSubscription, Signal, Trade, WatchlistItem
 from app.db.repo import aware, get_settings, save_settings
-from app.schemas import PushIn, ReadIn, TradeClose, TradeIn, WatchIn
+from app.schemas import PushIn, PushOut, ReadIn, TradeClose, TradeIn, WatchIn
 from app.services.context import AppContext
 from app.services.notifications import to_dict as notice_dict
 
@@ -32,7 +32,7 @@ def read_settings(db: Session = Depends(get_db)):
 
 
 @router.put("/settings", dependencies=MUT)
-def write_settings(patch: dict = Body(...), db: Session = Depends(get_db)):
+def write_settings(patch: dict = Body(...), ctx: AppContext = Depends(get_ctx), db: Session = Depends(get_db)):
     cur = get_settings(db).model_dump()
     if "notify" in patch and isinstance(patch["notify"], dict):
         patch = {**patch, "notify": {**cur["notify"], **patch["notify"]}}
@@ -44,6 +44,12 @@ def write_settings(patch: dict = Body(...), db: Session = Depends(get_db)):
             loc = ".".join(str(x) for x in err["loc"])
             msgs.append(f"{loc}: {err['msg']}" if loc else err["msg"].removeprefix("Value error, "))
         raise HTTPException(422, "；".join(msgs)) from e
+    floor = max((s.capabilities.min_refresh_interval_sec for s in ctx.sources), default=30)
+    if new.refresh_interval_sec and new.refresh_interval_sec < floor:
+        raise HTTPException(422, f"自動更新の間隔は、データ提供元の更新頻度・利用制限により{floor}秒以上にしてください")
+    names = {s.name for s in ctx.sources}
+    if any(n not in names for n in new.source_priority):
+        raise HTTPException(422, "データ提供元の優先順位に、設定されていない提供元が含まれています")
     return save_settings(db, new).model_dump()
 
 
@@ -54,19 +60,32 @@ def watchlist(ctx: AppContext = Depends(get_ctx), db: Session = Depends(get_db))
     now = ctx.now()
     session = latest_session_date(now)
     out = []
+    try:
+        catalog = ctx.catalog()
+    except ProviderError:
+        catalog = {}
     for item in db.scalars(select(WatchlistItem).order_by(WatchlistItem.created_at)).all():
         info = ctx.provider.stock(item.code)
-        row = {"code": item.code, "name": info.name if info else "（不明な銘柄）", "note": item.note,
+        known = info or catalog.get(item.code)
+        q = ctx.quality(item.code, now)
+        row = {"code": item.code, "name": known.name if known else "（不明な銘柄）", "note": item.note,
                "price": None, "change_pct": None, "label": None, "direction": None, "score": None,
-               "error": None}
-        if info:
+               "error": None, "data_state": q.state}
+        if info and q.state in ("error", "invalid", "none", "insufficient"):
+            row["error"] = q.message  # 古い価格を現在値として表示しない
+        elif info is None:
+            row["error"] = "まだ株価データを取得していません（「株価データ更新」で取得します）"
+        else:
             try:
-                q = ctx.provider.quote(item.code, now)
-                row["price"] = q.price
-                row["change_pct"] = round((q.price / q.prev_close - 1) * 100, 2) if q.prev_close else None
-                f = load_features(ctx.provider, info, session, now)
+                quote = ctx.provider.quote(item.code, now)
+                row["price"] = quote.price
+                row["change_pct"] = (round((quote.price / quote.prev_close - 1) * 100, 2)
+                                     if quote.prev_close else None)
+                f = load_features(ctx.provider, info, session, now) if q.usable_for_intraday else None
                 if f:
                     a = analyze(f, settings, settings.mode)
+                    if q.state == "stale":
+                        a.blocked_by_data = ["データが古い"]
                     row.update(label=a.label, direction=a.best.direction, score=a.best.score)
             except ProviderError as e:
                 row["error"] = str(e)
@@ -76,7 +95,11 @@ def watchlist(ctx: AppContext = Depends(get_ctx), db: Session = Depends(get_db))
 
 @router.post("/watchlist", dependencies=MUT, status_code=201)
 def add_watch(body: WatchIn, ctx: AppContext = Depends(get_ctx), db: Session = Depends(get_db)):
-    if ctx.provider.stock(body.code) is None:
+    try:
+        known = body.code in ctx.catalog()
+    except ProviderError as e:
+        raise HTTPException(503, f"銘柄一覧を取得できません：{e}") from e
+    if not known:
         raise HTTPException(404, "その銘柄コードは見つかりません")
     if db.scalar(select(func.count(WatchlistItem.id))) >= 30:
         raise HTTPException(409, "ウォッチリストは30銘柄までです")
@@ -121,6 +144,8 @@ def trades(ctx: AppContext = Depends(get_ctx), db: Session = Depends(get_db)):
     for t in db.scalars(select(Trade).order_by(Trade.opened_at.desc())).all():
         price = None
         if t.closed_at is None:
+            if ctx.quality(t.code, now).state in ("error", "invalid", "none", "insufficient"):
+                continue  # 取得に失敗した銘柄の古い価格で含み損益を計算しない
             try:
                 price = ctx.provider.quote(t.code, now).price
             except (ProviderError, KeyError):
@@ -194,6 +219,8 @@ def portfolio(ctx: AppContext = Depends(get_ctx), db: Session = Depends(get_db))
     unreal = 0.0
     for t in rows:
         if t.closed_at is None:
+            if ctx.quality(t.code, now).state in ("error", "invalid", "none", "insufficient"):
+                continue  # 取得に失敗した銘柄の古い価格で含み損益を計算しない
             try:
                 p = ctx.provider.quote(t.code, now).price
                 unreal += (1 if t.direction == "buy" else -1) * (p - t.entry_price) * t.shares
@@ -249,6 +276,15 @@ def subscribe(body: PushIn, ctx: AppContext = Depends(get_ctx), db: Session = De
         row.p256dh, row.auth = body.keys.p256dh, body.keys.auth
     db.commit()
     return {"ok": True}
+
+
+@router.post("/push/unsubscribe", dependencies=MUT)
+def unsubscribe(body: PushOut, db: Session = Depends(get_db)):
+    row = db.scalar(select(PushSubscription).where(PushSubscription.endpoint == body.endpoint))
+    if row is not None:
+        db.delete(row)
+        db.commit()
+    return {"ok": True, "removed": row is not None}
 
 
 @router.post("/push/test", dependencies=MUT)

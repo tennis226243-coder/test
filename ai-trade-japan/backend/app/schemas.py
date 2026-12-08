@@ -1,12 +1,14 @@
 """API の入力の型と検証。"""
 from __future__ import annotations
 
+import re
 from datetime import datetime
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 CODE = r"^[0-9][0-9A-Z]{3}$"
+CODE_RE = re.compile(CODE)
 
 
 class WatchIn(BaseModel):
@@ -57,6 +59,11 @@ class PushKeys(BaseModel):
     auth: str = Field(min_length=10, max_length=100)
 
 
+class PushOut(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    endpoint: str = Field(pattern=r"^https://", max_length=1000)
+
+
 class PushIn(BaseModel):
     endpoint: str = Field(pattern=r"^https://", max_length=1000)
     keys: PushKeys
@@ -64,7 +71,7 @@ class PushIn(BaseModel):
 
 class BacktestIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    mode: Literal["cautious", "aggressive"]
+    mode: Literal["cautious", "aggressive", "compare"]
     days: int = Field(5, ge=1, le=20)
     codes: list[str] | None = Field(None, max_length=50)
 

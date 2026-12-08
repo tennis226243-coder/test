@@ -42,6 +42,14 @@ class Settings(BaseModel):
     volume_surge_ratio: float = Field(3.0, ge=1.5, le=20)
     spike_pct: float = Field(3.0, ge=0.5, le=20)
     max_candidates: int = Field(10, ge=1, le=10)
+    # 株価データの更新：0=手動のみ。自動更新はデータ提供元が許す間隔以上に限る（API で検証）
+    refresh_interval_sec: Literal[0, 30, 60, 300] = 0
+    # 遅延データの扱い：reference=遅延と明示して参考表示 / exclude=候補に出さない
+    delayed_policy: Literal["reference", "exclude"] = "reference"
+    # データ提供元の優先順位（空なら環境変数 DATA_SOURCES の順）
+    source_priority: list[str] = Field(default_factory=list, max_length=10)
+    # 複数の提供元を照合するとき、警告を出す終値の差（%）
+    crosscheck_tolerance_pct: float = Field(0.5, gt=0, le=10)
     notify: NotifySettings = NotifySettings()
 
     @model_validator(mode="after")

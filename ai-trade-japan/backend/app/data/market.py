@@ -137,3 +137,50 @@ def round_to_tick(price: float, topix100: bool = False, mode: str = "nearest") -
     rounding = {"nearest": ROUND_HALF_UP, "down": ROUND_FLOOR, "up": ROUND_CEILING}[mode]
     q = (p / tick).to_integral_value(rounding=rounding) * tick
     return float(q)
+
+
+# 制限値幅（基準値段＝通常は前日終値）。基準値段「未満」の上限と値幅。
+# 値幅の拡大・縮小などの特例は考慮していない（データ検査では余裕を持たせて使う）。
+_LIMIT_WIDTH = [
+    (100, 30), (200, 50), (500, 80), (700, 100), (1000, 150), (1500, 300), (2000, 400),
+    (3000, 500), (5000, 700), (7000, 1000), (10000, 1500), (15000, 3000), (20000, 4000),
+    (30000, 5000), (50000, 7000), (70000, 10000), (100000, 15000), (150000, 30000),
+    (200000, 40000), (300000, 50000), (500000, 70000), (700000, 100000), (1000000, 150000),
+    (1500000, 300000),
+]
+
+
+def price_limit_width(base_price: float) -> float:
+    for upper, width in _LIMIT_WIDTH:
+        if base_price < upper:
+            return float(width)
+    return float(_LIMIT_WIDTH[-1][1])
+
+
+def limit_prices(base_price: float) -> tuple[float, float]:
+    """(ストップ安, ストップ高) の価格。"""
+    w = price_limit_width(base_price)
+    return max(base_price - w, 1.0), base_price + w
+
+
+def in_session_bar(t: datetime) -> bool:
+    """1分足の開始時刻が取引時間内か。前引け（11:30）・大引け（15:30）の板寄せの足も含める。"""
+    t = t.astimezone(JST)
+    if not is_trading_day(t.date()):
+        return False
+    x = t.time()
+    return MORNING[0] <= x <= MORNING[1] or AFTERNOON[0] <= x <= AFTERNOON[1]
+
+
+def expected_data_end(now: datetime) -> datetime:
+    """now の時点で、最新のデータが少なくとも届いているはずの時刻（足の終わり）。"""
+    now = now.astimezone(JST)
+    d = latest_session_date(now)
+    if d != now.date():  # 寄り前・休日は直前の営業日の大引け
+        return datetime.combine(d, AFTERNOON[1], JST)
+    phase = market_phase(now)
+    if phase == "lunch":
+        return datetime.combine(d, MORNING[1], JST)
+    if phase == "closed":
+        return datetime.combine(d, AFTERNOON[1], JST)
+    return now

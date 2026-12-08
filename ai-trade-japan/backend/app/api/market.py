@@ -12,6 +12,7 @@ from sqlalchemy.orm import Session
 
 from app.api.deps import get_ctx, get_db, require_token
 from app.core import indicators as ind
+from app.core.daily import daily_summary
 from app.core.features import load_features
 from app.core.screening import analyze, summary
 from app.core.settings_model import Mode
@@ -29,12 +30,14 @@ def status_dict(ctx: AppContext, now: datetime) -> dict:
     st = ctx.data_status(now)
     return {"state": st.state, "as_of": st.as_of.isoformat() if st.as_of else None,
             "provider": st.provider, "message": st.message, "phase": market_phase(now),
-            "now": now.isoformat()}
+            "now": now.isoformat(), "sample": ctx.is_sample,
+            "fetched_at": ctx.store.updated_at.isoformat() if ctx.store.updated_at else None}
 
 
 @router.get("/health")
 def health(ctx: AppContext = Depends(get_ctx)):
-    return {"ok": True, "provider": ctx.provider.name, "llm": ctx.explainer.enabled,
+    return {"ok": True, "provider": ",".join(s.name for s in ctx.sources),
+            "sources": [s.label for s in ctx.sources], "sample": ctx.is_sample, "llm": ctx.explainer.enabled,
             "push": ctx.push.enabled, "auth_required": bool(ctx.cfg.access_token)}
 
 
@@ -46,9 +49,15 @@ def status(ctx: AppContext = Depends(get_ctx), db: Session = Depends(get_db)):
     from app.db.models import Notification
     now = ctx.now()
     unread = db.scalar(select(func.count(Notification.id)).where(Notification.read.is_(False)))
+    from app.db.models import DataRefreshRun
+    last = db.scalar(select(DataRefreshRun).order_by(DataRefreshRun.id.desc()).limit(1))
     return {**status_dict(ctx, now), "unread": unread, "mode": get_settings(db).mode,
             "last_scan": ctx.last_scan.isoformat() if ctx.last_scan else None,
-            "last_scan_error": ctx.last_scan_error}
+            "last_scan_error": ctx.last_scan_error,
+            "refreshing": bool(last and last.status == "running"),
+            "last_refresh": {"id": last.id, "status": last.status, "message": last.message,
+                             "finished_at": last.finished_at.isoformat() if last and last.finished_at else None}
+            if last else None}
 
 
 @router.get("/market/overview")
@@ -59,22 +68,32 @@ def overview(ctx: AppContext = Depends(get_ctx), db: Session = Depends(get_db)):
     for code, name in (("N225", "日経平均株価"), ("TOPIX", "TOPIX")):
         try:
             bars = ctx.provider.index_intraday(code, session, now)
-            prev = ctx.provider.index_daily(code, previous_trading_day(session), 1)[-1].c
-            if not bars:
+            daily = ctx.provider.index_daily(code, session, 120)
+            if bars:
+                prev = [b for b in daily if b.t.date() < session][-1].c
+                price, kind = bars[-1].c, "intraday"
+                spark = [b.c for b in resample(bars, 5)]
+                as_of = (bars[-1].t + timedelta(minutes=1)).isoformat()
+            elif len(daily) >= 2:  # 日足しかない提供元：直近の終値（当日の値動きではない）
+                price, prev, kind = daily[-1].c, daily[-2].c, "daily_close"
+                spark = [b.c for b in daily[-20:]]
+                as_of = daily[-1].t.isoformat()
+            else:
                 raise ProviderError("寄り付き前です")
-            price = bars[-1].c
-            spark = [b.c for b in resample(bars, 5)]
             indices.append({"code": code, "name": name, "price": price, "change": round(price - prev, 2),
                             "change_pct": round((price / prev - 1) * 100, 2), "spark": spark,
-                            "as_of": (bars[-1].t + timedelta(minutes=1)).isoformat(), "error": None})
+                            "as_of": as_of, "kind": kind, "error": None})
         except (ProviderError, KeyError, IndexError) as e:
             indices.append({"code": code, "name": name, "price": None, "change": None, "change_pct": None,
-                            "spark": [], "as_of": None, "error": str(e) or "取得できません"})
+                            "spark": [], "as_of": None, "kind": None, "error": str(e) or "取得できません"})
     settings = get_settings(db)
     res = ctx.screening(settings, settings.mode, now)
     analyses = res.candidates + res.watch
     movers, up, down, turnover = [], 0, 0, 0.0
+    qs = ctx.qualities(now)
     for info in ctx.provider.universe():
+        if qs[info.code].state in ("error", "invalid", "none", "insufficient"):
+            continue  # 取得に失敗した銘柄の古い価格は表示しない
         try:
             q = ctx.provider.quote(info.code, now)
         except (ProviderError, KeyError):
@@ -101,7 +120,7 @@ def overview(ctx: AppContext = Depends(get_ctx), db: Session = Depends(get_db)):
 @router.get("/stocks")
 def search(q: str = Query("", max_length=40), ctx: AppContext = Depends(get_ctx)):
     q = q.strip()
-    items = [s for s in ctx.provider.universe() if not q or q in s.code or q in s.name]
+    items = [s for s in ctx.catalog().values() if not q or q in s.code or q in s.name]
     return [{"code": s.code, "name": s.name, "market": s.market, "shortable": s.shortable} for s in items[:50]]
 
 
@@ -118,7 +137,8 @@ def stock(code: str, ctx: AppContext = Depends(get_ctx)):
     return {"code": info.code, "name": info.name, "market": info.market, "shortable": info.shortable,
             "price": q.price, "prev_close": q.prev_close, "change": round(q.price - q.prev_close, 2),
             "change_pct": round((q.price / q.prev_close - 1) * 100, 2) if q.prev_close else None,
-            "bid": q.bid, "ask": q.ask, "as_of": q.as_of.isoformat(), "status": status_dict(ctx, now)}
+            "bid": q.bid, "ask": q.ask, "as_of": q.as_of.isoformat(), "status": status_dict(ctx, now),
+            "data": ctx.quality(code, now).to_dict()}
 
 
 def _series(t: list[int], x: np.ndarray) -> list[dict]:
@@ -139,8 +159,10 @@ def bars(code: str, tf: Literal["1m", "3m", "5m", "15m", "30m", "1d"] = "5m", ct
     session = latest_session_date(now)
     try:
         if tf == "1d":
-            data = ctx.provider.daily(code, previous_trading_day(session), 119)
+            data = ctx.provider.daily(code, session, 120)
             today = ctx.provider.intraday(code, session, now) if market_phase(now) != "pre" else []
+            if data and data[-1].t.date() == session:
+                today = []  # 日足提供元に当日の確定日足がある
             if today:
                 data.append(Bar(data[-1].t.replace(year=session.year, month=session.month, day=session.day),
                                 today[0].o, max(b.h for b in today), min(b.l for b in today), today[-1].c,
@@ -201,23 +223,43 @@ def screening(mode: Mode | None = None, ctx: AppContext = Depends(get_ctx), db: 
 def _analysis(code: str, mode: Mode | None, ctx: AppContext, db: Session) -> dict:
     info = ctx.provider.stock(code)
     if info is None:
+        if code in _catalog_safe(ctx):
+            raise HTTPException(409, "この銘柄の株価データはまだ取得していません。ウォッチリストに追加して「株価データ更新」を押してください")
         raise HTTPException(404, "銘柄が見つかりません")
     settings = get_settings(db)
     now = ctx.now()
     m = mode or settings.mode
     try:
         f = load_features(ctx.provider, info, latest_session_date(now), now)
-    except ProviderError as e:
-        raise HTTPException(503, str(e)) from e
-    base = {"code": code, "name": info.name, "market": info.market, "mode": m, "status": status_dict(ctx, now)}
+    except ProviderError:
+        f = None
+    q = ctx.quality(code, now)
+    base = {"code": code, "name": info.name, "market": info.market, "mode": m, "status": status_dict(ctx, now),
+            "data": q.to_dict()}
+    if q.state in ("error", "invalid", "insufficient", "none"):
+        return {**base, "available": False, "reason": q.message, "daily_summary": None}
+    if q.state == "daily" or (q.state == "stale" and q.kind == "daily"):
+        daily = ctx.provider.daily(code, latest_session_date(now), 120)
+        return {**base, "available": False, "daily_summary": daily_summary(daily),
+                "reason": "このデータ提供元は日足のみのため、当日のデイトレード判定はできません（日足分析のみ）"}
     if f is None:
-        return {**base, "available": False,
+        return {**base, "available": False, "daily_summary": None,
                 "reason": "判定に必要なデータが足りません（寄り付き直後・データ取得前など）"}
     a = analyze(f, settings, m, ctx.risk(settings, now))
+    a.data_state = q.state
+    if q.state == "stale":
+        a.blocked_by_data = ["データが古いため新規の判定を停止しています（株価データを更新してください）"]
     return {**base, **a.to_dict(), "available": True,
             "thresholds": dict(zip(("strong", "candidate"), settings.thresholds(m))),
             "settings": {"capital": settings.capital, "min_rr": settings.min_rr,
                          "max_loss_per_trade_pct": settings.max_loss_per_trade_pct}}
+
+
+def _catalog_safe(ctx: AppContext) -> dict:
+    try:
+        return ctx.catalog()
+    except ProviderError:
+        return {}
 
 
 @router.get("/analysis/{code}")

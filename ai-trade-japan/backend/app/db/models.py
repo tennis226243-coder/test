@@ -139,3 +139,76 @@ class AiExplanation(Base):
     source: Mapped[str] = mapped_column(String(10))
     content: Mapped[dict] = mapped_column(JSON)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class DataRefreshRun(Base):
+    """「株価データ更新」1回分の記録。"""
+    __tablename__ = "data_refresh_runs"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    trigger: Mapped[str] = mapped_column(String(10))  # manual / auto
+    status: Mapped[str] = mapped_column(String(10), default="running")  # running / done / partial / error
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, index=True)
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    summary: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    message: Mapped[str] = mapped_column(Text, default="")
+
+
+class StockDataStatus(Base):
+    """銘柄ごとの最新の取得状態（採用した提供元・検査結果）。"""
+    __tablename__ = "stock_data_status"
+    code: Mapped[str] = mapped_column(String(10), primary_key=True)
+    name: Mapped[str] = mapped_column(String(100))
+    market: Mapped[str] = mapped_column(String(20))
+    shortable: Mapped[bool] = mapped_column(Boolean, default=False)
+    topix100: Mapped[bool] = mapped_column(Boolean, default=False)
+    source: Mapped[str] = mapped_column(String(20))
+    source_label: Mapped[str] = mapped_column(String(100), default="")
+    kind: Mapped[str] = mapped_column(String(10))
+    delay_sec: Mapped[int] = mapped_column(Integer, default=0)
+    status: Mapped[str] = mapped_column(String(12))
+    fetched_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    from_previous: Mapped[bool] = mapped_column(Boolean, default=False)
+    error: Mapped[str | None] = mapped_column(Text, nullable=True)
+    issues: Mapped[list] = mapped_column(JSON, default=list)
+    sources_tried: Mapped[list] = mapped_column(JSON, default=list)
+    run_id: Mapped[int | None] = mapped_column(ForeignKey("data_refresh_runs.id", ondelete="SET NULL"), nullable=True)
+
+
+class PriceBar(Base):
+    """検査を通った株価の足（採用した提供元のもの）。code は銘柄コードまたは指数コード。"""
+    __tablename__ = "price_bars"
+    # 一意制約が (code, tf, t) の索引を兼ねる（銘柄・足の種類ごとの期間検索に使う）
+    __table_args__ = (UniqueConstraint("code", "tf", "t", name="uq_price_bar"),)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    code: Mapped[str] = mapped_column(String(10))
+    tf: Mapped[str] = mapped_column(String(4))  # 1m / 1d
+    t: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    o: Mapped[float] = mapped_column(Float)
+    h: Mapped[float] = mapped_column(Float)
+    l: Mapped[float] = mapped_column(Float)
+    c: Mapped[float] = mapped_column(Float)
+    v: Mapped[float] = mapped_column(Float)
+    source: Mapped[str] = mapped_column(String(20))
+    fetched_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class JobLock(Base):
+    """二重実行を防ぐためのロック（複数のサーバーでも有効）。"""
+    __tablename__ = "job_locks"
+    name: Mapped[str] = mapped_column(String(50), primary_key=True)
+    owner: Mapped[str] = mapped_column(String(64))
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class LlmUsage(Base):
+    """Claude API の使用量の記録（本文や API キーは保存しない）。"""
+    __tablename__ = "llm_usage"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, index=True)
+    purpose: Mapped[str] = mapped_column(String(20))  # explain / review
+    model: Mapped[str] = mapped_column(String(80))
+    input_tokens: Mapped[int] = mapped_column(Integer, default=0)
+    output_tokens: Mapped[int] = mapped_column(Integer, default=0)
+    ok: Mapped[bool] = mapped_column(Boolean, default=False)
+    error: Mapped[str | None] = mapped_column(String(50), nullable=True)
+    latency_ms: Mapped[int] = mapped_column(Integer, default=0)

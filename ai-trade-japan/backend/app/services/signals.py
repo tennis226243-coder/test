@@ -29,6 +29,10 @@ def detect(db: Session, ctx: AppContext, now: datetime) -> list[NewNotice]:
     mode = settings.mode
     day = latest_session_date(now).isoformat()
     result = ctx.screening(settings, mode, now)
+    qualities = ctx.qualities(now)
+    # 価格に基づく通知は、使えるデータ（リアルタイム・遅延・サンプル）の銘柄だけで行う
+    usable = {c for c, q in qualities.items() if q.usable_for_intraday}
+    delayed = {c for c, q in qualities.items() if q.state == "delayed"}
     notices: list[NewNotice] = []
     prices: dict[str, float] = {}
     feats = {}
@@ -49,8 +53,9 @@ def detect(db: Session, ctx: AppContext, now: datetime) -> list[NewNotice]:
                          take_profit=p.take_profit, stop_loss=p.stop_loss, shares=p.shares,
                          payload={"triggers": a.best.triggers, "reasons": a.best.reasons[:4]})
             db.add(row)
+            tag = "【遅延データ・参考】" if code in delayed else ""
             notices.append(NewNotice(f"{day}:{code}:{mode}:{direction}:new", "new_candidate", code,
-                                     f"{DIR[direction]}候補：{a.features.name}（{code}）",
+                                     f"{tag}{DIR[direction]}候補：{a.features.name}（{code}）",
                                      f"{a.label}・AIスコア {a.best.score}点。エントリー {_p(p.entry_low)}〜"
                                      f"{_p(p.entry_high)}、利確 {_p(p.take_profit)}、損切 {_p(p.stop_loss)}"))
         elif row.status in ("active", "invalidated"):
@@ -64,6 +69,8 @@ def detect(db: Session, ctx: AppContext, now: datetime) -> list[NewNotice]:
     actives = db.scalars(select(Signal).where(Signal.trade_date == day, Signal.mode == mode,
                                               Signal.status == "active")).all()
     for s in actives:
+        if s.code not in usable or s.code in delayed:
+            continue  # 古い・取得失敗・遅延のデータでは到達やエントリー条件の成立を判定しない
         price = prices.get(s.code)
         if price is None:
             try:
@@ -95,6 +102,8 @@ def detect(db: Session, ctx: AppContext, now: datetime) -> list[NewNotice]:
 
     # 保有中の取引（記録）の利確・損切到達
     for t in db.scalars(select(Trade).where(Trade.closed_at.is_(None))).all():
+        if t.code not in usable:
+            continue
         try:
             price = prices.get(t.code) or ctx.provider.quote(t.code, now).price
         except (ProviderError, KeyError):
@@ -102,17 +111,17 @@ def detect(db: Session, ctx: AppContext, now: datetime) -> list[NewNotice]:
         up = t.direction == "buy"
         if t.planned_tp and ((up and price >= t.planned_tp) or (not up and price <= t.planned_tp)):
             notices.append(NewNotice(f"trade:{t.id}:tp", "take_profit", t.code,
-                                     f"保有中の利確価格に到達：{t.name}（{t.code}）",
+                                     f"{'【遅延データ】' if t.code in delayed else ''}保有中の利確価格に到達：{t.name}（{t.code}）",
                                      f"現在値 {_p(price)}／利確 {_p(t.planned_tp)}。決済はご自身で行ってください"))
         if t.planned_sl and ((up and price <= t.planned_sl) or (not up and price >= t.planned_sl)):
             notices.append(NewNotice(f"trade:{t.id}:sl", "stop_loss", t.code,
-                                     f"保有中の損切価格に到達：{t.name}（{t.code}）",
+                                     f"{'【遅延データ】' if t.code in delayed else ''}保有中の損切価格に到達：{t.name}（{t.code}）",
                                      f"現在値 {_p(price)}／損切 {_p(t.planned_sl)}。決済はご自身で行ってください"))
 
     # 出来高急増・急騰急落（候補・様子見上位・ウォッチリスト）
     session = latest_session_date(now)
     for item in db.scalars(select(WatchlistItem)).all():
-        if item.code in feats:
+        if item.code in feats or item.code not in usable:
             continue
         info = ctx.provider.stock(item.code)
         if info is None:
