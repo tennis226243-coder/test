@@ -4,10 +4,10 @@ import { useEffect, useState } from "react";
 import { useApp } from "@/components/AppContext";
 import { Button, Card, ErrorBox, Loading, Section } from "@/components/ui";
 import { ApiError, api, getToken, post, put, setToken } from "@/lib/api";
-import type { Health, NotifySettings, Settings } from "@/lib/types";
+import type { DataStatusResponse, Health, NotifySettings, Settings } from "@/lib/types";
 import { useApi } from "@/lib/useApi";
 
-type NumKey = Exclude<keyof Settings, "mode" | "notify">;
+type NumKey = Exclude<keyof Settings, "mode" | "notify" | "refresh_interval_sec" | "delayed_policy" | "source_priority">;
 
 const FIELDS: { key: NumKey; label: string; step: string; hint?: string }[] = [
   { key: "capital", label: "資金（円）", step: "10000" },
@@ -28,6 +28,7 @@ const FIELDS: { key: NumKey; label: string; step: string; hint?: string }[] = [
   { key: "min_volume_ratio_cautious", label: "慎重：必要な出来高倍率", step: "0.1" },
   { key: "volume_surge_ratio", label: "出来高急増とみなす倍率", step: "0.5" },
   { key: "spike_pct", label: "急騰・急落とみなす5分間の変化（%）", step: "0.5" },
+  { key: "crosscheck_tolerance_pct", label: "提供元の照合で警告する価格差（%）", step: "0.1" },
 ];
 
 const NOTIFY: { key: keyof NotifySettings; label: string }[] = [
@@ -53,6 +54,10 @@ export default function SettingsPage() {
   const { toast, refreshStatus } = useApp();
   const { data, error, reload } = useApi<Settings>("/settings");
   const health = useApi<Health>("/health");
+  const ds = useApi<DataStatusResponse>("/data/status");
+  const [interval, setIntervalSec] = useState<Settings["refresh_interval_sec"]>(0);
+  const [delayedPolicy, setDelayedPolicy] = useState<Settings["delayed_policy"]>("reference");
+  const [priority, setPriority] = useState<string[]>([]);
   const [form, setForm] = useState<Record<string, string>>({});
   const [notify, setNotify] = useState<NotifySettings | null>(null);
   const [token, setTok] = useState("");
@@ -62,7 +67,27 @@ export default function SettingsPage() {
     if (!data) return;
     setForm(Object.fromEntries(FIELDS.map((f) => [f.key, String(data[f.key])])));
     setNotify(data.notify);
+    setIntervalSec(data.refresh_interval_sec);
+    setDelayedPolicy(data.delayed_policy);
   }, [data]);
+
+  useEffect(() => {
+    if (ds.data) setPriority(ds.data.priority);
+  }, [ds.data]);
+
+  function move(i: number, d: -1 | 1) {
+    setPriority((p) => {
+      const q = [...p];
+      const j = i + d;
+      if (j < 0 || j >= q.length) return p;
+      const a = q[i];
+      const b = q[j];
+      if (a === undefined || b === undefined) return p;
+      q[i] = b;
+      q[j] = a;
+      return q;
+    });
+  }
 
   useEffect(() => setTok(getToken()), []);
 
@@ -74,6 +99,9 @@ export default function SettingsPage() {
       patch[f.key] = v;
     }
     patch.notify = notify;
+    patch.refresh_interval_sec = interval;
+    patch.delayed_policy = delayedPolicy;
+    if (ds.data && ds.data.sources.length > 1) patch.source_priority = priority;
     setSaving(true);
     try {
       await put<Settings>("/settings", patch);
@@ -107,6 +135,20 @@ export default function SettingsPage() {
     }
   }
 
+  async function disablePush() {
+    try {
+      if (!("serviceWorker" in navigator)) return toast("この端末・ブラウザはプッシュ通知に対応していません", "error");
+      const reg = await navigator.serviceWorker.getRegistration();
+      const sub = await reg?.pushManager.getSubscription();
+      if (!sub) return toast("この端末ではプッシュ通知は有効になっていません");
+      await post("/push/unsubscribe", { endpoint: sub.endpoint });
+      await sub.unsubscribe();
+      toast("この端末のプッシュ通知を解除しました");
+    } catch (e) {
+      toast(e instanceof ApiError ? e.message : "プッシュ通知を解除できませんでした", "error");
+    }
+  }
+
   async function testPush() {
     try {
       const r = await post<{ sent: number }>("/push/test");
@@ -130,7 +172,10 @@ export default function SettingsPage() {
 
       {health.data && (
         <Card className="mt-3 text-xs text-ink-muted" testId="health">
-          <p>株価データ：{health.data.provider === "sample" ? "サンプル（実際の株価ではありません）" : health.data.provider}</p>
+          <p>
+            株価データ：
+            {health.data.sample ? "サンプル（実際の株価ではありません）" : (health.data.sources ?? [health.data.provider]).join("、")}
+          </p>
           <p>AI の解説（LLM）：{health.data.llm ? "利用可能" : "未設定（定型文で表示）"}</p>
           <p>プッシュ通知：{health.data.push ? "サーバー設定済み" : "未設定（アプリ内の通知一覧のみ）"}</p>
           <p>合言葉：{health.data.auth_required ? "必要" : "不要（サーバーで未設定）"}</p>
@@ -168,6 +213,75 @@ export default function SettingsPage() {
       {!data && !error && <Loading />}
       {data && notify && (
         <>
+          <Section title="株価データ" testId="data-settings">
+            <Card>
+              <p className="text-xs text-ink-muted">自動更新（取引時間中のみ）</p>
+              <div className="mt-2 grid grid-cols-2 gap-2" role="radiogroup" aria-label="自動更新の間隔">
+                {(ds.data?.refresh.options ?? [{ value: 0, label: "手動", allowed: true, reason: null }]).map((o) => (
+                  <label
+                    key={o.value}
+                    title={o.reason ?? undefined}
+                    className={`flex min-h-[44px] items-center gap-2 rounded-xl border px-3 text-sm ${
+                      interval === o.value ? "border-gold text-gold" : "border-navy-500"
+                    } ${o.allowed ? "" : "opacity-40"}`}
+                  >
+                    <input
+                      type="radio"
+                      name="refresh-interval"
+                      value={o.value}
+                      checked={interval === o.value}
+                      disabled={!o.allowed}
+                      onChange={() => setIntervalSec(o.value as Settings["refresh_interval_sec"])}
+                      data-testid={`refresh-interval-${o.value}`}
+                    />
+                    {o.label}
+                  </label>
+                ))}
+              </div>
+              {ds.data?.refresh.options.some((o) => !o.allowed) && (
+                <p className="mt-2 text-[11px] text-warn">{ds.data.refresh.options.find((o) => !o.allowed)?.reason}</p>
+              )}
+
+              <label className="mt-4 block text-xs text-ink-muted">
+                遅延データのときの候補
+                <select
+                  value={delayedPolicy}
+                  onChange={(e) => setDelayedPolicy(e.target.value as Settings["delayed_policy"])}
+                  data-testid="delayed-policy"
+                  className="mt-1 min-h-[48px] w-full rounded-xl border border-navy-500 bg-navy-900 px-3 text-ink"
+                >
+                  <option value="reference">参考として表示する（「遅延データ・参考」と明示）</option>
+                  <option value="exclude">候補を出さない</option>
+                </select>
+              </label>
+
+              {ds.data && (
+                <div className="mt-4 text-xs text-ink-muted" data-testid="source-priority">
+                  <p>データ提供元（上ほど優先。価格は平均せず、優先の高い提供元を採用）</p>
+                  <ol className="mt-2 space-y-1">
+                    {priority.map((name, i) => {
+                      const src = ds.data?.sources.find((x) => x.name === name);
+                      return (
+                        <li key={name} className="flex min-h-[44px] items-center justify-between rounded-xl border border-navy-500 px-3">
+                          <span>
+                            {i + 1}. {src?.label ?? name}
+                            {src && <span className="ml-1 text-ink-faint">（{src.capabilities.notes}）</span>}
+                          </span>
+                          {priority.length > 1 && (
+                            <span className="flex gap-1">
+                              <button type="button" aria-label="上へ" onClick={() => move(i, -1)} className="h-9 w-9 rounded-lg bg-navy-600">↑</button>
+                              <button type="button" aria-label="下へ" onClick={() => move(i, 1)} className="h-9 w-9 rounded-lg bg-navy-600">↓</button>
+                            </span>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </div>
+              )}
+            </Card>
+          </Section>
+
           <Section title="資金管理・判定">
             <Card>
               <div className="grid grid-cols-1 gap-3">
@@ -209,6 +323,7 @@ export default function SettingsPage() {
               <div className="mt-3 grid grid-cols-2 gap-2">
                 <Button variant="ghost" onClick={enablePush} testId="push-enable">プッシュ通知を有効化</Button>
                 <Button variant="ghost" onClick={testPush} testId="push-test">テスト送信</Button>
+                <Button variant="ghost" onClick={disablePush} testId="push-disable" className="col-span-2">この端末の通知を解除</Button>
               </div>
             </Card>
           </Section>

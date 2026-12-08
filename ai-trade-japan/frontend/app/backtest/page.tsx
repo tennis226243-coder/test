@@ -4,39 +4,76 @@ import { useApp } from "@/components/AppContext";
 import { Button, Card, Empty, ErrorBox, Section, Stat } from "@/components/ui";
 import { ApiError, api, post } from "@/lib/api";
 import { EXIT_TEXT, changeColor, dateTime, dirColor, dirLabel, modeLabel, signedYen } from "@/lib/format";
-import type { BacktestRun, Mode } from "@/lib/types";
+import type { BacktestRun, BtMetrics, Mode } from "@/lib/types";
 import { useApi } from "@/lib/useApi";
+
+type RunMode = Mode | "compare";
+type Kind = "sample" | "real";
+
+function Metrics({ m, testPrefix = "bt" }: { m: BtMetrics; testPrefix?: string }) {
+  return (
+    <div className="grid grid-cols-3 gap-3">
+      <Stat label="取引回数" value={m.trades} testId={`${testPrefix}-trades`} />
+      <Stat label="勝率" value={`${m.win_rate}%`} testId={`${testPrefix}-winrate`} />
+      <Stat label="総損益" value={signedYen(m.total_pnl)} className={changeColor(m.total_pnl)} />
+      <Stat label="総利益" value={signedYen(m.gross_profit ?? null)} className="text-up" testId={`${testPrefix}-gross-profit`} />
+      <Stat label="総損失" value={signedYen(m.gross_loss ?? null)} className="text-down" />
+      <Stat label="PF" value={m.profit_factor ?? "—"} />
+      <Stat label="平均利益" value={signedYen(m.avg_win)} />
+      <Stat label="平均損失" value={signedYen(m.avg_loss)} />
+      <Stat label="期待値/回" value={signedYen(m.expectancy)} />
+      <Stat label="最大DD" value={signedYen(-m.max_drawdown)} />
+      <Stat label="連勝/連敗" value={`${m.max_win_streak}/${m.max_loss_streak}`} />
+    </div>
+  );
+}
+
+function KindNotice({ run }: { run: BacktestRun }) {
+  const sample = (run.params.data_kind ?? (run.params.provider === "sample" ? "sample" : "real")) === "sample";
+  return sample ? (
+    <p data-testid="bt-sample-notice" className="mt-3 rounded-xl bg-gold/10 px-3 py-2 text-xs text-gold">
+      サンプル（合成）データでの結果です。実際の相場での成績を表すものではありません。
+    </p>
+  ) : (
+    <p className="mt-3 rounded-xl bg-navy-800 px-3 py-2 text-xs text-ink-muted">
+      実データ（{run.params.provider_label ?? run.params.provider}）での結果です。
+    </p>
+  );
+}
 
 export default function BacktestPage() {
   const { toast } = useApp();
-  const list = useApi<BacktestRun[]>("/backtest");
+  const [kind, setKind] = useState<Kind>("sample");
+  const list = useApi<BacktestRun[]>(`/backtest?kind=${kind}`);
   const reloadList = list.reload;
-  const [mode, setMode] = useState<Mode>("cautious");
+  const [mode, setMode] = useState<RunMode>("cautious");
   const [days, setDays] = useState(5);
-  const [current, setCurrent] = useState<BacktestRun | null>(null);
+  const [runs, setRuns] = useState<BacktestRun[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const running = runs.some((r) => r.status === "running");
 
   // 実行中は2秒ごとに結果を確認する
   useEffect(() => {
-    if (!current || current.status !== "running") return;
+    if (!running) return;
     const id = setInterval(async () => {
       try {
-        const r = await api<BacktestRun>(`/backtest/${current.id}`);
-        if (r.status !== "running") {
-          setCurrent(r);
-          void reloadList();
-        }
+        const next = await Promise.all(runs.map((r) => (r.status === "running" ? api<BacktestRun>(`/backtest/${r.id}`) : r)));
+        setRuns(next);
+        if (next.every((r) => r.status !== "running")) void reloadList();
       } catch (e) {
         setError(e instanceof ApiError ? e.message : "結果を取得できません");
       }
     }, 2000);
     return () => clearInterval(id);
-  }, [current, reloadList]);
+  }, [runs, running, reloadList]);
 
   async function run() {
     setError(null);
     try {
-      setCurrent(await post<BacktestRun>("/backtest", { mode, days }));
+      const r = await post<BacktestRun & { group_ids: number[] }>("/backtest", { mode, days });
+      const ids = r.group_ids ?? [r.id];
+      setRuns(await Promise.all(ids.map((id) => api<BacktestRun>(`/backtest/${id}`))));
+      if (r.params.data_kind) setKind(r.params.data_kind);
     } catch (e) {
       toast(e instanceof ApiError ? e.message : "開始できませんでした", "error");
     }
@@ -44,23 +81,27 @@ export default function BacktestPage() {
 
   async function open(id: number) {
     try {
-      setCurrent(await api<BacktestRun>(`/backtest/${id}`));
+      setRuns([await api<BacktestRun>(`/backtest/${id}`)]);
     } catch (e) {
       toast(e instanceof ApiError ? e.message : "開けませんでした", "error");
     }
   }
 
-  const m = current?.metrics;
-  const res = current?.result;
+  const done = runs.filter((r) => r.status === "done" && r.metrics);
+  const first = done[0] ?? null;
+  const compare = done.length === 2;
+  const single = done.length === 1 ? first : null;
+  const res = single?.result;
   return (
     <div data-testid="page-backtest">
       <h1 className="text-lg font-extrabold">バックテスト</h1>
       <p className="mt-1 text-xs text-ink-muted">
-        過去の各5分足の時点までのデータだけで判定し（先読みなし）、次の足で約定、手数料・スリッページ・資金管理の条件を適用して検証します。
+        過去の各5分足の時点までのデータだけで判定し（先読みなし）、直後の1分足の始値で約定、手数料・スリッページ・資金管理の条件を適用して検証します。
+        約定のない分・ストップ高安・データ不整合の日は見送ります。
       </p>
       <Card className="mt-3">
-        <div className="grid grid-cols-2 gap-2">
-          {(["cautious", "aggressive"] as const).map((x) => (
+        <div className="grid grid-cols-3 gap-2">
+          {(["cautious", "aggressive", "compare"] as const).map((x) => (
             <button
               key={x}
               type="button"
@@ -68,7 +109,7 @@ export default function BacktestPage() {
               data-testid={`bt-mode-${x}`}
               className={`min-h-[44px] rounded-xl text-sm font-bold ${mode === x ? "bg-gold text-abyss" : "bg-navy-700 text-ink-muted"}`}
             >
-              {modeLabel(x)}モード
+              {x === "compare" ? "両方を比較" : `${modeLabel(x)}モード`}
             </button>
           ))}
         </div>
@@ -87,32 +128,48 @@ export default function BacktestPage() {
             ))}
           </select>
         </label>
-        <Button onClick={run} disabled={current?.status === "running"} className="mt-3 w-full" testId="bt-run">
-          {current?.status === "running" ? "実行中…（1日あたり数秒）" : "実行する"}
+        <Button onClick={run} disabled={running} className="mt-3 w-full" testId="bt-run">
+          {running ? "実行中…（1日あたり数秒）" : "実行する"}
         </Button>
       </Card>
       {error && <ErrorBox message={error} />}
-      {current?.status === "error" && <ErrorBox message={current.error ?? "失敗しました"} />}
-      {current?.params.provider === "sample" && current.status === "done" && (
-        <p className="mt-3 rounded-xl bg-gold/10 px-3 py-2 text-xs text-gold">
-          サンプルデータでの結果です。実際の相場での成績を表すものではありません。
-        </p>
+      {runs
+        .filter((r) => r.status === "error")
+        .map((r) => (
+          <ErrorBox key={r.id} message={r.error ?? "失敗しました"} />
+        ))}
+      {first && <KindNotice run={first} />}
+
+      {compare && first && (
+        <Section title={`慎重と積極の比較（${first.params.days}日）`} testId="bt-compare">
+          <div className="space-y-3">
+            {done.map((r) => (
+              <Card key={r.id}>
+                <p className="mb-2 text-sm font-bold">{modeLabel(r.params.mode)}モード</p>
+                <Metrics m={r.metrics as BtMetrics} testPrefix={`bt-${r.params.mode}`} />
+              </Card>
+            ))}
+          </div>
+        </Section>
       )}
-      {m && current?.status === "done" && (
-        <Section title={`結果（${modeLabel(current.params.mode)}モード・${current.params.days}日）`} testId="bt-result">
+
+      {single && single.metrics && (
+        <Section title={`結果（${modeLabel(single.params.mode)}モード・${single.params.days}日）`} testId="bt-result">
           <Card>
-            <div className="grid grid-cols-3 gap-3">
-              <Stat label="取引回数" value={m.trades} testId="bt-trades" />
-              <Stat label="勝率" value={`${m.win_rate}%`} testId="bt-winrate" />
-              <Stat label="総損益" value={signedYen(m.total_pnl)} className={changeColor(m.total_pnl)} />
-              <Stat label="平均利益" value={signedYen(m.avg_win)} />
-              <Stat label="平均損失" value={signedYen(m.avg_loss)} />
-              <Stat label="PF" value={m.profit_factor ?? "—"} />
-              <Stat label="最大DD" value={signedYen(-m.max_drawdown)} />
-              <Stat label="期待値/回" value={signedYen(m.expectancy)} />
-              <Stat label="連勝/連敗" value={`${m.max_win_streak}/${m.max_loss_streak}`} />
-            </div>
+            <Metrics m={single.metrics} />
           </Card>
+          {res?.skipped && Object.keys(res.skipped).length > 0 && (
+            <p className="mt-2 text-[11px] text-ink-muted" data-testid="bt-skipped">
+              見送り：{Object.entries(res.skipped).map(([k, v]) => `${k} ${v}件`).join("・")}
+            </p>
+          )}
+          {res?.notes && res.notes.length > 0 && (
+            <ul className="mt-2 space-y-0.5 text-[11px] text-ink-faint">
+              {res.notes.map((n) => (
+                <li key={n}>※{n}</li>
+              ))}
+            </ul>
+          )}
           {res && res.trades.length > 0 ? (
             <ul className="mt-3 space-y-2 text-xs">
               {res.trades.map((t, i) => (
@@ -129,14 +186,30 @@ export default function BacktestPage() {
           )}
         </Section>
       )}
+
       <Section title="過去の実行">
-        {list.data && list.data.length === 0 && <Empty>まだ実行していません</Empty>}
+        <div className="mb-2 grid grid-cols-2 gap-2" role="tablist">
+          {(["sample", "real"] as const).map((k) => (
+            <button
+              key={k}
+              type="button"
+              role="tab"
+              aria-selected={kind === k}
+              onClick={() => setKind(k)}
+              data-testid={`bt-kind-${k}`}
+              className={`min-h-[40px] rounded-xl text-xs font-bold ${kind === k ? "bg-navy-600 text-ink" : "bg-navy-800 text-ink-muted"}`}
+            >
+              {k === "sample" ? "サンプルデータ" : "実データ"}
+            </button>
+          ))}
+        </div>
+        {list.data && list.data.length === 0 && <Empty>{kind === "real" ? "実データでの実行はまだありません" : "まだ実行していません"}</Empty>}
         <ul className="space-y-2">
           {list.data?.map((r) => (
             <li key={r.id}>
               <button type="button" onClick={() => open(r.id)} className="flex min-h-[48px] w-full items-center justify-between rounded-xl bg-navy-800 px-3 text-left text-xs">
                 <span>
-                  {dateTime(r.created_at)}・{modeLabel(r.params.mode)}・{r.params.days}日
+                  {dateTime(r.created_at)}・{modeLabel(r.params.mode)}・{r.params.days}日{r.params.group ? "・比較" : ""}
                 </span>
                 <span className="tabular-nums">
                   {r.status === "done" && r.metrics ? `${r.metrics.trades}回 勝率${r.metrics.win_rate}% ${signedYen(r.metrics.total_pnl)}` : r.status === "running" ? "実行中" : "失敗"}

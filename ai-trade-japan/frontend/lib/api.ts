@@ -25,6 +25,7 @@ export class ApiError extends Error {
   constructor(
     message: string,
     public status: number,
+    public body: unknown = null,
   ) {
     super(message);
     this.name = "ApiError";
@@ -71,7 +72,7 @@ export async function api<T>(path: string, init: RequestInit & { timeoutMs?: num
   }
   if (!res.ok) {
     const detail = body && typeof body === "object" && "detail" in body ? (body as { detail: unknown }).detail : null;
-    throw new ApiError(messageFor(res.status, detail), res.status);
+    throw new ApiError(messageFor(res.status, detail), res.status, body);
   }
   if (body === null) throw new ApiError("サーバーの応答を読み取れません", res.status);
   return body as T;

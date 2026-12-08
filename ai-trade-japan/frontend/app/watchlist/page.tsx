@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { StateChip } from "@/components/DataStatusBadge";
 import { useState } from "react";
 import { useApp } from "@/components/AppContext";
 import { Button, Card, Empty, ErrorBox, Loading } from "@/components/ui";
@@ -99,9 +100,16 @@ export default function WatchlistPage() {
                   <p className="truncate font-bold">
                     {w.name} <span className="text-xs font-normal text-ink-muted">{w.code}</span>
                   </p>
-                  <p className="text-sm tabular-nums">
-                    {num(w.price)}円 <span className={changeColor(w.change_pct)}>{pct(w.change_pct)}</span>
-                  </p>
+                  {w.price !== null ? (
+                    <p className="flex items-center gap-2 text-sm tabular-nums">
+                      {num(w.price)}円 <span className={changeColor(w.change_pct)}>{pct(w.change_pct)}</span>
+                      {w.data_state && w.data_state !== "realtime" && <StateChip state={w.data_state} />}
+                    </p>
+                  ) : (
+                    <p className="text-sm text-ink-muted">
+                      価格を表示できません {w.data_state && <StateChip state={w.data_state} />}
+                    </p>
+                  )}
                   {w.label && w.direction && (
                     <p className="mt-1 flex items-center gap-2 text-xs">
                       <span className={`rounded border px-1.5 py-0.5 font-bold ${labelClass(w.label)}`}>{w.label}</span>

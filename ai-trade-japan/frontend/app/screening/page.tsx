@@ -4,6 +4,7 @@ import { useApp } from "@/components/AppContext";
 import { CandidateCard } from "@/components/CandidateCard";
 import { DataNotice } from "@/components/DataStatusBadge";
 import { ModeSwitch } from "@/components/ModeSwitch";
+import { RefreshPanel } from "@/components/RefreshPanel";
 import { Button, Card, Empty, ErrorBox, Loading, Section } from "@/components/ui";
 import { post, ApiError } from "@/lib/api";
 import { modeLabel, time } from "@/lib/format";
@@ -37,6 +38,9 @@ export default function ScreeningPage() {
   return (
     <div data-testid="page-screening">
       <ModeSwitch />
+      <div className="mt-3">
+        <RefreshPanel />
+      </div>
       <div className="mt-3">
         <DataNotice status={data?.status ?? null} />
       </div>

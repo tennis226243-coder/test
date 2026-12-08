@@ -4,6 +4,7 @@ import { useApp } from "@/components/AppContext";
 import { CandidateCard } from "@/components/CandidateCard";
 import { DataNotice } from "@/components/DataStatusBadge";
 import { ModeSwitch } from "@/components/ModeSwitch";
+import { RefreshPanel } from "@/components/RefreshPanel";
 import { Sparkline } from "@/components/Sparkline";
 import { Card, Empty, ErrorBox, Loading, Section, Stat } from "@/components/ui";
 import { changeColor, num, pct, signedYen, time } from "@/lib/format";
@@ -18,6 +19,9 @@ export default function HomePage() {
   return (
     <div data-testid="page-home">
       <ModeSwitch />
+      <div className="mt-3">
+        <RefreshPanel />
+      </div>
       <div className="mt-3">
         <DataNotice status={ov.data?.status ?? null} />
       </div>

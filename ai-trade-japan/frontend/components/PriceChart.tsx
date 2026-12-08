@@ -29,8 +29,8 @@ const LINES = [
   { key: "vwap", color: "#f472b6", title: "VWAP" },
 ] as const;
 
-export function PriceChart({ code, plan }: { code: string; plan?: Plan | null }) {
-  const [tf, setTf] = useState<Timeframe>("5m");
+export function PriceChart({ code, plan, initialTf = "5m" }: { code: string; plan?: Plan | null; initialTf?: Timeframe }) {
+  const [tf, setTf] = useState<Timeframe>(initialTf);
   const { data, error, reload } = useApi<BarsResponse>(`/stocks/${code}/bars?tf=${tf}`, 60000);
   const box = useRef<HTMLDivElement>(null);
   const chart = useRef<IChartApi | null>(null);
@@ -115,6 +115,11 @@ export function PriceChart({ code, plan }: { code: string; plan?: Plan | null })
       </div>
       {error && <ErrorBox message={error} onRetry={reload} />}
       <div ref={box} className="h-[300px] w-full overflow-hidden rounded-xl border border-navy-600" data-bars={data?.bars.length ?? 0} />
+      {data && data.bars.length === 0 && (
+        <p data-testid="no-bars" className="mt-2 text-xs text-ink-muted">
+          この時間足のデータはありません（データ提供元が提供していない時間足は作り出しません）
+        </p>
+      )}
       <div className="mt-1 flex flex-wrap gap-3 text-[10px] text-ink-muted">
         {LINES.map((l) => (
           <span key={l.key} className="flex items-center gap-1">

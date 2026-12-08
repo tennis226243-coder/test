@@ -5,14 +5,18 @@ A personal smartphone web app (PWA) that supports day trading in Japanese stocks
 
 - Frontend: Next.js 15 / TypeScript / Tailwind CSS / Lightweight Charts (`frontend/`)
 - Backend: FastAPI / SQLAlchemy / NumPy (`backend/`)
-- DB: SQLite for development; Supabase (PostgreSQL) in production (`supabase/migrations/0001_init.sql`)
+- DB: SQLite for development; Supabase (PostgreSQL) in production (`supabase/migrations/0001_init.sql`, `0002_market_data.sql`)
 - AI explanations: Claude API (optional; when unset it falls back to template text)
 - Notifications: in-app notification list, WebSocket and Web Push (Web Push needs VAPID keys)
 
-The design document is `docs/DESIGN.md`.
+The design document is `docs/DESIGN.md`. The market data provider survey (terms, latency, limits) is `docs/DATA_SOURCES.md`.
 
 > ⚠️ Out of the box it runs on **sample data (synthetic data, not real prices)**.
 > Screening and backtest results on sample data have no investment value.
+> The app starts with **no price data**: press 「株価データ更新」 (Refresh price data) on the home or AI銘柄選定 screen,
+> or turn on automatic refresh in Settings. Each refresh fetches from every configured provider, validates the data,
+> stores only valid bars, recomputes indicators and reruns the AI screening. If data is stale, failed or inconsistent,
+> no new candidates are produced.
 
 ## Setup (development)
 
@@ -25,6 +29,8 @@ python3 -m venv .venv            # or: uv venv
 .venv/bin/uvicorn app.asgi:app --port 8000
 # Tests
 .venv/bin/python -m pytest -q
+# Same tests on PostgreSQL (each test recreates all tables in that database)
+TEST_DATABASE_URL=postgresql://user@host/dbname .venv/bin/python -m pytest -q
 ```
 
 The `FIXED_NOW=2026-12-08T10:45:00+09:00` setting fixes the current time, so you can check the trading-hours screens outside market hours.
@@ -48,15 +54,19 @@ npm run build && npm run e2e     # e2e (Playwright; starts the backend with a de
 | Name | Description | Default |
 |---|---|---|
 | `DATABASE_URL` | `sqlite:///./data/app.db` or `postgresql+psycopg://...` (Supabase) | SQLite |
-| `DATA_PROVIDER` | `sample` / `jquants` | `sample` |
-| `JQUANTS_REFRESH_TOKEN` | J-Quants refresh token | none |
+| `DATA_SOURCES` | Data providers in priority order (comma-separated): `sample` or `jquants` (`public` = links only). Sample data cannot be mixed with real providers | `sample` |
+| `JQUANTS_API_KEY` | J-Quants API V2 key (`x-api-key`; backend only, never logged) | none |
+| `JQUANTS_PLAN` / `JQUANTS_MINUTE_ADDON` | `free` / `light` / `standard` / `premium` and whether the minute-bar add-on is contracted (`1`/`true` or `0`/`false`) | `free` / `false` |
+| `UNIVERSE_CODES` | Stock codes fetched on each refresh (comma-separated) | 27 large-cap codes |
+| `REFRESH_TIMEOUT_SEC` | Upper limit for one refresh | `300` |
+| `RATE_LIMIT_PER_MIN` | API requests per minute per client IP | `300` |
 | `ANTHROPIC_API_KEY` | Claude API key (backend only; never exposed to the frontend) | none (template text) |
 | `LLM_MODEL` / `LLM_ENABLED` | Model name / `0` disables it | `claude-opus-5-5` / `1` |
 | `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` / `VAPID_SUBJECT` | Web Push keys | none (no push) |
 | `APP_ACCESS_TOKEN` | Passphrase for write operations (always set it in production) | none |
 | `CORS_ORIGINS` | Allowed origins (comma-separated) | `http://localhost:3000` |
-| `SCAN_INTERVAL_SEC` / `SCHEDULER_ENABLED` | Automatic scan interval during trading hours / `0` stops it | `60` / `1` |
-| `STALE_AFTER_SEC` | Seconds before data counts as "delayed" | `180` |
+| `SCHEDULER_ENABLED` | Automatic refresh loop (interval is set in the app, limited by the provider) / `0` stops it | `1` |
+| `STALE_AFTER_SEC` | Seconds after which intraday data counts as stale (no new candidates) | `180` |
 | `FIXED_NOW` | Fixed current time for testing and demos | none |
 
 Generate VAPID keys with, for example, `npx web-push generate-vapid-keys`.
@@ -68,10 +78,13 @@ Generate VAPID keys with, for example, `npx web-push generate-vapid-keys`.
    Real-time use needs a contract with a market data API that has 1-minute bars or tick prices (such as a broker API or a paid data vendor),
    plus implementing `MarketDataProvider` in `backend/app/data/providers/` (the interface is in `base.py`).
    Check the license terms (personal use, display permission) yourself.
-2. **J-Quants**: register, get a refresh token and set `JQUANTS_REFRESH_TOKEN`. It could not be tested in this environment (no outbound connection).
-   J-Quants does not provide the Nikkei 225, so the index display needs a separate source.
+2. **J-Quants**: read the terms, choose a plan (and the minute-bar add-on if you want real-data backtests), issue an API key and set
+   `DATA_SOURCES=jquants`, `JQUANTS_API_KEY`, `JQUANTS_PLAN`, `JQUANTS_MINUTE_ADDON`. **Real API calls are untested** (no API key in this
+   environment; only mocked tests). J-Quants has no same-day intraday data and no Nikkei 225, so with J-Quants alone the app shows
+   daily analysis only and produces no day-trade candidates. See `docs/DATA_SOURCES.md`.
 3. **Claude API**: issue an API key in the Anthropic Console and set `ANTHROPIC_API_KEY` (usage is billed).
-4. **Supabase**: create a project, apply `supabase/migrations/0001_init.sql` and set `DATABASE_URL`.
+4. **Supabase**: create a project, apply `supabase/migrations/0001_init.sql` and then `0002_market_data.sql`, and set `DATABASE_URL`.
+   The app is single-user (one passphrase); per-user separation would need a schema and auth change and is a human decision.
    RLS is enabled with no policies (the backend connects directly as the service role).
 5. **Web Push**: generate VAPID keys and set them. On iPhone, notifications work only after you add the app to the home screen.
 6. **Hosting**: the frontend on Vercel or similar (set `BACKEND_URL`); the backend needs a resident process (Render, Fly.io, Cloud Run with min instances = 1, etc.)
@@ -83,3 +96,6 @@ Generate VAPID keys with, for example, `npx web-push generate-vapid-keys`.
 - Write APIs require the `APP_ACCESS_TOKEN` passphrase (constant-time comparison).
 - AI output is checked server-side for schema, invented numbers, forbidden phrases and direction mismatches, and the frontend checks its shape again before displaying it. If either check fails, template text is shown.
 - Security headers (nosniff, frame denial, etc.) are set on both the backend and the frontend.
+- Write requests from an `Origin` not in `CORS_ORIGINS` are rejected (403); requests are rate limited per client IP (429).
+- Provider access is rate limited below each provider's published limit; a 429 from the provider stops that provider for the refresh.
+- Public sites (Yahoo!ファイナンス, 株探, 日経) are shown as links only. Nothing is scraped.

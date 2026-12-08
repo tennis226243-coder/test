@@ -1,44 +1,68 @@
 "use client";
 import { STATE_TEXT, time } from "@/lib/format";
-import type { DataStatus } from "@/lib/types";
+import type { DataStatus, StockState } from "@/lib/types";
 
-const STYLE = {
+export const STATE_STYLE: Record<StockState, string> = {
   realtime: "border-buy/50 text-buy",
   delayed: "border-warn/60 text-warn",
+  daily: "border-warn/60 text-warn",
   sample: "border-gold/50 text-gold",
+  stale: "border-up/60 text-up",
   error: "border-up/60 text-up",
-} as const;
+  none: "border-navy-500 text-ink-muted",
+  invalid: "border-up/60 text-up",
+  insufficient: "border-navy-500 text-ink-muted",
+};
 
 const PHASE = { pre: "寄り前", open: "取引中", lunch: "昼休み", closed: "取引終了" } as const;
+
+export function StateChip({ state, testId }: { state: StockState; testId?: string }) {
+  return (
+    <span
+      data-testid={testId}
+      data-state={state}
+      className={`rounded-full border px-2 py-0.5 text-[11px] font-semibold ${STATE_STYLE[state] ?? STATE_STYLE.none}`}
+    >
+      {STATE_TEXT[state] ?? state}
+    </span>
+  );
+}
 
 export function DataStatusBadge({ status, compact = false }: { status: DataStatus | null; compact?: boolean }) {
   if (!status) return null;
   return (
     <div data-testid="data-status" className="flex items-center gap-2 text-[11px]">
-      <span className={`rounded-full border px-2 py-0.5 font-semibold ${STYLE[status.state]}`} data-state={status.state}>
-        {STATE_TEXT[status.state]}
-      </span>
+      <StateChip state={status.state} />
       {!compact && (
         <span className="text-ink-muted">
-          {PHASE[status.phase]}・更新 <span data-testid="as-of">{time(status.as_of)}</span>
+          {PHASE[status.phase]}・データ <span data-testid="as-of">{status.as_of ? time(status.as_of) : "—"}</span>
         </span>
       )}
     </div>
   );
 }
 
-/** サンプル・遅延・エラーのときに、最新の実データではないことをはっきり示す帯 */
+/** リアルタイム以外のときに、最新の実データではないことをはっきり示す帯 */
 export function DataNotice({ status }: { status: DataStatus | null }) {
   if (!status || status.state === "realtime") return null;
-  const text =
-    status.state === "sample"
-      ? "サンプルデータを表示しています。実際の株価ではありません。"
-      : status.state === "delayed"
-        ? `データが遅れています（最終 ${time(status.as_of)}）。最新の値ではありません。`
-        : `データを取得できません：${status.message}`;
+  const asOf = status.as_of ? time(status.as_of) : "—";
+  const text: Record<DataStatus["state"], string> = {
+    realtime: "",
+    sample: "サンプル（合成）データを表示しています。実際の株価ではありません。検証専用です。",
+    delayed: `遅延データです（データ時刻 ${asOf}）。現在の価格とは異なります。エントリー価格・条件は参考値で、保証されません。`,
+    daily: `日足のみのデータです（${asOf}）。当日のデイトレード判定（新規候補）は行いません。`,
+    stale: `データが古いため（データ時刻 ${asOf}）、新規の候補を出していません。「株価データ更新」を押してください。`,
+    error: `最新のデータを取得できません：${status.message}`,
+    none: "まだ株価データを取得していません。「株価データ更新」を押してください。",
+  };
+  const danger = status.state === "error" || status.state === "stale";
   return (
-    <p data-testid="data-notice" className={`mb-3 rounded-xl px-3 py-2 text-xs ${status.state === "error" ? "bg-up/15 text-up" : "bg-gold/10 text-gold"}`}>
-      {text}
+    <p
+      data-testid="data-notice"
+      data-state={status.state}
+      className={`mb-3 rounded-xl px-3 py-2 text-xs ${danger ? "bg-up/15 text-up" : "bg-gold/10 text-gold"}`}
+    >
+      {text[status.state]}
     </p>
   );
 }

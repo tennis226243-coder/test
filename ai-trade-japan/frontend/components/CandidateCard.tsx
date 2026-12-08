@@ -26,6 +26,11 @@ export function CandidateCard({ c, showPlan = true }: { c: CandidateSummary; sho
             <span className={`rounded-md border px-1.5 py-0.5 text-[11px] font-bold ${labelClass(c.label)}`}>{c.label}</span>
             <span className={`text-sm font-extrabold ${dirColor(c.direction)}`}>{dirLabel(c.direction)}</span>
             <span className="text-[11px] text-ink-faint">{c.market}</span>
+            {c.reference_only && (
+              <span data-testid="reference-only" className="rounded-md border border-warn/60 px-1.5 py-0.5 text-[10px] text-warn">
+                遅延データ・参考
+              </span>
+            )}
           </div>
           <p className="mt-1 truncate font-bold">
             {c.name} <span className="text-xs font-normal text-ink-muted">{c.code}</span>
@@ -46,7 +51,7 @@ export function CandidateCard({ c, showPlan = true }: { c: CandidateSummary; sho
       {showPlan && (
         <div className="mt-3 grid grid-cols-3 gap-2 rounded-xl bg-navy-900/70 p-2 text-center text-xs tabular-nums">
           <div>
-            <p className="text-ink-muted">エントリー</p>
+            <p className="text-ink-muted">エントリー{c.reference_only ? "（参考）" : ""}</p>
             <p className="font-semibold">
               {num(c.entry_low)}〜{num(c.entry_high)}
             </p>

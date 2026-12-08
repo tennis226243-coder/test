@@ -6,6 +6,24 @@ async function toast(page: Page, text: string | RegExp) {
 
 test.describe.configure({ mode: "serial" });
 
+test("起動直後はデータ未取得 → 株価データ更新で取得・判定", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByTestId("data-notice")).toContainText("株価データ更新");
+  await expect(page.getByTestId("refresh-finished")).toContainText("未更新");
+  const btn = page.getByTestId("refresh-button");
+  await btn.click();
+  await expect(btn).toBeDisabled(); // 実行中は押せない（二重実行の防止）
+  await expect(page.getByTestId("refresh-result")).toHaveAttribute("data-status", "done", { timeout: 60_000 });
+  await expect(btn).toBeEnabled();
+  await expect(page.getByTestId("ok-count")).toHaveText("28");
+  await expect(page.getByTestId("refresh-summary")).toContainText("AI銘柄選定をやり直しました");
+  await expect(page.getByTestId("data-kind")).toHaveText("サンプル");
+  await expect(page.getByTestId("sources")).toContainText("サンプル（合成データ）");
+  await toast(page, /28銘柄の株価データを更新しました/);
+  await expect(page.getByTestId("data-notice")).toContainText("サンプル");
+  await expect(page.getByTestId("indices")).toContainText("TOPIX");
+});
+
 test("ホーム：相場概況と下部タブの移動", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByTestId("page-home")).toBeVisible();
@@ -116,6 +134,45 @@ test("バックテストの実行と結果表示", async ({ page }) => {
   await page.getByTestId("bt-run").click();
   await expect(page.getByTestId("bt-result")).toBeVisible({ timeout: 45_000 });
   await expect(page.getByTestId("bt-trades")).not.toBeEmpty();
+  await expect(page.getByTestId("bt-gross-profit")).not.toBeEmpty();
+  await expect(page.getByTestId("bt-sample-notice")).toBeVisible();
+  // 慎重と積極の比較
+  await page.getByTestId("bt-mode-compare").click();
+  await page.getByTestId("bt-days").selectOption("1");
+  await page.getByTestId("bt-run").click();
+  await expect(page.getByTestId("bt-compare")).toBeVisible({ timeout: 45_000 });
+  await expect(page.getByTestId("bt-cautious-trades")).toBeVisible();
+  await expect(page.getByTestId("bt-aggressive-trades")).toBeVisible();
+  // サンプルと実データの成績は分けて表示する
+  await page.getByTestId("bt-kind-real").click();
+  await expect(page.getByText("実データでの実行はまだありません")).toBeVisible();
+});
+
+test("銘柄のデータ品質と外部リンク（自動取得しない）", async ({ page }) => {
+  await page.goto("/analysis/7203");
+  await expect(page.getByTestId("stock-quality")).toContainText("サンプル");
+  await expect(page.getByTestId("stock-quality")).toContainText("取得時刻");
+  const links = page.getByTestId("stock-links");
+  await expect(links).toContainText("自動取得していません");
+  await expect(links.getByRole("link").first()).toHaveAttribute("rel", /noopener/);
+});
+
+test("株価データの設定（自動更新・遅延データ・提供元）", async ({ page }) => {
+  await page.goto("/settings");
+  const sec = page.getByTestId("data-settings");
+  await expect(sec).toBeVisible();
+  await expect(page.getByTestId("refresh-interval-0")).toBeChecked();
+  await page.getByTestId("refresh-interval-60").check();
+  await page.getByTestId("delayed-policy").selectOption("exclude");
+  await expect(page.getByTestId("source-priority")).toContainText("サンプル（合成データ）");
+  await page.getByTestId("settings-save").click();
+  await toast(page, "設定を保存しました");
+  await page.reload();
+  await expect(page.getByTestId("refresh-interval-60")).toBeChecked();
+  await expect(page.getByTestId("delayed-policy")).toHaveValue("exclude");
+  await page.getByTestId("refresh-interval-0").check();
+  await page.getByTestId("settings-save").click();
+  await toast(page, "設定を保存しました");
 });
 
 test("走査で通知が作られ、既読にできる", async ({ page }) => {

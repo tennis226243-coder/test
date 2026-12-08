@@ -7,7 +7,7 @@ import { defineConfig, devices } from "@playwright/test";
 const db = path.join(os.tmpdir(), `atj-e2e-${process.pid}.db`);
 const backendEnv = [
   `DATABASE_URL=sqlite:///${db}`,
-  "DATA_PROVIDER=sample",
+  "DATA_SOURCES=sample",
   "FIXED_NOW=2026-12-08T10:45:00+09:00",
   "SCHEDULER_ENABLED=0",
   "LLM_ENABLED=0",

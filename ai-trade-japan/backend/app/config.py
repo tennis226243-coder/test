@@ -21,7 +21,7 @@ class Config:
         "DATA_SOURCES", os.environ.get("DATA_PROVIDER", "sample")))
     jquants_api_key: str | None = field(default_factory=lambda: os.environ.get("JQUANTS_API_KEY") or None)
     jquants_plan: str = field(default_factory=lambda: os.environ.get("JQUANTS_PLAN", "free"))
-    jquants_minute_addon: bool = field(default_factory=lambda: os.environ.get("JQUANTS_MINUTE_ADDON", "0") == "1")
+    jquants_minute_addon: bool = field(default_factory=lambda: os.environ.get("JQUANTS_MINUTE_ADDON", "0").lower() in ("1", "true", "yes"))
     # 実データで更新する銘柄（ウォッチリストの銘柄も加える）
     universe_codes: list[str] = field(default_factory=lambda: _list("UNIVERSE_CODES", DEFAULT_CODES))
     refresh_timeout_sec: int = field(default_factory=lambda: int(os.environ.get("REFRESH_TIMEOUT_SEC", "300")))
@@ -36,7 +36,7 @@ class Config:
     access_token: str | None = field(default_factory=lambda: os.environ.get("APP_ACCESS_TOKEN") or None)
     cors_origins: list[str] = field(default_factory=lambda: _list("CORS_ORIGINS", "http://localhost:3000"))
     scheduler_enabled: bool = field(default_factory=lambda: os.environ.get("SCHEDULER_ENABLED", "1") == "1")
-    # 遅延とみなすまでの秒数（ザラ場中に最終データがこれより古いと「遅延」）
+    # ザラ場中に最終データがこの秒数より古いと「データが古い」（新規の候補を出さない）
     stale_after_sec: int = field(default_factory=lambda: int(os.environ.get("STALE_AFTER_SEC", "180")))
     # テスト・デモ用：現在時刻を固定する（例 2026-12-08T10:30:00+09:00）
     fixed_now: str | None = field(default_factory=lambda: os.environ.get("FIXED_NOW") or None)

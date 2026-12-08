@@ -1,4 +1,4 @@
-import type { DataState, Direction, Label, Mode } from "./types";
+import type { Direction, Label, Mode, StockState } from "./types";
 
 export function num(x: number | null | undefined, digits?: number): string {
   if (x === null || x === undefined || Number.isNaN(x)) return "—";
@@ -74,11 +74,16 @@ export function labelClass(l: Label): string {
   return "bg-navy-800 text-ink-muted border-navy-600";
 }
 
-export const STATE_TEXT: Record<DataState, string> = {
+export const STATE_TEXT: Record<StockState, string> = {
   realtime: "リアルタイム",
   delayed: "遅延",
+  daily: "日足のみ",
   sample: "サンプル",
-  error: "エラー",
+  stale: "データが古い",
+  error: "取得エラー",
+  none: "未取得",
+  invalid: "データ不整合",
+  insufficient: "データ不足",
 };
 
 export const EXIT_TEXT: Record<string, string> = {

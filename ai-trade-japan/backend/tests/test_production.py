@@ -141,3 +141,29 @@ def test_backtest_compare_and_kind(client):
     assert "gross_profit" in runs[0]["result"]["metrics"]
     assert len(client.get("/api/backtest?kind=sample").json()) == 2
     assert client.get("/api/backtest?kind=real").json() == []
+
+
+def test_settings_first_read_race(tmp_path):
+    """初回の設定読み込みが同時に走っても失敗しない（e2e で見つかった競合）。"""
+    import threading
+    from app.db.repo import get_settings
+    ctx = make_ctx(tmp_path, refresh=False)
+    from app.db.models import AppSettings
+    with ctx.db.SessionLocal() as s:
+        s.query(AppSettings).delete()
+        s.commit()
+    errors = []
+
+    def read():
+        try:
+            with ctx.db.SessionLocal() as s:
+                get_settings(s)
+        except Exception as e:  # noqa: BLE001
+            errors.append(e)
+
+    ts = [threading.Thread(target=read) for _ in range(8)]
+    for t in ts:
+        t.start()
+    for t in ts:
+        t.join()
+    assert errors == []

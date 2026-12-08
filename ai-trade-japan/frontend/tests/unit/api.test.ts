@@ -34,6 +34,13 @@ describe("api", () => {
     expect(err).toBeInstanceOf(ApiError);
     expect((err as ApiError).status).toBe(0);
   });
+  it("エラー応答の本文（更新中の run_id・待ち時間など）を保持する", async () => {
+    mockFetch(409, '{"detail":"株価データを更新中です","run_id":7}');
+    const err = (await post("/data/refresh").catch((e: unknown) => e)) as ApiError;
+    expect(err.status).toBe(409);
+    expect(err.message).toBe("株価データを更新中です");
+    expect((err.body as { run_id: number }).run_id).toBe(7);
+  });
   it("壊れた JSON の成功応答はエラー", async () => {
     mockFetch(200, "not json");
     await expect(api("/x")).rejects.toMatchObject({ message: "サーバーの応答を読み取れません" });

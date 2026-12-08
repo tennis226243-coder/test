@@ -4,6 +4,7 @@ from __future__ import annotations
 from datetime import datetime
 
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.risk import TradeLite
@@ -16,7 +17,14 @@ def get_settings(db: Session) -> Settings:
     if row is None:
         s = Settings()
         db.add(AppSettings(id=1, data=s.model_dump()))
-        db.commit()
+        try:
+            db.commit()
+        except IntegrityError:  # 同時に初回の読み込みが走り、ほかの処理が先に作った
+            db.rollback()
+            row = db.get(AppSettings, 1)
+            if row is None:
+                raise
+            return Settings.model_validate(row.data)
         return s
     return Settings.model_validate(row.data)
 

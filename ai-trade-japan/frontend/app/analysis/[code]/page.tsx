@@ -7,6 +7,7 @@ import { ScoreBadge } from "@/components/CandidateCard";
 import { DataNotice } from "@/components/DataStatusBadge";
 import { BackIcon } from "@/components/Icons";
 import { PriceChart } from "@/components/PriceChart";
+import { DailySummaryCard, StockLinks, StockQualityCard } from "@/components/StockDataInfo";
 import { TradeForm } from "@/components/TradeForm";
 import { Button, Card, ErrorBox, Loading, Section, Stat } from "@/components/ui";
 import { ApiError, post } from "@/lib/api";
@@ -92,10 +93,25 @@ export default function AnalysisDetailPage() {
             {data.available && <ScoreBadge score={data.best.score} />}
           </div>
 
+          {data.data && (
+            <div className="mt-3">
+              <StockQualityCard q={data.data} />
+            </div>
+          )}
+
           {!data.available ? (
-            <Card className="mt-3">
-              <p data-testid="not-available" className="text-sm text-warn">{data.reason}</p>
-            </Card>
+            <>
+              <Card className="mt-3">
+                <p data-testid="not-available" className="text-sm text-warn">{data.reason}</p>
+              </Card>
+              {data.daily_summary && <DailySummaryCard d={data.daily_summary} />}
+              {data.daily_summary && (
+                <Section title="チャート（日足）">
+                  <PriceChart code={data.code} plan={null} initialTf="1d" />
+                </Section>
+              )}
+              <StockLinks code={data.code} />
+            </>
           ) : (
             <>
               <div className="mt-2 flex flex-wrap items-baseline gap-2">
@@ -119,6 +135,16 @@ export default function AnalysisDetailPage() {
                   </span>
                 ))}
               </div>
+              {data.reference_only && (
+                <p data-testid="reference-only" className="mt-2 rounded-lg bg-warn/15 px-3 py-2 text-xs text-warn">
+                  遅延データでの判定です。エントリー価格・条件は参考値で、現在の価格で成立することは保証されません。
+                </p>
+              )}
+              {(data.blocked_by_data?.length ?? 0) > 0 && (
+                <p data-testid="blocked-by-data" className="mt-2 rounded-lg bg-up/15 px-3 py-2 text-xs text-up">
+                  データ：{data.blocked_by_data?.join("／")}
+                </p>
+              )}
               {data.blocked_by_risk.length > 0 && (
                 <p className="mt-2 rounded-lg bg-up/15 px-3 py-2 text-xs text-up">資金管理：{data.blocked_by_risk.join("／")}</p>
               )}
@@ -240,6 +266,7 @@ export default function AnalysisDetailPage() {
                   />
                 </div>
               )}
+              <StockLinks code={data.code} />
               <p className="mt-4 text-[11px] text-ink-faint">
                 このアプリは発注しません。証券会社のアプリで発注した内容を記録してください。
                 <Link href="/portfolio" className="ml-1 text-gold">取引履歴へ</Link>

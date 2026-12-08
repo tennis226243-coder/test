@@ -3,7 +3,10 @@
 export type Mode = "cautious" | "aggressive";
 export type Direction = "buy" | "sell";
 export type Label = "強い候補" | "候補" | "様子見";
-export type DataState = "realtime" | "delayed" | "sample" | "error";
+/** 全体のデータ状態 */
+export type DataState = "realtime" | "delayed" | "daily" | "sample" | "stale" | "error" | "none";
+/** 銘柄ごとのデータ状態（全体の状態に加えて、不整合・不足がある） */
+export type StockState = DataState | "invalid" | "insufficient";
 export type Timeframe = "1m" | "3m" | "5m" | "15m" | "30m" | "1d";
 
 export interface DataStatus {
@@ -13,6 +16,122 @@ export interface DataStatus {
   message: string;
   phase: "pre" | "open" | "lunch" | "closed";
   now: string;
+  sample?: boolean;
+  fetched_at?: string | null;
+}
+
+export interface QualityIssue {
+  level: "invalid" | "warning" | "info";
+  code: string;
+  message: string;
+}
+
+/** 銘柄ごとのデータ品質 */
+export interface StockQuality {
+  state: StockState;
+  kind: string;
+  source: string | null;
+  source_label: string;
+  fetched_at: string | null;
+  as_of: string | null;
+  from_previous: boolean;
+  issues: QualityIssue[];
+  message: string;
+}
+
+export interface RefreshSourceSummary {
+  name: string;
+  label: string;
+  kind: string;
+  ok: number;
+  failed: number;
+  invalid: number;
+  aborted?: string | null;
+  errors: { message: string; count: number }[];
+}
+
+export interface RefreshSummary {
+  run_id: number;
+  trigger: "manual" | "auto";
+  status: RefreshStatus;
+  message: string;
+  data_time: string;
+  duration_ms: number;
+  stocks: { total: number; ok: number; failed: number; invalid: number; insufficient: number };
+  sources: RefreshSourceSummary[];
+  adopted: Record<string, number>;
+  warnings: string[];
+  indices: Record<string, { source: string | null; kind: string; error: string | null }>;
+  screening?: { mode: Mode; candidates: number; scanned: number; excluded: Record<string, number> };
+  screening_error?: string;
+  notifications?: number;
+}
+
+export type RefreshStatus = "running" | "done" | "partial" | "error";
+
+export interface RefreshRun {
+  id: number;
+  trigger: "manual" | "auto";
+  status: RefreshStatus;
+  message: string;
+  started_at: string;
+  finished_at: string | null;
+  summary: RefreshSummary | null;
+}
+
+export interface Capabilities {
+  m1: "native" | "aggregated" | "none";
+  m5: "native" | "aggregated" | "none";
+  m15: "native" | "aggregated" | "none";
+  daily: "native" | "none";
+  quote: boolean;
+  volume: boolean;
+  vwap: boolean;
+  intraday_today: boolean;
+  history_intraday: boolean;
+  latency: "realtime" | "delayed" | "eod" | "sample";
+  delay_sec: number;
+  min_refresh_interval_sec: number;
+  indices: string[];
+  notes: string;
+}
+
+export interface DataStatusResponse {
+  status: DataStatus;
+  sources: { name: string; label: string; kind: string; capabilities: Capabilities }[];
+  priority: string[];
+  stocks: Partial<Record<StockState, number>>;
+  refresh: {
+    interval_sec: number;
+    options: { value: number; label: string; allowed: boolean; reason: string | null }[];
+  };
+  last_run: RefreshRun | null;
+  sample: boolean;
+}
+
+export interface DailySummary {
+  date: string;
+  close: number;
+  prev_close: number;
+  change: number;
+  change_pct: number;
+  volume: number;
+  sma5: number | null;
+  sma25: number | null;
+  sma75: number | null;
+  rsi14: number | null;
+  atr14: number | null;
+  avg_turnover_20d: number | null;
+  trend: string;
+  high_20d: number;
+  low_20d: number;
+}
+
+export interface StockLink {
+  name: string;
+  label: string;
+  url: string;
+  note: string;
 }
 
 export interface RiskStatus {
@@ -50,6 +169,8 @@ export interface CandidateSummary {
   triggers: string[];
   failed_gates: string[];
   as_of: string;
+  data_state?: StockState;
+  reference_only?: boolean;
 }
 
 export interface IndexQuote {
@@ -166,10 +287,11 @@ export interface AnalysisBase {
   market: string;
   mode: Mode;
   status: DataStatus;
+  data?: StockQuality;
 }
 
 export type Analysis =
-  | (AnalysisBase & { available: false; reason: string })
+  | (AnalysisBase & { available: false; reason: string; daily_summary?: DailySummary | null })
   | (AnalysisBase & {
       available: true;
       shortable: boolean;
@@ -180,6 +302,9 @@ export type Analysis =
       best: SideAnalysis;
       other: SideAnalysis;
       blocked_by_risk: string[];
+      blocked_by_data?: string[];
+      data_state?: StockState;
+      reference_only?: boolean;
       thresholds: { strong: number; candidate: number };
       settings: { capital: number; min_rr: number; max_loss_per_trade_pct: number };
     });
@@ -239,6 +364,10 @@ export interface Settings {
   spike_pct: number;
   max_candidates: number;
   notify: NotifySettings;
+  refresh_interval_sec: 0 | 30 | 60 | 300;
+  delayed_policy: "reference" | "exclude";
+  source_priority: string[];
+  crosscheck_tolerance_pct: number;
 }
 
 export interface WatchItem {
@@ -251,6 +380,7 @@ export interface WatchItem {
   direction: Direction | null;
   score: number | null;
   error: string | null;
+  data_state?: StockState;
 }
 
 export interface StockHit {
@@ -311,6 +441,8 @@ export interface Notice {
 export interface Health {
   ok: boolean;
   provider: string;
+  sources?: string[];
+  sample?: boolean;
   llm: boolean;
   push: boolean;
   auth_required: boolean;
@@ -322,6 +454,8 @@ export interface BtMetrics {
   losses: number;
   win_rate: number;
   total_pnl: number;
+  gross_profit?: number;
+  gross_loss?: number;
   avg_win: number;
   avg_loss: number;
   profit_factor: number | null;
@@ -352,10 +486,21 @@ export interface BacktestRun {
   id: number;
   created_at: string;
   status: "running" | "done" | "error";
-  params: { mode: Mode; days: number; codes: string[] | null; provider: string };
+  params: {
+    mode: Mode;
+    days: number;
+    codes: string[] | null;
+    provider: string;
+    provider_label?: string;
+    data_kind?: "sample" | "real";
+    group?: string | null;
+  };
   metrics: BtMetrics | null;
   error: string | null;
-  result?: { mode: Mode; days: string[]; metrics: BtMetrics; trades: BtTrade[]; equity: { day: string; time: string; equity: number }[] } | null;
+  result?: { mode: Mode; days: string[]; metrics: BtMetrics; trades: BtTrade[]; equity: { day: string; time: string; equity: number }[];
+    skipped?: Record<string, number>;
+    notes?: string[];
+  } | null;
 }
 
 export interface GroupStat {

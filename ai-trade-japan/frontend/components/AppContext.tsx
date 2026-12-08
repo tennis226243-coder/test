@@ -8,6 +8,8 @@ interface StatusResponse extends DataStatus {
   mode: Mode;
   last_scan: string | null;
   last_scan_error: string | null;
+  refreshing: boolean;
+  last_refresh: { id: number; status: string; message: string; finished_at: string | null } | null;
 }
 
 interface Ctx {
@@ -16,7 +18,8 @@ interface Ctx {
   setMode: (m: Mode) => Promise<void>;
   refreshStatus: () => Promise<void>;
   toast: (text: string, kind?: "info" | "error") => void;
-  version: number; // モード変更などで各画面を再読み込みさせるための番号
+  version: number; // モード変更・株価データ更新の後に各画面を再読み込みさせるための番号
+  bump: () => void;
 }
 
 const AppCtx = createContext<Ctx | null>(null);
@@ -32,6 +35,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<{ id: number; text: string; kind: "info" | "error" }[]>([]);
   const [version, setVersion] = useState(0);
   const nextId = useRef(1);
+  const bump = useCallback(() => setVersion((v) => v + 1), []);
 
   const toast = useCallback((text: string, kind: "info" | "error" = "info") => {
     const id = nextId.current++;
@@ -87,10 +91,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
       };
       ws.onmessage = (ev) => {
         try {
-          const msg = JSON.parse(String(ev.data)) as { type: string; data?: Notice };
+          const msg = JSON.parse(String(ev.data)) as { type: string; data?: unknown };
           if (msg.type === "notification" && msg.data) {
-            toast(msg.data.title);
+            toast((msg.data as Notice).title);
             void refreshStatus();
+          } else if (msg.type === "refresh") {
+            // 自動更新（または別の画面での更新）が終わった：各画面を新しいデータで読み直す
+            void refreshStatus();
+            setVersion((v) => v + 1);
           }
         } catch {
           // 形式の違うメッセージは無視
@@ -115,8 +123,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ status, mode: status?.mode ?? null, setMode, refreshStatus, toast, version }),
-    [status, setMode, refreshStatus, toast, version],
+    () => ({ status, mode: status?.mode ?? null, setMode, refreshStatus, toast, version, bump }),
+    [status, setMode, refreshStatus, toast, version, bump],
   );
 
   return (
