@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-05T03:28:24.147Z",
- "date": "2026-12-05",
+ "generatedAt": "2026-12-08T07:28:55.082Z",
+ "date": "2026-12-08",
  "newsAvailable": true,
  "failedQueries": [],
  "topics": [
@@ -8,42 +8,16 @@
    "id": "us",
    "name": "米国",
    "short": {
-    "score": -0.32933953064516486,
+    "score": -0.4343981992746564,
     "confidence": 1,
-    "n": 16
+    "n": 9
    },
    "medium": {
-    "score": -0.25829678008451595,
+    "score": -0.34863783001624166,
     "confidence": 1,
-    "n": 36
+    "n": 28
    },
    "headlines": [
-    {
-     "title": "CLSA、メモリーは「利益リセット」であり景気後退ではないと指摘 SamsungとSKハイニックスの目標株価を同時に下方修正 - BigGo ファイナンス",
-     "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9HakdpbnJuRzhrVHZSYzZ6cmVXWEFodnFzcjdLa2xLS2VKbGppcFVjSUgydGJTNnNLNWhGMDdQWHVYTW51X0ZkVER6WjNzWlBOQlFzV3pVVFZhMHpmMTBWVlNiSUJSd0Rwb1ZuRnlPei1sX1ow?oc=5",
-     "source": "BigGo ファイナンス",
-     "pubDate": "2026-12-01T05:25:00.000Z",
-     "lang": "ja",
-     "score": -0.9468060128462683,
-     "matched": [
-      "下方修正",
-      "景気後退"
-     ],
-     "ageDays": 3.919029479166667
-    },
-    {
-     "title": "S&P500今後の見通し｜中間選挙後の急落から7,200台へ戻るAI株相場 、12月FOMC利上げ前に見る戻りの壁 2026年11月30日 - 外為どっとコム",
-     "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1NTjRXZkRZZG9HcDhHUDUzVFJaRi1NblVvaTk0Y3RBaXE2ek1GdkdwZC1lZGpRTXZodC1tQkpUd3IzdVB2eC1LQkhSazVTZ3hsUWRiMlAtaUxaQWRUNm5vQ05DNA?oc=5",
-     "source": "外為どっとコム",
-     "pubDate": "2026-11-29T23:06:11.000Z",
-     "lang": "ja",
-     "score": -0.8336546070121553,
-     "matched": [
-      "利上げ",
-      "急落"
-     ],
-     "ageDays": 5.1820966087962965
-    },
     {
      "title": "エヌビディアが輸出調査で名指しされAI株下落、ダウは逆行高で7連騰・フィラデルフィア半導体指数は2.59%急落 - BigGo ファイナンス",
      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1nUGVHcFB6TFc3UmtYTEV0NFFOeXhkNjVOUFNzT01qRjBaTFEwNk1acVBNN1dPZWxpS085cGxJTnRIQWV3LU9BaE9SdHd5MmxqVFQ0UnMwc0FsWmxlWVhiNHRsMFFnYWc4WXZkSVppeWcxWjBh?oc=5",
@@ -55,32 +29,83 @@
       "急落",
       "下落"
      ],
-     "ageDays": 2.1898628125
+     "ageDays": 5.356887523148148
     },
     {
-     "title": "JP Morgan Asset Management、景気後退よりインフレ警戒 韓国株は半導体偏重が重荷に - 디지털투데이",
-     "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPMS1rdU9ZQzZRMzZ5TUozdC1UWkpJWXVydXhhWVc4NVcyblJHVkpjMC15UEptUjB2ZkRNVW9VZXY5ckhUNV82VUVMLWJ3YXJPZkZZd2s1ZW5JMEU1YU9vWms2eE5tTGJQUGxhcEppc1IyTlI0TWxaN2VIbDVxa21GOHhCV1NZakdYcDFGaEZLTlRWaVBjczU0QWxXZDYwbXlqR0pQU0lSMjZXdl9sN0lScmJtWXRWMHFrc0NrS3B1cnBzY2JwbGtIU19lYW05b1lxR2RYUmdIb0VTdG1ldkI2Wnc2TWFRMDg2VGRyVg?oc=5",
-     "source": "디지털투데이",
-     "pubDate": "2026-12-03T05:00:53.000Z",
+     "title": "米国株の年末相場｜S&P500の反発と増益予想20％を分析 - Investlingo",
+     "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBJSHBYNlpfT09zUnllUzlhcmNkandBb3U3eUM4ZWQ0bUg2RmMyYzZNaWppdUZpbk9neGhJSjMzMGZnWkJZYXFuNFhfbHlrdmJyTjdYUHhIS1A1QThRdXRwRmxkMFROdTVJZ09RQTRFQQ?oc=5",
+     "source": "Investlingo",
+     "pubDate": "2026-12-02T15:36:05.000Z",
      "lang": "ja",
-     "score": -0.8004990217606297,
+     "score": 0.8336546070121553,
      "matched": [
-      "景気後退",
-      "警戒"
+      "増益",
+      "反発"
      ],
-     "ageDays": 1.9357771643518518
+     "ageDays": 5.661690763888889
     },
     {
-     "title": "野村證券が警告：FRBのハト派転換には「小型金融危機」の勃発が必要、新興クラウド企業の破綻が鍵となる触媒に - BigGo ファイナンス",
-     "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5QX3NiQTE3eVJlYkVZMC1kczZSZHkzMnJaZ2JORVlzZjJXc051ZUV1LUVOa3dOWUtrUzFqLW1QZUl0dG9pbEZnbzJsblZRSHRwR1lGaU13YnYweUZxcTVmaHFja2Z3YjJzWndMa1BpWnFlMUhh?oc=5",
-     "source": "BigGo ファイナンス",
-     "pubDate": "2026-11-28T11:55:00.000Z",
+     "title": "日経平均株価一時63,000円超え 停戦合意前に大幅株高、停戦合意後は？ 野村證券ストラテジストが解説 - 野村證券",
+     "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5xOHA1UGhrZlJYVkFQaWJsNGhSWnpfYWl5QXczcWN0MzA0R0pabHZqSkF3XzZmaGJjbmE5YTZCdDlrT0JEUHRPZjlqeko0RW0xU0V3Sk56b295Sm51azh3?oc=5",
+     "source": "野村證券",
+     "pubDate": "2026-12-04T08:00:00.000Z",
+     "lang": "ja",
+     "score": 0.7615941559557649,
+     "matched": [
+      "停戦",
+      "合意"
+     ],
+     "ageDays": 3.978415300925926
+    },
+    {
+     "title": "30代40代ならオルカン､S&P500だけで十分だが…お金のプロが｢1本足すと暴落に強くなる｣という投資信託の名前 - Yahoo!ニュース",
+     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQMVlhUVQ2YmFSSzNQM3hJcVhkekJZekNuT192endXYk1ITEMtajA3U3pIdjRRMzZLdWlrbWdJQVhjbDR6TjJwZV9BUFhzYVBvUkxtXzhhWTBmRGMtYVJMQXZTRTlBV1Bud2daSkVDSjZzOHIxdl9NeEV1cDFBaUNlaUtXT1U2bUhl?oc=5",
+     "source": "Yahoo!ニュース",
+     "pubDate": "2026-12-06T22:15:36.000Z",
      "lang": "ja",
      "score": -0.7615941559557649,
      "matched": [
-      "破綻"
+      "暴落"
      ],
-     "ageDays": 6.648196145833333
+     "ageDays": 1.3842486342592593
+    },
+    {
+     "title": "2027年の米国景気は過熱から適温へ 景気は徐々に減速するが、景気後退には陥らないと予想 野村證券・小清水直和 - 野村證券",
+     "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9KZXNTeGRUMjczcV9vRlBtV18zaEpTRHFyRUNzX1BZOUp4WjRmMU9EWURwWHRoMW9XOXVTVHhvd0Y4cms4dWRPRFF0U3M3aHVUOFhKSnl1ZzBzbldwang0?oc=5",
+     "source": "野村證券",
+     "pubDate": "2026-12-07T08:30:00.000Z",
+     "lang": "ja",
+     "score": -0.6640367702678491,
+     "matched": [
+      "景気後退"
+     ],
+     "ageDays": 0.9575819675925926
+    },
+    {
+     "title": "【中国株】「AI関連株の急落」と「景気指標の悪化」で年初来安値、11月末は「国家隊」の強化表明で急反発。12月は「国家隊の実際の買い」と「米国の利上げ」が焦点 - マネクリ",
+     "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1LLVVIYUdDZFRZMXYzUVFWYTB6UU1vZ2t2TlZVMk1XMG9Wcm5ndUVZNmM3VEJuRHo4ekQ3UmVPOV9pYzNiMVIzaVV2YWpvaTF5TFVMM9IBV0FVX3lxTE5BOHd2VnE4MGVCTXJDT3FBZ2phaWwwa2w2MkpCNWNWbVBuWGlrMjhzckVFaFZkcng5ZEhRNUhKbGRKVWd0MDJSS1ZoTEY1OTJFYjd4RUlZbw?oc=5",
+     "source": "マネクリ",
+     "pubDate": "2026-12-01T08:10:00.000Z",
+     "lang": "ja",
+     "score": -0.6640367702678491,
+     "matched": [
+      "利上げ",
+      "反発",
+      "急落"
+     ],
+     "ageDays": 6.971470856481481
+    },
+    {
+     "title": "ドル円見通し｜米雇用6,000人減でも160円台 円安の流れは変わる？ AI株急落、FOMCの焦点【相場の現在地】2026/12/5 - 外為どっとコム",
+     "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9ic3ROVUNBalVacUR5ZU81S1IwTng3dng2azJOUFZnZzJTdFdkaDBvMGdpTHdWRkdwV0dTbG4wLWlwQWdPVm5zanR5YmFmN3B4eGhzR0YtZWFVMWd2ejVjencxSQ?oc=5",
+     "source": "外為どっとコム",
+     "pubDate": "2026-12-05T02:00:00.000Z",
+     "lang": "ja",
+     "score": -0.6640367702678491,
+     "matched": [
+      "急落"
+     ],
+     "ageDays": 3.228415300925926
     },
     {
      "title": "円、一時160円台後半に下落 強い米景気指標で連続利上げ観測 - 日本経済新聞",
@@ -93,59 +118,31 @@
       "利上げ",
       "下落"
      ],
-     "ageDays": 3.499353553240741
+     "ageDays": 6.666378263888889
     },
     {
-     "title": "日経平均、２週間ぶりに終値で６万円台回復…３営業日連続で上昇し１３５９円高の６万７０円 - 読売新聞",
-     "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBjZkpwcGZfX1VMQmhIRGZveVdFZHpJUU9XV0ZzNkNMcUZzZ1NlbmFnWFRyb05HU3NRZFNGNHFnTzlYNWdiMVA1Wi0wUm81NVpOWWZGTFBPS3BnZEN0QjZxeVY5OUI?oc=5",
-     "source": "読売新聞",
-     "pubDate": "2026-11-30T07:11:00.000Z",
-     "lang": "ja",
-     "score": 0.6640367702678491,
-     "matched": [
-      "回復",
-      "上昇"
-     ],
-     "ageDays": 4.845418368055555
-    },
-    {
-     "title": "Nasdaqは1.45%上昇、ハイテク株が先週の反発を拡大、アンソロピックは16%急騰 - TradingKey",
-     "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQeHp2MXU4UE9URmtEbTZHTzBMOHFFdnVXWWFrZmVucm1zbWdLWldsTUd4Vk1iMDhoM3REYnZMdnkyMURJaDRMdHpMcm94TUV5S0MzYkdFNnc3cUFyOXFwWEk4anpzSmNIbm9GaUl2UHU3b21XazlodXFTX0tQb25EODUybk9hSjBjZTV2RUExaHFPVXBLYlJCOFBENGJqU3A4NlBTb0ZIejJHVkR1OFRtazJJUlFaTWwxUjdyNUJkRko5ajRXYmFVR3VURFVRMWtVdm0ybjMwS2p6cXZzbVo0Q3lIX1ZqNXA1NXc?oc=5",
-     "source": "TradingKey",
-     "pubDate": "2026-11-30T04:13:00.000Z",
-     "lang": "ja",
-     "score": 0.6640367702678491,
-     "matched": [
-      "上昇",
-      "反発"
-     ],
-     "ageDays": 4.969029479166666
-    },
-    {
-     "title": "【中国株】「AI関連株の急落」と「景気指標の悪化」で年初来安値、11月末は「国家隊」の強化表明で急反発。12月は「国家隊の実際の買い」と「米国の利上げ」が焦点 - ライブドアニュース",
-     "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE04Tm8wd2pTbTdVLWV3UUtEZ3V6LTMyXzVNZ29rNkEyTnlMemZQQXVlZkZoOVF4SlBoMHhTeFlTR0NuNkdPTU5oUW9US3kwZGFqRGpsTWk2WUs1b2NlME5J?oc=5",
-     "source": "ライブドアニュース",
-     "pubDate": "2026-12-01T08:10:00.000Z",
-     "lang": "ja",
-     "score": -0.6640367702678491,
-     "matched": [
-      "利上げ",
-      "反発",
-      "急落"
-     ],
-     "ageDays": 3.8044461458333334
-    },
-    {
-     "title": "If US Stocks Plunge 20%, Bloomberg Says South Korea and Norway Face the Biggest Asset Writedowns, With Global GDP Slipping Only 0.2% - BigGo Finance",
-     "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE8yd0JvMzRNTGk3cUdIRjRjTFNlR1owbDZDNVZOQjVhSkNLV29PT0pDZ1hMSGNRZk92Z2R3RV9EMnVnTkFacjdkblQ0dklOOGdSU2NibVFHMEFVaWRRc1pORy1QcjV1RlhaMVYwRHN4clFxM05NdXc?oc=5",
-     "source": "BigGo Finance",
-     "pubDate": "2026-12-05T02:55:00.000Z",
+     "title": "US stocks close sharply lower on surprise job losses, AI sell-off - Anadolu Ajansı",
+     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPNUlZdnpMc2ZMVHAxbUFyZ3dIdjhpWmNhSUJPMDZ0NkFYM1htNU1OSVZFdF9qQllLTUNtRWFrLXR3U3Y2VUZaTjJ0NmtwanJYTU9oOWxTR1Y0QTZvVFBYOHF0Q3Y2cm03c3RybTJpdTRWaWhOMTFONFB2SGZneTdhdThsUzUwak9fX2FFa0RhZlpUX3lTbkRZMTN2X2xhR2U3OGVV?oc=5",
+     "source": "Anadolu Ajansı",
+     "pubDate": "2026-12-04T21:36:42.000Z",
      "lang": "en",
-     "score": -0.6640367702678491,
+     "score": -0.5370495669980353,
      "matched": [
-      "plunge"
+      "sell-off"
      ],
-     "ageDays": 0.023196145833333334
+     "ageDays": 3.411262523148148
+    },
+    {
+     "title": "Asian shares fall after US stocks zigzag, while bitcoin tumbles past a 2-year low - ABC News - Breaking News, Latest News and Videos",
+     "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNRWdlSUNLZEt0QzkweFRwZGtIRWxmMmJPZGhSWTJhLUZkY0VMZHdUYmQ5TlJRMGJqb0dBN0wwSl9McGRMUHF0WEdHRGlfNU9GNlV4WS1STUNhZnhHZjJaM0xxeVFUTEotVGdZUW1RRDR6WXBITW5XWjRuOXlpMVRGU3l3UXNJS2RWSVNoT1FnbFQ2cW5rYnFPeU13SnpmUdIBowFBVV95cUxNVzB3LTRaN0xrc3JjdUEwYnpFMFFSeHFqcEFyYUxGTDdWSWJTdnhuUFJZMmI5SWhTc19VUkFJZ0pvaVVBUUZ0VWROallpS1BtNmQ4YnJiaFA4bDBXblpvcDU3bktRZEZqMTFZOXFrYTRnM0Z0QmY4aEl0Y1JoV1hqMV92aGltNV9vdmcyOFZNMzBWc3Rzc2pOMHloQUVSbTIwZDBj?oc=5",
+     "source": "ABC News - Breaking News, Latest News and Videos",
+     "pubDate": "2026-12-04T07:22:03.000Z",
+     "lang": "en",
+     "score": -0.5370495669980353,
+     "matched": [
+      "tumbles"
+     ],
+     "ageDays": 4.004769467592593
     }
    ]
   },
@@ -153,124 +150,53 @@
    "id": "japan",
    "name": "日本",
    "short": {
-    "score": -0.01705950712172722,
-    "confidence": 1,
-    "n": 6
+    "score": -0.3671412775215895,
+    "confidence": 0.8,
+    "n": 4
    },
    "medium": {
-    "score": 0.056693093863982705,
+    "score": -0.13865005473625322,
     "confidence": 1,
-    "n": 23
+    "n": 14
    },
    "headlines": [
     {
-     "title": "Bitcoin tumbles on security fears; US, Japan pledge yen cooperation By Reuters - Investing.com",
-     "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOM3lkM0ZySlZkdm1YVkxvcFNkcjJoaXdCcWFDajdGMzZ3SWNMV1R3SE1CdmNIZ1N6UUh2YWxUZlh0dDA1ZTJhdVVkdzRiRkxvdjFvNmxVVE9lMHQyX1lXcGU0UEhoUW5Ub0wydl9xNkRmTzdtMG8wNXl1QTNGbXJkWWFTejBJNzBKeVdFR1FNaURJWnVyb1ZCb0M1TDhSQTVMb1J6eEpZVFRvZGlrYVhqVE0zR0VQdlJCSEJpdC1UQThBUQ?oc=5",
-     "source": "Investing.com",
-     "pubDate": "2026-12-03T01:50:47.000Z",
-     "lang": "en",
-     "score": -0.7615941559557649,
+     "title": "日経平均株価、2,878円高 米・イラン停戦協議を楽観視できない二つの理由 野村證券・岡崎康平 - 野村證券",
+     "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1uSTllVDlhTjFRTzFvWkV3dFh1ME5fZGhBYnE2ZGpuSUdYeDE4ZlVwejhScHNCbUdnUkNpakdRNWxJM2xodndvM01LcnBJRlozSzJvdF9FU3BBN1lwaWRZ?oc=5",
+     "source": "野村證券",
+     "pubDate": "2026-12-04T08:00:00.000Z",
+     "lang": "ja",
+     "score": 0.5370495669980353,
      "matched": [
-      "tumbles",
-      "fears"
+      "停戦"
      ],
-     "ageDays": 2.067791053240741
+     "ageDays": 3.978415300925926
     },
     {
-     "title": "Japan Real Estate Slump Makes Beaten-Down Sector Look Cheap - Bloomberg.com",
-     "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNcWJFLVZQd3NrT3dCcTdRWUR1THdzQ2xrZ1E1MGZWZzZNNDNxcHUwZnlCUUo3LTU0TmJ2bkRkTFpWY3paX1U3TThZX2dXQmJJd3BnbjZCeDRfaHc1aFRRR2RjUU44VnphNDhjb05fd29VN0g1a2djb2pja3g5dlZMaW9RMEtxY3hXM2JvRC1JSHV3ZVAtNWhfV2RFQ0dnWWVnanE3TDc3M1FlaXZac2JZ?oc=5",
-     "source": "Bloomberg.com",
-     "pubDate": "2026-12-03T00:32:00.000Z",
-     "lang": "en",
+     "title": "政策金利「1.25％」なら日本株はどうなる？ 「利上げ＝株価下落」と思っていましたが、逆に追い風になる業種もあるのでしょうか？ 株価上昇が期待されるセクターと注意すべき業種を解説（ファイナンシャルフィールド） - Yahoo!ニュース",
+     "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFA1RzlPUTBBZmVPVExjTVJ5d0F0eDZqR2t1V3lha1dOSmwyemlKcGNzQmdkM3VaV1N0YzlNcy0tVWRobzRpTFBJcXFJUU1pcGM0aG5Yam1rRENCX3B5X1VqZ3pIQ1pXMWdRU1dUdThleWRzMEl6R3JiOXJkekVZTHM?oc=5",
+     "source": "Yahoo!ニュース",
+     "pubDate": "2026-12-06T22:30:01.000Z",
+     "lang": "ja",
      "score": -0.5370495669980353,
      "matched": [
-      "slump"
+      "株価下落",
+      "利上げ",
+      "上昇"
      ],
-     "ageDays": 2.122501701388889
-    },
-    {
-     "title": "Bitcoin tumbles below $52,000 as US stocks swing with Nvidia - LancasterOnline",
-     "link": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQeUdSMFUyekpTMlR2TjNCdm8zRHJ4TXprajhseTBNeVNFZTI0WjN0OGE3aUt5cldFVTY0QzN6dnhBLUJRQlhfenppbS1LMGxONUt2VUZKZHZ2eGNueXU2dmIySWVpcEoydUVDd0hSclVPM2ZyMXZmRWhaOVlJeDNIeFRtVU5vR21qbUZrdzF2R25wQkJDQldhQU54WHdERmlNYk4tbmg4TmRxelhYNUJvU01aM0tUZEsyOWZndmptZ2owRzdtZUZaVlpzaldFNFZNMURsQ2tJNmhwdDdOa0RRLWpkUVJUajBkc1FQX2hXSGIzeHJlbE9kNmhzUG9hQQ?oc=5",
-     "source": "LancasterOnline",
-     "pubDate": "2026-12-03T16:44:04.000Z",
-     "lang": "en",
-     "score": -0.5370495669980353,
-     "matched": [
-      "tumbles"
-     ],
-     "ageDays": 1.4474554050925925
-    },
-    {
-     "title": "BOJ chief Ueda says stock slump won't deter rate hikes - Japan Today",
-     "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQQ285dHdOWDB0THc0dGJ6cFNvbHdoOUFpT3pKN0JDT2o4OVlkRWdCelE0azNGZWxrTWkwLUF2UUZTLWM1d3JQSmlCWmVaNjc4WHowZnFiZDFlZ2ZQZWZXbG5vd1Jrc18wSThpSFpwWUIwYk9EZWU4TUtuYTFQWHRERzg4UVM1Vmh2dFRKem9Zbzl2UlU1MDFMWDdRZllTcFVEZ2NhbFBkVTVHZllNaXVjWkh3NXViZw?oc=5",
-     "source": "Japan Today",
-     "pubDate": "2026-11-30T07:33:00.000Z",
-     "lang": "en",
-     "score": -0.5370495669980353,
-     "matched": [
-      "slump"
-     ],
-     "ageDays": 4.830140590277778
+     "ageDays": 1.3742370601851852
     },
     {
      "title": "Japanese Bond Yields Jump and Yen Slides Past 160 After U.S. Selloff - Briefs Finance",
      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPNGRnYlFnQ21rRm5xcVV1QmJMTUxGeEhSSjhXa2hnQkhremIzRVNTVG9tcnI0clViVVFseDNwUjNpZjFsbktaZFR4TWNOLVZfWEdwLW84TGtwTlZyOVZCaVdtZVNjeUUzaVFiMkYxMUlVU3R6WDhDMHhVN1NUVW02SFBJY05jVldCZ290bHVUaGw?oc=5",
      "source": "Briefs Finance",
-     "pubDate": "2026-12-02T06:45:00.000Z",
+     "pubDate": "2026-12-02T11:45:00.000Z",
      "lang": "en",
      "score": -0.5370495669980353,
      "matched": [
       "selloff"
      ],
-     "ageDays": 2.863473923611111
-    },
-    {
-     "title": "Nikkei Extends Rally to Five Days on Wednesday - News On Japan",
-     "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBEdnNLVGRUQ1VuUHBNTnJIdi1sYWl3NjZlWEZRQWYxZ1RjMUc2UnFGOVlXblJIRy14WVFKT2cwREM4ejdUSXZnMFNWR3o3QjZEWVdoNA?oc=5",
-     "source": "News On Japan",
-     "pubDate": "2026-12-02T08:28:42.000Z",
-     "lang": "en",
-     "score": 0.46211715726000974,
-     "matched": [
-      "rally"
-     ],
-     "ageDays": 2.7914600347222223
-    },
-    {
-     "title": "Asian stocks extend AI-led rally as Korean fund plans lift market mood - FXStreet",
-     "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOYzlscTdyS3I2dkdLOGFVN19tU3JLeXJQT1F2alVXVUprMVk5QWNBUE5nVUFzMFYtRDFWYzBzV3BHQWZYU2hsbmlNNGhBZFRZckUzUFhQZVNjUmRNeGNzRDR4Y0hqeXYwQlFCUFozRERENU9DNFU0dnJEOV9ZLXE2ZW0wbnNDVnZXZjZyRTVVT3I2WmNVOTVTY2xiZ256a1NhMWlHT3p4ODE2YUlUUlpfZjZqbw?oc=5",
-     "source": "FXStreet",
-     "pubDate": "2026-11-30T05:48:36.000Z",
-     "lang": "en",
-     "score": 0.46211715726000974,
-     "matched": [
-      "rally"
-     ],
-     "ageDays": 4.902640590277778
-    },
-    {
-     "title": "Asia stocks trade mixed after end-November AI-led rally; China and Hongkong markets lag - www.tmgm.com",
-     "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQclpzc2FKU3l3RUlXQ0NzU1p6by1DcHZYNF9fRmdzaVpfRjZ6MGFlX1hudjNyeERWQ1BnUU42TXQzdTZ5OEVsRGJLMjFwNml5ekVoZXMzNERyeFJpOUltSXI4RDF3QnRleWJOLXEtQlJYRkhyaG1jbFNsd1hsSnI4RGloODhSYkUwVFdCTElPOHg3TktHTXJpbVZ2N0g1NThHTzJmZmU5T05SeDNTYVhnVndaMS1ULXhLcUJfU1JMRnhNZ2xqZEFSbHNCbWluMTFvQkwzcktZVXpHVUtvWVd2OWNTSGNtWm8?oc=5",
-     "source": "www.tmgm.com",
-     "pubDate": "2026-12-01T06:27:14.000Z",
-     "lang": "en",
-     "score": 0.46211715726000974,
-     "matched": [
-      "rally"
-     ],
-     "ageDays": 3.8758118865740743
-    },
-    {
-     "title": "Japan's Nikkei rises for seventh straight session, crosses 62,000 as tech stocks rally - The Economic Times",
-     "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNbTNvMEVXdjBMSzdkRUVZcjVYUlVoU3VxMkxrLWVCajQwU3Jia0VjLVhBYmc1NGl2R1NQRFZJbDBvNHE0bDVneGFZQXcyaGlZc1cxRHI0T3ZYMTNNYmR3WU9xMm90cUdPRFFsZ1JqcHNCTjZEZmVaUE9IVkFZM3RkYTBvbGtpbkRsLWpBakJoaVpJT1M2WFhFcC1Kcm1MWVJaTkNmRUFBblZZSV9tSjA1Nm9KUEs3Qi02b1ljbEtEOUpqN2Y1WEUtX0RoZHFyOUlkREFTNnRZUExQak9FYmloNmFRV3ktbzZEYTM4ZVdnYXlfZ9IB9wFBVV95cUxONllVUjBnc0JVUmZGb1NXQldBNHpzN2NZSTE1TWRaM2I1M2x5MXM4Q2xUaWNmaUZ3bndyaThrZkxlMjBVU3hudkw1S0RsejdlUllURnhYSmUyb08yODh4RmRDY056WGlBRkY2c2QzdTR4WGlwMVYtZGIzWkJkdzdxM29aaFVJaURwN2JMNWpJMy14ZnhxbXRaMUc2dHFGQnlhWUxUUEFSRXJpRkVhWDBlSW1XVWl6ZmdfZ1N0VFpBR1NmN1NQTlM1R2lpTktXQTZkcU1FMjVVbXFqSjJtWkcwRGVGY0oyNGFSdUh6QXVxblc5Wi1KWnM0?oc=5",
-     "source": "The Economic Times",
-     "pubDate": "2026-12-04T04:08:58.000Z",
-     "lang": "en",
-     "score": 0.46211715726000974,
-     "matched": [
-      "rally"
-     ],
-     "ageDays": 0.9718304050925926
+     "ageDays": 5.822165300925926
     },
     {
      "title": "Buffett's big bet on Japan trading companies helped launch world-beating Nikkei rally - The Economic Times",
@@ -282,7 +208,79 @@
      "matched": [
       "rally"
      ],
-     "ageDays": 3.0661938310185186
+     "ageDays": 6.233218541666667
+    },
+    {
+     "title": "Japan's Nikkei rises for seventh straight session, crosses 62,000 as tech stocks rally - The Economic Times",
+     "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNbTNvMEVXdjBMSzdkRUVZcjVYUlVoU3VxMkxrLWVCajQwU3Jia0VjLVhBYmc1NGl2R1NQRFZJbDBvNHE0bDVneGFZQXcyaGlZc1cxRHI0T3ZYMTNNYmR3WU9xMm90cUdPRFFsZ1JqcHNCTjZEZmVaUE9IVkFZM3RkYTBvbGtpbkRsLWpBakJoaVpJT1M2WFhFcC1Kcm1MWVJaTkNmRUFBblZZSV9tSjA1Nm9KUEs3Qi02b1ljbEtEOUpqN2Y1WEUtX0RoZHFyOUlkREFTNnRZUExQak9FYmloNmFRV3ktbzZEYTM4ZVdnYXlfZ9IB9wFBVV95cUxONllVUjBnc0JVUmZGb1NXQldBNHpzN2NZSTE1TWRaM2I1M2x5MXM4Q2xUaWNmaUZ3bndyaThrZkxlMjBVU3hudkw1S0RsejdlUllURnhYSmUyb08yODh4RmRDY056WGlBRkY2c2QzdTR4WGlwMVYtZGIzWkJkdzdxM29aaFVJaURwN2JMNWpJMy14ZnhxbXRaMUc2dHFGQnlhWUxUUEFSRXJpRkVhWDBlSW1XVWl6ZmdfZ1N0VFpBR1NmN1NQTlM1R2lpTktXQTZkcU1FMjVVbXFqSjJtWkcwRGVGY0oyNGFSdUh6QXVxblc5Wi1KWnM0?oc=5",
+     "source": "The Economic Times",
+     "pubDate": "2026-12-04T04:08:58.000Z",
+     "lang": "en",
+     "score": 0.46211715726000974,
+     "matched": [
+      "rally"
+     ],
+     "ageDays": 4.138855115740741
+    },
+    {
+     "title": "Japan's Nikkei rises for sixth straight session as tech stocks rally - The Economic Times",
+     "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOcC1abkY1OHIxbTFVSzBsemFTUFNKYTNYWjBldVlvWVZVWG1vYlFxWE1qd24yWmFLV21BRzZqUk9Zd1YtaURKZ1dNZHFfaEVrek9MUnFOVEhkSWxvYUV4akt6YkxhNG1WbXB1TjNCYUdoLTAtbXBUa0FNdS13VzVUWC1TLWh0SHVrSEFLQ2Uwc1pLQnpVR1ZxOEc3cGs4YUJVZUdKODBraHQ0Ulk5YmVENFBRNmJkSHJSMFN0b1RhZmQ5em1RaWRacThqMVdSemE3RjQwN2tRZk1TR2Yx0gHiAUFVX3lxTE9lNzlpM01fcWstVzdQUEx5N3BhTEJfZl85X0ctTGRUSDdPRFhYY2RSOXdrdFhHeXMtUjM0SU1LRzdjby1aSjVMd0laYk1za2JYQjFxU1dGTGhmM2dfekhSTm9fSHhiRFZZN1FhWWhHQ3d4N3NodWJuQ2lqdXRQZ0xlMkhhcGluVmN5TVB3Y3lZejB3eTUxV2ZZc3JrRGd1YlNvR2RpczRTNXZNU1ZBYmFyOU95MGJhYng4WGFxRnFRbnZIc3E1U1lWRWZrWkpRN0FfdFpMSDVDNHcxTi15YzFnM1E?oc=5",
+     "source": "The Economic Times",
+     "pubDate": "2026-12-03T04:09:54.000Z",
+     "lang": "en",
+     "score": 0.46211715726000974,
+     "matched": [
+      "rally"
+     ],
+     "ageDays": 5.138206967592593
+    },
+    {
+     "title": "日経平均、続伸で始まる ダウ平均上昇が支え - 日本経済新聞",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1BRDEzZGlacDN5S2x5anN2bnZmQTRJTkE0ZEowbDV4M2E1SXEzQnBBakJRNWRVSTd2MGFEYWFqYUNFZEFWZEVSX3g4M0dfQmZQbmFDcXNWU3pHR3hwM0VzY3Y3Yzhtc1VEZWpTUg?oc=5",
+     "source": "日本経済新聞",
+     "pubDate": "2026-12-03T00:07:28.000Z",
+     "lang": "ja",
+     "score": 0.3799489622552249,
+     "matched": [
+      "上昇"
+     ],
+     "ageDays": 5.3065634490740745
+    },
+    {
+     "title": "【日本株】2027年の日経平均は7万7000円へ！金利上昇を考慮したPBROEモデルで予想 - マネクリ",
+     "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE0yT1p0dEttOUR0N3B1SEwyQm03VlZMaXczdGhuTmNfUVZja0w4MmZLMGdoRkF2ajM2c2FBclBzamdubHVSZDFkbEhHbnJtTUY2RDA1SNIBV0FVX3lxTE00d2puaThMVlBSaUR1X3p4VmM5VGYySWszU19RcXBXeEtqdVZRWm1FRHhUSDBsU2lma0paakRwSjJFU05sSEMtMnRlR2RBOEM3X19EYVZXZw?oc=5",
+     "source": "マネクリ",
+     "pubDate": "2026-12-02T07:20:00.000Z",
+     "lang": "ja",
+     "score": 0.3799489622552249,
+     "matched": [
+      "上昇"
+     ],
+     "ageDays": 6.006193078703704
+    },
+    {
+     "title": "【2027年の日本株相場展望】日経平均7万5000円へ。上昇が加速するのは2027年後半 - マネクリ",
+     "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBDSFd3dmRoMTdmb2MxZWFXczRESEhLWDZ1NVVUSy0xaU1lUGRnQkQ0c1pGNXNCNXRSbmxGT2hrSTREcVJFR3MzX1hjRU1RYXpReWgzY9IBV0FVX3lxTFBnLTI1bk44NV9TaWJ0cFdxSUpJX0RGWER1UnY3YUo0U1hIaUhxaU1UQ2pzcDFsWkNXM1BrajQtY183QXh1Xy1uSlVCVjU4M1NDYm9kWk9NMA?oc=5",
+     "source": "マネクリ",
+     "pubDate": "2026-12-02T23:05:00.000Z",
+     "lang": "ja",
+     "score": 0.3799489622552249,
+     "matched": [
+      "上昇"
+     ],
+     "ageDays": 5.349943078703704
+    },
+    {
+     "title": "米テスラ株が10%安、統合プレミアムが剝落 スペースX3%下落 - 日本経済新聞",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9ONC1Zd3NCaHFtYjBWTVdickh5d3BUYkxVNUYzeUZNWWk4QU1ubUxna041VTE3WXJudGtUbU1vNmdjUVRXVjFVbGlROHFmMjFVelItTlZTY3VDa3Rrb3RNMUJ5VkFfN3hGYVNSdw?oc=5",
+     "source": "日本経済新聞",
+     "pubDate": "2026-12-07T15:24:01.000Z",
+     "lang": "ja",
+     "score": -0.3799489622552249,
+     "matched": [
+      "下落"
+     ],
+     "ageDays": 0.6700703935185185
     }
    ]
   },
@@ -290,27 +288,39 @@
    "id": "europe",
    "name": "欧州",
    "short": {
-    "score": -0.3799489622552249,
-    "confidence": 0.2,
-    "n": 1
+    "score": -0.37994896225522495,
+    "confidence": 0.8,
+    "n": 4
    },
    "medium": {
-    "score": -0.21452014447744397,
+    "score": -0.3799489622552248,
     "confidence": 1,
-    "n": 11
+    "n": 10
    },
    "headlines": [
     {
-     "title": "止まらぬユーロ安、フランス不信と「利上げできぬ」ECB - 日本経済新聞",
-     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE8zNFJMcjZ5dVZYWFB4NXV3Y2xEbG9fb2hTWWdDNXB2WGo4TlJzaFVybHgzdXZpQlMtT1VuN2dXU1FXVF9qY01UOHdXM0NMR3BFYmlBWG1TVGVmVEpQWFkzbjQycG5JbFp3c0p5ag?oc=5",
-     "source": "日本経済新聞",
-     "pubDate": "2026-11-30T02:00:00.000Z",
+     "title": "ＥＣＢ、さらなる利上げがおそらく必要に＝仏中銀総裁 - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE96YW93Ri14bFZDLXN5V3FHdDIxWmdEeUQyWGEyeVlOOVhkZUhzbnI4eHRYTEFLR2lLRW5rYVk3MU9aVTVabHlFX3BmSGVzdFZpMXk0WS1faXY4RFZYRDhJWGpJQ2Foc0dDcDVDLWl2RHl0S2J1MG9RVGU1R2t3UQ?oc=5",
+     "source": "Reuters",
+     "pubDate": "2026-12-06T23:27:43.000Z",
      "lang": "ja",
      "score": -0.3799489622552249,
      "matched": [
       "利上げ"
      ],
-     "ageDays": 5.061390590277778
+     "ageDays": 1.3341676157407407
+    },
+    {
+     "title": "ECB次期チーフエコノミストのブルネルマイヤー氏、「心配無用のインフレ」実現を主張 利上げ路線で意見割れる - BigGo ファイナンス",
+     "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE8wNkVxa3l6bzlaYVp1cEhWQ19wU3R0ZHdIcXpBOFdtOGYySUV4dy0wa3lrdUllaUdmTFZBdTY4SUZHWnpHVEZxWmJhNjFNZWNQenViUHR0UmZDc3FIZFpjYmxwNW1taGtWTVR0YVZFQzBubVJ6?oc=5",
+     "source": "BigGo ファイナンス",
+     "pubDate": "2026-12-07T18:55:00.000Z",
+     "lang": "ja",
+     "score": -0.3799489622552249,
+     "matched": [
+      "利上げ"
+     ],
+     "ageDays": 0.5235541898148148
     },
     {
      "title": "ＥＣＢの12月利上げ「賢明」、インフレのピークまだ＝レーン専務理事 - Reuters",
@@ -322,19 +332,19 @@
      "matched": [
       "利上げ"
      ],
-     "ageDays": 2.3890989236111113
+     "ageDays": 5.55612363425926
     },
     {
-     "title": "ＥＣＢ利上げ必要となる可能性、インフレなお高過ぎ＝独連銀総裁 - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBjYk4zbTJLeUJCYVVUSTd5RlFkc245RThPNnRYcHlyanpLNENWU3czWDYwQjVGbUJLWThBcEhaVTZuSjZZN0hCYkItc3U4ZmhwVUp2WllSY183Q2lfQUY2NFJlSFk1LWNISVFlV0RQSGJyYmp0UVZXdE1td3ZOZw?oc=5",
-     "source": "Reuters",
-     "pubDate": "2026-12-04T15:25:45.000Z",
+     "title": "ECB次期総裁デコス氏、漸進利上げを支持 議会公聴会で継承姿勢 - BigGo ファイナンス",
+     "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBkODZ3eVFpbVhCSXZMR2FhRHpNRG0wUXFQZGZhZlJRc3E5MmZsbE43bTJoUDR5V2c4N00zaFNOQVJxWWZXMWw1YWYtN3p2bENQTzRZX3dHMWVfRm5hUjhpbGY2QkhtSkdMSEZTN2ZjWmRRc09R?oc=5",
+     "source": "BigGo ファイナンス",
+     "pubDate": "2026-12-08T03:35:00.000Z",
      "lang": "ja",
      "score": -0.3799489622552249,
      "matched": [
       "利上げ"
      ],
-     "ageDays": 0.5018419791666666
+     "ageDays": 0.1624430787037037
     },
     {
      "title": "ＥＣＢ、今月の利上げ必要となる可能性＝オーストリア中銀総裁 - Reuters",
@@ -346,55 +356,43 @@
      "matched": [
       "利上げ"
      ],
-     "ageDays": 2.6347239236111113
+     "ageDays": 5.801748634259259
     },
     {
-     "title": "ユーロ圏11月インフレ率、3.7％に低下も目標上振れ 12月利上げ観測変わらず - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9Wb1JMa3VoaVdvQ3hqUGt6MXhZRXJvLXRaRWs3cDJhV2ozTDRTbHlXLUs2Z2l2TG9YVjVCMnVVaDVNeVd0MGVVc0JKbWpVdlF6ekVIRE9OZUhCS3o3VWlaV2o0bGI4SFNEb1JBLVBUX3FPMW9kZ0owV0NRV0d6dw?oc=5",
+     "title": "ＥＣＢ利上げ必要となる可能性、インフレなお高過ぎ＝独連銀総裁 - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBjYk4zbTJLeUJCYVVUSTd5RlFkc245RThPNnRYcHlyanpLNENWU3czWDYwQjVGbUJLWThBcEhaVTZuSjZZN0hCYkItc3U4ZmhwVUp2WllSY183Q2lfQUY2NFJlSFk1LWNISVFlV0RQSGJyYmp0UVZXdE1td3ZOZw?oc=5",
      "source": "Reuters",
-     "pubDate": "2026-12-01T11:36:59.000Z",
+     "pubDate": "2026-12-04T15:25:45.000Z",
      "lang": "ja",
      "score": -0.3799489622552249,
      "matched": [
       "利上げ"
      ],
-     "ageDays": 3.6607077199074074
+     "ageDays": 3.668866689814815
     },
     {
-     "title": "ECBラガルド総裁「慎重姿勢が妥当」、ユーロはドル高圧力で下落 - BigGo ファイナンス",
-     "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFB2UDNhemFmU0tpbE81X0hHeHpYUkVYWGJDVUdwclNFMFJzM1ZWM0xEQy1qV2laTDFsOUxtNGhwUlBqQTFlTDJEOURiSUkzOWFUWGRxZXNqWmNyZzdFUEZfWURlSUN4WDRPaUZ3VkxXQ1JlS3V0?oc=5",
+     "title": "ECBの12月利上げはほぼ確実に チーフエコノミストのレーン氏、インフレは来年初にピークと指摘 - BigGo ファイナンス",
+     "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9MdUtYM09sQ21EZ1JMZTZiS0NscVFWNVZkd3NObkt5ZFlwcXdCbUhBQlBYbWZlNll0TG8xRkotaDVJTlVheUtUSlVfWUJnSnlVUi0yMjBDSEx5MlFFSzRWVDBDaXNGc0pZdFVVNUh2djFaUHl3?oc=5",
      "source": "BigGo ファイナンス",
-     "pubDate": "2026-11-30T15:55:00.000Z",
+     "pubDate": "2026-12-03T01:56:00.000Z",
      "lang": "ja",
      "score": -0.3799489622552249,
      "matched": [
-      "下落"
+      "利上げ"
      ],
-     "ageDays": 4.481529479166666
+     "ageDays": 5.231193078703703
     },
     {
      "title": "アポロのスローク氏、12月のFRB利上げは「欧州の2011年と同じ過ち」と警告 - BigGo ファイナンス",
      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE8xVUdmMHI3SUt0eFIyOXlxNnlxLXp3dnhPbGFhZk9VRkdpRlBkay1XYXFUUDRXVVVqTUstcWNjbmxOdW5wVHFQVHF1Q3BiNGtJaENFOWN5OGJ3RUswcDZUMDBpM0ZNMzQ5VjFVWU1SQ1FSc2lj?oc=5",
      "source": "BigGo ファイナンス",
-     "pubDate": "2026-12-01T19:05:00.000Z",
+     "pubDate": "2026-12-01T19:11:37.000Z",
      "lang": "ja",
      "score": -0.3799489622552249,
      "matched": [
       "利上げ"
      ],
-     "ageDays": 3.3495850347222222
-    },
-    {
-     "title": "インフレは主要経済国において金利上昇圧力となっている。 - Vietnam.vn",
-     "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQNldhWEZhbmk0d0ZlcXdsV1FwMEFyQ0RxMWctTkdBaFNRRkZudzFXci00SDNhMGNDY29oT3p6cjRwZ25nVUVzWkVkOHN3Y0phcms3azRldmtQN2YwV2RzNnlmWnZqTlhwcFRELWF6TlA0ZE1RMmNmXzA0c01OVFFsdmdpMERhanRvVGQ4?oc=5",
-     "source": "Vietnam.vn",
-     "pubDate": "2026-12-02T13:47:06.000Z",
-     "lang": "ja",
-     "score": 0.3799489622552249,
-     "matched": [
-      "上昇"
-     ],
-     "ageDays": 2.5703489236111112
+     "ageDays": 6.512014837962963
     },
     {
      "title": "Eurozone Inflation Slows More Than Expected; ECB Rate Hike Remains on Track - Morningstar",
@@ -406,19 +404,19 @@
      "matched": [
       "rate hike"
      ],
-     "ageDays": 3.656251701388889
+     "ageDays": 6.823276412037037
     },
     {
-     "title": "ECB's Lagarde warns of rising inflation and weaker growth as energy shock clouds euro zone outlook - Business Upturn",
-     "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQRUd4RlViMHJ6alhrc1BrbmRsQ0NqMmFnRVRPbTZfOUxYSjIzT2pkTHR4bWxTM1RrY3F1eWFURk5vWHoyMTR5SFpId2VQeW4yV3czM3Z3N2FMbURrOERGOEd5UkljM3J3dHh1T2lpeThoM3dtVjc4b2pUZE1DbHFjVHpKN2p6aFVYcVZoSFJqcm12ZnE1X2JSYXpDYVFWdVo4cFRaaVRUZFZBUWJjcGxYaWxEUmhTbEg4ckNPS3pPWk5yT1NPUWgxRlR0SQ?oc=5",
+     "title": "Bundesbank chief backs ECB rate hike as German economy proves more resilient than expected - Business Upturn",
+     "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNTHVDQlllU1oxbzRqQS1uSDBGUWpVOTRDUlRsREJMVXZtRUVCOVhZZWlkeHNsOF9fOEhiV2Z4cFFJUEYxVWxtVzkwU25uUjY4MTVvYTBlWWltOHRSS3lQcTNxSkd4M2ZpNHVQUmJVVG1yMHNXaW9vZ2J0UkhaV21KSkQzZDdyaHNqaFZLVldiNXRReTFHeUtXaXBxYWtEaHFhWGhOemhZbk1yM2lQRHlVRktoclZUckZsQURYUVlsU0Mtdw?oc=5",
      "source": "Business Upturn",
-     "pubDate": "2026-11-30T17:21:10.000Z",
+     "pubDate": "2026-12-07T11:31:10.000Z",
      "lang": "en",
-     "score": 0.2913126124515909,
+     "score": -0.3799489622552249,
      "matched": [
-      "growth"
+      "rate hike"
      ],
-     "ageDays": 4.421691516203704
+     "ageDays": 0.8317717824074075
     }
    ]
   },
@@ -426,28 +424,27 @@
    "id": "china",
    "name": "中国",
    "short": {
-    "score": 0.04270548232346877,
+    "score": 0.45580954387533984,
     "confidence": 1,
-    "n": 11
+    "n": 13
    },
    "medium": {
-    "score": 0.03564560447797645,
+    "score": 0.3389041369385749,
     "confidence": 1,
-    "n": 25
+    "n": 30
    },
    "headlines": [
     {
-     "title": "China’s Factory Activity Slump Comes With New Deflationary Fears - Bloomberg.com",
-     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQclBJTnBRd3hfd1lVYUMwczRJaGpSVFIzWUVoeUd1UEUxMEVrLWZURVF3TUk2cTByUXRoNzlONUV2UTB6V05xSDRXbC1YUE5NVkRtcFNpUVdhbDlyc0h2ZElwcV9OOEJpa0RORkd4SXJWdGZ0QjlDT2UxQWlKVVlWVi1HYnU5R01tMHVwNGVxZTY4N05pSXZIVGN1NDdjelBPSkY0cFpqdDVmc2FyYS1VeHI4dTQ?oc=5",
-     "source": "Bloomberg.com",
-     "pubDate": "2026-11-30T06:25:00.000Z",
-     "lang": "en",
-     "score": -0.7615941559557649,
+     "title": "26年の中国成長率4.6％に上方修正、ＯＥＣＤ - NNAアジア",
+     "link": "https://news.google.com/rss/articles/CBMiRkFVX3lxTFBFUGs2UkVCX2xCTVAxd2lfcml1a3BvZ0JLaTc3VFo0QW1UT2lLSHlmRFZlTGMyVUxxRFkydWFCQUt3bXRNV0E?oc=5",
+     "source": "NNAアジア",
+     "pubDate": "2026-12-07T15:00:00.000Z",
+     "lang": "ja",
+     "score": 0.7615941559557649,
      "matched": [
-      "slump",
-      "fears"
+      "上方修正"
      ],
-     "ageDays": 4.8773628125
+     "ageDays": 0.6867486342592592
     },
     {
      "title": "ハイテク銘柄が短期間で44％急落…国営メディア「中国経済を悲観するな」の大号令も隠し切れない不況の足音 - 現代ビジネス",
@@ -459,7 +456,7 @@
      "matched": [
       "急落"
      ],
-     "ageDays": 2.3091452199074074
+     "ageDays": 5.476169930555556
     },
     {
      "title": "【写真】ハイテク銘柄が短期間で44％急落…国営メディア「中国経済を悲観するな」の大号令も隠し切れない不況の足音（藤 和彦） - 現代ビジネス",
@@ -471,19 +468,43 @@
      "matched": [
       "急落"
      ],
-     "ageDays": 2.1929299421296298
+     "ageDays": 5.359954652777778
     },
     {
-     "title": "China’s winter sports scene heats up as flights to Olympic venue soar 270% - South China Morning Post",
-     "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxORUdBY3o4N20zZG1xcXdacU5tcmJRaUFmMk5JYWQ0NTRrV1FWSFA4OXY2ZS1hTzdXY1BTOEpGSlFHSDVVNWpSaW45ZWotYjFFN19waWRWd2V3WTNkaHZKbVZ2YkxYRGRKQ3FLVlRrOFdzT2pNdWYzSmxYT2RIYzBmMUg0Yzh2MWFINjA2VEw2NldNNkg4RHBTTXJ0Q0xORmdwUmVySk9YdGtwRG1pdi1LRnZYb0dYYkRtbVhKVGV5MNIBvwFBVV95cUxNVDc1VFY4SlJURFZPenppa3E3Mko2aVp4ZXg1ZXYtc2hGbjBDVWZBc3I1NFFhZHVlenpSRTJzaG5VMGozSHdORk9kdU9qQkxsSlVjdlBXV2ZheE5ZRm8tTTBHOUFCUkpQVVhPVzR3bmVycEhMbUNHYzlSZmdicDVqczRkOVd1YUN1YWpTSG9TN2ZJZ09YeGY5YVV4TWk2VTNiZDExaC1JLWloX2Y0R3k2SGd1dEYzWXZFSlRybS1CWQ?oc=5",
-     "source": "South China Morning Post",
-     "pubDate": "2026-11-29T03:00:15.000Z",
+     "title": "China’s trade surplus edges closer to last year’s record as November exports soar - WRAL",
+     "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPdWR0VURHTVB2LUdyTU1abHZRYUVycm42N1NSSGpZTFY4YnJUcDBzaFNSaEJmTG54Z0luaFYyRGN6RkZRUXh0OVh1SU5rdzBPWEpFcHZfaG5yU1hKdXhISkQ5a3ZyUmxhcl9wNHhUdHlUcTFsdXBFYUlVNkp4N1RrWThQcUtZTzZUM0IzNi1wUnYyUjA3bmZWZEozUXNiSjl5SXpaUnRHd29kcHcyTHR3c0M4clhWWTct?oc=5",
+     "source": "WRAL",
+     "pubDate": "2026-12-08T03:40:53.000Z",
      "lang": "en",
      "score": 0.6043677771171636,
      "matched": [
       "soar"
      ],
-     "ageDays": 6.0195503125
+     "ageDays": 0.15835743055555557
+    },
+    {
+     "title": "Breaking | China exports jump 30.2%, imports surge 41.8% in November - South China Morning Post",
+     "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPN2dHN3FBc0pLc1AyTUF2aU5MaUMteE9QVk1XWV9sNDVWMFFyTENoa05lTkcxbUoxT3praloxTGkxTHVTU0VwOVg0NWpOTkduc0hUYThTWE5oY1NRSkFRTnMtRTk3OGNTdDAyOUxXREhBM2pwNUlkcUtfc3VQNXkxVTdWYVVCWDNKUkRnMlYydV8xaGRFYUY2b2owVWx3YTdiRUdTNUZBTWRwdWdQbVMtYXpVUXN5d0VSTmw4RVZ5bzFYa00td2dSZmpNMlE4X3l50gHQAUFVX3lxTE83Z0c3cUFzSktzUDJNQXZpTkxpQy14T1BWTVdZX2w0NVYwUXJMQ2hrTmVORzFtSjFPemtqWjFMaTFMdVNTRXA5WDQ1ak5OR25zSFRhOFNYTmhjU1FKQVFOcy1FOTc4Y1N0MDI5TFdESEEzanA1SWRxS19zdVA1eTFVN1ZhVUJYM0pSRGcyVjJ1XzFoZEVhRjZvajBVbHdhN2JFR1M1RkFNZHB1Z1BtUy1helVRc3l3RVJObDhFVnlvMVhrTS13Z1Jmak0yUThfeXk?oc=5",
+     "source": "South China Morning Post",
+     "pubDate": "2026-12-08T02:45:00.000Z",
+     "lang": "en",
+     "score": 0.5370495669980353,
+     "matched": [
+      "surge"
+     ],
+     "ageDays": 0.19716530092592593
+    },
+    {
+     "title": "China’s exports jump, imports surge as trade surplus nears record - South China Morning Post",
+     "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOZlVPNFIwU29NaHYwRllpdXVKUi1VU0ljMnJKTzg4VHlKWmJ5LW5PaDNjcXhidDJON1l6bmtPSmpSMUhfY0FxVThDVHZONDQxVkVEVm82MGlhWktjbXgwaXdtTlByM1lheWx5VU1lRmU4Z1RpWHpSU2xvRVk4LWF4a0Z5RkVQcG5EWHV5Mml6d2R0NkZmaENqajdhb0JGSXFyeHRlcG9zbjUwRHJVTkFoMk5pa3lIRjlQZmZacGs3bk5peG5IRWI1ZzJwenRhQ2t00gHQAUFVX3lxTE83Z0c3cUFzSktzUDJNQXZpTkxpQy14T1BWTVdZX2w0NVYwUXJMQ2hrTmVORzFtSjFPemtqWjFMaTFMdVNTRXA5WDQ1ak5OR25zSFRhOFNYTmhjU1FKQVFOcy1FOTc4Y1N0MDI5TFdESEEzanA1SWRxS19zdVA1eTFVN1ZhVUJYM0pSRGcyVjJ1XzFoZEVhRjZvajBVbHdhN2JFR1M1RkFNZHB1Z1BtUy1helVRc3l3RVJObDhFVnlvMVhrTS13Z1Jmak0yUThfeXk?oc=5",
+     "source": "South China Morning Post",
+     "pubDate": "2026-12-08T02:45:00.000Z",
+     "lang": "en",
+     "score": 0.5370495669980353,
+     "matched": [
+      "surge"
+     ],
+     "ageDays": 0.19716530092592593
     },
     {
      "title": "‘Keeps eating into profits’: China’s electric truck surge hits insurance wall - South China Morning Post",
@@ -495,7 +516,31 @@
      "matched": [
       "surge"
      ],
-     "ageDays": 0.9647817939814815
+     "ageDays": 4.13180650462963
+    },
+    {
+     "title": "China's exports surge nearly a third as trade surplus nears another record - Yahoo Finance UK",
+     "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxON3ZFbjg4WjJYS0tfWWxMajN3eXR1UXg1MWNhX3o0WjZYemZ1TUlJQ19lTlkzSFNRQ29tVGlmWjJyQzIxTWJqcjdzVHl3ODFqamFVX3NrV29ka3FvTWt1N09maVR2ZmtjNVVVREpYR2dTYjVxdmtQd216UXh6Q19EUjFNYnNEQnQ3TGc?oc=5",
+     "source": "Yahoo Finance UK",
+     "pubDate": "2026-12-08T05:50:00.000Z",
+     "lang": "en",
+     "score": 0.5370495669980353,
+     "matched": [
+      "surge"
+     ],
+     "ageDays": 0.0686930787037037
+    },
+    {
+     "title": "中国貿易黒字、1─11月で過去最高1.16兆ドル ＡＩ需要が輸出支援 - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPbGVmNUFnRFhRXzZmSXBKN2twMFdlYWdQSFFPc1Z2UHc4UDUxOFp4VUpSVUlMLVA0ZFVQTWFZZ1FsbkNFWEZNR0hXRHM1NXBRaTlXV1NHdFVpNkVNazgwdVJLeFZzLUxKZlNFUjljU2x0MU1GVWs2cFZVcXJpYldHYzNfdmM3QQ?oc=5",
+     "source": "Reuters",
+     "pubDate": "2026-12-08T05:40:51.000Z",
+     "lang": "ja",
+     "score": 0.46211715726000974,
+     "matched": [
+      "黒字"
+     ],
+     "ageDays": 0.07504724537037037
     },
     {
      "title": "中国・浙江省、コーヒーメーカー輸出が好調 海外の高品質コーヒー需要を追い風に - 中国経済新聞",
@@ -507,55 +552,7 @@
      "matched": [
       "好調"
      ],
-     "ageDays": 2.050973923611111
-    },
-    {
-     "title": "中国半導体装置メーカー、受注急増 2027年の需要はほぼ確定 - 中国経済新聞",
-     "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE40NWduaEF4aUtvVXltc2lYRTBtYnluQzFyQXdMUEI0dXJ3ZWQ2RWlHdFRUMTNreUNHanNwd2hKdFJMcjZQSVpac0VRdw?oc=5",
-     "source": "中国経済新聞",
-     "pubDate": "2026-12-03T12:43:00.000Z",
-     "lang": "ja",
-     "score": 0.46211715726000974,
-     "matched": [
-      "受注"
-     ],
-     "ageDays": 1.6148628125
-    },
-    {
-     "title": "China’s Expanding Counter-Sanctions Regime Is Blunting US Economic Power - The Diplomat – Asia-Pacific Current Affairs Magazine",
-     "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOZmE0VlFWbkQxbElkUHBmNk9wbm94ejlvcWFKOXdNSHZoU3IwVVgzM19Wd0VnbXI0MEN4Rll1UU05ZVMzaEVRd2x2SjQ0bVZ4NHBjRWYwbUlfTTVfOFZVNTNCTHR6YVZoaEZiVW1sQ2s2UE5PS3pmdzM1NzFTSmtsdkNwUURyTndYU09fSl9wZS1ZbjBUbE5USW1Iekd5S3cwZ2ZJTlk5SQ?oc=5",
-     "source": "The Diplomat – Asia-Pacific Current Affairs Magazine",
-     "pubDate": "2026-12-03T16:48:52.000Z",
-     "lang": "en",
-     "score": -0.46211715726000974,
-     "matched": [
-      "sanctions"
-     ],
-     "ageDays": 1.4441220717592593
-    },
-    {
-     "title": "島サミット中間閣僚会合で中国念頭に経済的威圧への懸念表明 茂木外相が取りまとめ（産経新聞） - Yahoo!ニュース",
-     "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFAzcjJfWmFTM0lMLVc0VXNhZXZkVHVOZWgyYWotbHZkRGlIbGZuY0xHd05CNUFldWlfSF9sUTlDaGZyOEVTVkNvcFR0RG1RbHh0eFdiTndLSlM3YTNQVTg3RVU0ZXgtLVByTURYN1JOZXZVQVhrdVAxR3ozMHRQWUU?oc=5",
-     "source": "Yahoo!ニュース",
-     "pubDate": "2026-12-04T10:30:35.000Z",
-     "lang": "ja",
-     "score": -0.3799489622552249,
-     "matched": [
-      "懸念"
-     ],
-     "ageDays": 0.7068188310185185
-    },
-    {
-     "title": "中国製造業、11月も縮小－PMI49.4、内需回復せず輸出が下支え役に - Bloomberg.com",
-     "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE8zV1AzOTV6Rk5VMkREcDMwR1NXNjBOUFVCbjR3YlpQQ3B1LUpJb3F0bTN3N0d0VTIzTVM2Yi1xMk8zMDB4ZW4xMDA5MFh6NHJHOVY5Ym9CTlFBZHhrZzhOTGJyU2luS1FyS1AtandWRWxxS3pweEpz?oc=5",
-     "source": "Bloomberg.com",
-     "pubDate": "2026-11-30T01:59:00.000Z",
-     "lang": "ja",
-     "score": 0.3799489622552249,
-     "matched": [
-      "回復"
-     ],
-     "ageDays": 5.062085034722222
+     "ageDays": 5.217998634259259
     }
    ]
   },
@@ -563,39 +560,52 @@
    "id": "middle_east",
    "name": "中東",
    "short": {
-    "score": -0.40417230000268195,
+    "score": -0.3697782314189681,
     "confidence": 1,
-    "n": 6
+    "n": 13
    },
    "medium": {
-    "score": -0.12061995750414006,
+    "score": -0.30711948206758305,
     "confidence": 1,
     "n": 39
    },
    "headlines": [
     {
-     "title": "ケンコーマヨネーズ、中東情勢の影響等で減益も、売上高は中間期として過去最高 主力の調味料・加工食品事業がけん引 - ログミーFinance",
-     "link": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE1CTllSSmd0ZFI2ZF9CazJOaV9WWFFpTWRWUDZOaVYxcFJUeF9KanJnWUlxdWtXTXdZMGc4SDR2YUlZS0c3T0E?oc=5",
-     "source": "ログミーFinance",
-     "pubDate": "2026-12-01T08:00:02.000Z",
+     "title": "ＡＮＡＨＤと日航、燃油高で減益 増収も中東情勢悪化の影響続く - 山陽新聞",
+     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9uYmVjdFBIZVE4S0s2Q2Q5X1I2TnhDWFg5ZkRvWk1RSmVpTUh4dUZ0d29MbzZGNk1DcEpzQ28yQlpwanJkMDJYYTQtVEhON2I4QXVKUGdfcTFDNlk?oc=5",
+     "source": "山陽新聞",
+     "pubDate": "2026-12-05T08:00:00.000Z",
      "lang": "ja",
      "score": -0.6640367702678491,
      "matched": [
       "減益"
      ],
-     "ageDays": 3.8113674421296295
+     "ageDays": 2.978415300925926
     },
     {
-     "title": "ケンコーマヨネーズ、中東情勢の影響等で減益も、売上高は中間期として過去最高　主力の調味料・加工食品事業がけん引 - まぐまぐ",
-     "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBtTlVPQ2x3NTUwaV8yZkd1eG1CVEl0cEhieVVYRE5NSlM1dmNpeFR4bm5XVm9tRzl1Tm5OeU14RUNmTGd2RXJDY094NUYzNk1GT3fSAVJBVV95cUxQbU5VT0NsdzU1MGlfMmZHdXhtQlRJdHBIYnlVWEROTUpTNXZjaXhUeG5uV1ZvbUc5dU5uTnlNeEVDZkxndkVyQ2NPeDVGMzZNRk93?oc=5",
-     "source": "まぐまぐ",
-     "pubDate": "2026-12-01T08:39:39.000Z",
+     "title": "ＮＹ株１０００ドル超の大幅下落 中東緊迫化やＡＩ懸念重荷 - 山陽新聞",
+     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNd2Q2RmFVcWFsSEZNMzg4bC10QkZiNzB3U1NwbWE4dlRpU2NDNmt1MHhmeWpsVWM0Z3ZXYnUyUVdyQm9DTUlySkJ3WVhfUlFGcFNhaWxxTktyU3cwNnZJMm1TN1B2VHlLSXJtTVFJQ0FtWjlRZTVERXR0M2FzeTNnVlVDTjFQT2JX?oc=5",
+     "source": "山陽新聞",
+     "pubDate": "2026-12-05T04:20:16.000Z",
+     "lang": "ja",
+     "score": -0.6640367702678491,
+     "matched": [
+      "下落",
+      "懸念"
+     ],
+     "ageDays": 3.1310078935185186
+    },
+    {
+     "title": "PEGASUS Research Memo（4）：2027年3月期中間期は、中東情勢の影響等による需要減退で減収減益 - ｄメニューニュース",
+     "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQUGtBa2JKNERSclZwaGlKOEdNUENFX3pWcHVZUXpkb3ZZb1lqcmJHSmJ6YWUzc29TdVJHNk8zVWFqOFdZbnRHZG5IMGk4R2FhQWlucWI1YzRHMHBlQTlMYmd4bHZCNWJZZFRBa1hYdDNlbWVORFkzU3lVQ2dxRkRNOUVoLW5YSHfSAYwBQVVfeXFMTnBVU3pQMldYdlBqSTFZUlNhQkY1eUNvQ2JiaGdXcmUwcEZFTUdPX3N4cVJJSWFjdmFGSy1SUERvWlU1UnNDLWc3QmR5MU1JcjRaWko0cFlfWmh4LV9SRWJuekwxb0tiTDdsdWUya1d4cUxIb3hPUDBxeGgzb1VGaDAwSHlYMldwMWUtc1A?oc=5",
+     "source": "ｄメニューニュース",
+     "pubDate": "2026-12-07T03:04:00.000Z",
      "lang": "ja",
      "score": -0.6640367702678491,
      "matched": [
       "減益"
      ],
-     "ageDays": 3.7838558680555554
+     "ageDays": 1.1839708564814815
     },
     {
      "title": "Dubai hotel revenues plunge by a third as conflict continues to hit tourism - The Independent",
@@ -607,55 +617,68 @@
      "matched": [
       "plunge"
      ],
-     "ageDays": 3.5183350347222224
+     "ageDays": 6.685359745370371
     },
     {
-     "title": "Iran currency hits record low as Middle East war tensions persist - WRTV",
-     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOT0tRVExJQkRHUXN3ajEwVDFiUEFkTzVOTG5ZM0p5MU80QVFHUXFGUFR3ZkFrZFk2dUJkajdUbkRydmp4RXNkc3pCNHg1RlBIRXA5UkxxS3k0YnRDZWE0MGdRdk1xUmlYWkJjSVFubWg5QUo2LW50WjZaWVpwRkk0bENiZ0dQcXF6TEJxX3Qwb0VDVzBnYlB4di1OZ21paGVTd0U4?oc=5",
-     "source": "WRTV",
-     "pubDate": "2026-11-29T19:25:00.000Z",
-     "lang": "en",
+     "title": "中東情勢やサイバー攻撃念頭に石油備蓄を議論、ＡＳＥＡＮ９か国の担当者が千葉市で研修 - 読売新聞",
+     "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE15UnRpb1hsMWhKMFFWLU5sRU05UWw2c2doY0xVSG5LT3JnbXlKVjNOdFk3REkwQnUzcnk2UmtZMTlVY3JNdm80Q3VhTVdyTFZxRkQzSVNmRmh4bHR6MzVhcm5EN1g?oc=5",
+     "source": "読売新聞",
+     "pubDate": "2026-12-07T09:37:00.000Z",
+     "lang": "ja",
      "score": -0.6043677771171636,
      "matched": [
-      "war"
+      "攻撃"
      ],
-     "ageDays": 5.335696145833333
+     "ageDays": 0.9110541898148148
     },
     {
-     "title": "'Last-ditch attempt'? Political tensions soar in Israel with Eisenkot poised to oust Netanyahu - France 24",
-     "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOcWh5c1FGbXlISzI0cC03X3BRY1R6dmJKNGM4TUtPaXFTSnZ1eXRwX0txcWxHZUJvSEU1RFNNQ1F0TmNXWC1MNGMwN3g4R0VxX01CanVLUldIXzQtTUhDVTlkZGVUZTZ5WjVHcmEtNl9yZkYxc3hIWlZMTUVQUFBTdkU5ODVYWGQ2RXZNc0RHZ3pQd09iUllzVlhhQ0toVjhFdUkybVAxYURNeGpOUmtaM1p0dUhqUEZ1dzZNbW9WQUFpT1czbFM2VWpFZjYxZDNrRTl1NGVBVQ?oc=5",
-     "source": "France 24",
-     "pubDate": "2026-12-02T19:10:59.000Z",
-     "lang": "en",
-     "score": 0.6043677771171636,
-     "matched": [
-      "soar"
-     ],
-     "ageDays": 2.3454299421296296
-    },
-    {
-     "title": "Middle East tensions: Houthis blame Saudi Arabia for Yemen strikes; Israeli attack kills 2 in Gaza - The Times of India",
-     "link": "https://news.google.com/rss/articles/CBMihwJBVV95cUxQcThQQ0FZRF9MMVhKbGQ4QUh3R3JORFBENDhjRkxkRHotczhwVl90LUZvRUk4SU9odDcta2RDbTl0YjY5YkE0VE9xSFRrZDhKdUxSYmVoTnhyaExTVS0yQUVvYVF2UnNVb2EtLWN1UGZyT2NEeERoM3c0ckx0czJuSjZ1MnpfZzdsVkpKRy0xRUNMNl95U1JIZE05Q0dRM0loV2hNbGxKX3VXU1oxSVBPNVdCNnQzM1pJdFlwWnlmM2plN0VJbzdZLUl1Vk01RzRGS3NfaEtFdVZ2Z0dsWk03Zmcwb2VhZEcwX0x1M1B2SU5ZRWU2bVNOLXp4dlhheXdVaGdXaE1La9IBjAJBVV95cUxPeVdJY2xpOWNUci02aGhFbG1xQW9uU05WVFFMNjRrNHdMVmMtQ2JQNllkZEtnMmRiMnN4UHMwV0RPT184TjI4WUpwS25sX0U4Z09Gdy1CTldOS09hVjg5TmcxaTVfTXVMUFU5MjNVQUt2QmpwbUhaWnVQWUt4bkZlMHpNWGdaRmpfbWpCVThmWHFqYlcxWHhWbF8xbXNUWVNtLVBBRm5YOVJ1VUUwRE5TU0h4X1ZSXzFjbnJTS1EzQW5PWFJLbEtyT19hT3JfRzg1aFFYaDI2NFRGajgyanV5Q0o4V2RBN2pjYmRKMGk1OFp6UWtKc1lVXzBMZmdscjRBek9ya3pQbHAxT3FR?oc=5",
-     "source": "The Times of India",
-     "pubDate": "2026-11-28T10:00:00.000Z",
-     "lang": "en",
+     "title": "中東情勢、利上げ、AI市況…九州の主要企業は先行きに警戒感【アンケート回答企業一覧】 - 西日本新聞me",
+     "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFB1cFFLTnRpMk5OeWVLRXNXaXNWWUxlLUxUOVJuSjAySTJOQmJ2RzgyVW1CZl9qdFlkMk9KSUZyMzYtNG9RYnl3c2dVRzM2dzZzWjNlQ253?oc=5",
+     "source": "西日本新聞me",
+     "pubDate": "2026-12-07T21:00:00.000Z",
+     "lang": "ja",
      "score": -0.6043677771171636,
      "matched": [
-      "attack"
+      "利上げ",
+      "警戒"
      ],
-     "ageDays": 6.728057256944444
+     "ageDays": 0.43674863425925925
     },
     {
-     "title": "Middle East war: 10 things UAE residents need to know tonight, December 4 - Gulf News",
-     "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQdk1TY0Z2UUlqOGh2MHJlaUZXMmVaQWZWUlo2QVV6eFNMOEc4RHZZXzJ5NGV2YmZ0cXpWbWsyTU8wRlc5SGpYYVpxUl9FYzYxbko1OUNBakkwcDk4eFJJT0lSMU83VnZOT0wyUWpHRTMzY3d3RTJnaEVsZFhfR1dXZmphd0tFOUNxY19rOFh0REszbXA1NGZlLUtyTVlaaUVXeE1mS1FoTXVqYjR4WlpKTS1rdWVfZ9IByAFBVV95cUxOMmpWNmxTZWRNYTdLZjZhbW9ObFo3SnBxTWFSeHVkQng1bU1iMXlXMXA2WjB2SDUxN3lUaERBTElPVC1JWTBob05Sa0kweld6ei11T3Q2d3dHSWpfbnhmRWNVMEZROUdHMkxzOW8yTGcwV3ViYzREbXNDM2hwNk4xVGtSRkQyNXRHcXJrYlVURkc2YWFuRlk4N0Z3TUUwWUhISGVxWU90Mjc4cGQ4ZHB3Vkh2VFp0M2tWYXI0WlR5R2g4S1ZIYWZmVA?oc=5",
-     "source": "Gulf News",
-     "pubDate": "2026-12-04T16:14:06.000Z",
-     "lang": "en",
+     "title": "中東情勢やサイバー攻撃念頭に石油備蓄を議論、ＡＳＥＡＮ９か国の担当者が千葉市で研修 (読売新聞オンライン) - Yahoo!ニュース",
+     "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPQ3Ewc2VkWndmUlFSdzFjci1OZkgxc2pxQ0liU05ndnZHaFNWOFlLU1RCOTBfRm4tTVJYU21kVThJVDdIM1hHak9uNkhWWWxVM0twU2ZSaW00d0hNX2V6ZkI0N3ZkX1lsZ3BqSFhBeVBBeHBLcWxPc3FrRU9hSVhOTGFERTZpMmVPalZtRVJ3?oc=5",
+     "source": "Yahoo!ニュース",
+     "pubDate": "2026-12-07T09:38:00.000Z",
+     "lang": "ja",
      "score": -0.6043677771171636,
      "matched": [
-      "war"
+      "攻撃"
      ],
-     "ageDays": 0.46826559027777775
+     "ageDays": 0.9103597453703703
+    },
+    {
+     "title": "ネタニヤフ首相 ハマス軍事トップ標的に攻撃を発表 【アベマ厳選】注目の最新&独自ニュースをチェック! | 中東情勢 - ABEMA",
+     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9rNjl3aU5LUTZnYWk2VmJCbE02X2xJemtVelhzb0VxNkdPSktNNnliVEYwRi0wNDUwY0tPeDNPR0xhZURORDB4ZjRyajdwQm5VSHRudXkzVDBBUQ?oc=5",
+     "source": "ABEMA",
+     "pubDate": "2026-12-06T22:34:01.000Z",
+     "lang": "ja",
+     "score": -0.6043677771171636,
+     "matched": [
+      "攻撃"
+     ],
+     "ageDays": 1.3714592824074074
+    },
+    {
+     "title": "中東情勢やサイバー攻撃念頭に石油備蓄を議論、ＡＳＥＡＮ９か国の担当者が千葉市で研修 (2026年12月7日掲載) - ライブドアニュース",
+     "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBTUUlJQWFzc3dlQ0QtQ1Y0ajEzZm9GUEhLUEZhMi11TFN2QjZsYV85ZDFwdHd3cThKQXo5SFJvS0UxSlZpWk9RM1pkM3F2ZGc3ejdEV19BLXBPM1gyV0E?oc=5",
+     "source": "ライブドアニュース",
+     "pubDate": "2026-12-07T09:37:00.000Z",
+     "lang": "ja",
+     "score": -0.6043677771171636,
+     "matched": [
+      "攻撃"
+     ],
+     "ageDays": 0.9110541898148148
     },
     {
      "title": "Middle East War: Trump says pilot rescued after F-16 lost near Iran - Gulf News",
@@ -667,31 +690,7 @@
      "matched": [
       "war"
      ],
-     "ageDays": 0.049122071759259256
-    },
-    {
-     "title": "Middle East war: 5 things UAE residents need to know today (Nov 28, 2026) - Gulf News",
-     "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQMnNMN3lTTERQbWNLZmR6LVA5YmhMelYwY2xiVldQT29LcHpLYm1IV250YUVFVkVRMXFGSGRwMnowMk1oSk1uS3RHRzd2ZXVUcE8yUGZWN1E5Yk9jUE5Sbkt6akttMEZXMXUxUkdRTTNCT3h6OTJjZW44UG9DTWV2dlI1bzRyQm5zR3F6enlESW5meUZ4djJyOE1QZTB3ZjdVb2FvN2hhVGRRQdIBugFBVV95cUxOd2xNbl9Iajd4OWJoZWtQUXhETkdLb3hZRW9xUkZQemdxTVJTbFZKNmsxM0xRVzhlUmJEVTc0WEhCSV8tYWhTY0dhSzhBcGhDd1VvSHlrUjVfNVJENmxEZGRsM1FYX3E0RjBSMGc3dWlZaEJfaXBROE9yNzFqdUYyT2xMUWlxdWdKd0pxalhMTmtmWHJzbkMyVV9PY0ZHQ21YcmxkSkJBRUwxWW5KVjVmUFYxV1BHUGdXdFE?oc=5",
-     "source": "Gulf News",
-     "pubDate": "2026-11-28T15:10:21.000Z",
-     "lang": "en",
-     "score": -0.6043677771171636,
-     "matched": [
-      "war"
-     ],
-     "ageDays": 6.512536423611111
-    },
-    {
-     "title": "Middle East war: 9 things UAE residents need to know tonight, December 2 - Gulf News",
-     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNUXlMaXlZYkJfVlI2R1d6YlBQTzJ6VDVFTUg5SVhhUTlpd1FjbDJTaVFFdDIwaDZvalFxV0tpZUk3YnVjRFJ4Wm1lSmp3Mnc2OTc0bkJxM3BmRTlvd0xHYk5OanJudl9OMUNsT2RHTXJJNVVsZDBQY1MyRjJYVVV1R3drTVowRVRWSldRbWxycmVwSmVVYzVLZXhtWnYxY25qMzRXbnl2TVk3dUXSAbsBQVVfeXFMTy1iMmZSZnZCdTRtTE1hOGxYeE5CcjFzX2hwdjRGTVJnMGlKX0pOY3R6VmdPX3lvUkx0a081b0huRllmeHhVUnFZVlh0akppd3l3NTg5dnY3MkJmZElVS3ozeS03SGh3dElVNjZtblFSeFJCZk90T0ZQRzA4Y2E5Sm5Zb1NtMWdrQzFnb0JTeXMzSGNvY0padERWRkRrbFByQUE0cmI3VjlkUF91a2RvaTJ1aWdkMUtLVkNoYw?oc=5",
-     "source": "Gulf News",
-     "pubDate": "2026-12-02T14:21:28.000Z",
-     "lang": "en",
-     "score": -0.6043677771171636,
-     "matched": [
-      "war"
-     ],
-     "ageDays": 2.5464831828703702
+     "ageDays": 3.2161467824074075
     }
    ]
   },
@@ -699,52 +698,27 @@
    "id": "emerging",
    "name": "新興国",
    "short": {
-    "score": -0.1877940552518529,
-    "confidence": 1,
-    "n": 7
+    "score": 0.05937480886009224,
+    "confidence": 0.8,
+    "n": 4
    },
    "medium": {
-    "score": -0.15884431617878703,
+    "score": 0.060147784112380795,
     "confidence": 1,
-    "n": 16
+    "n": 11
    },
    "headlines": [
     {
-     "title": "各中央銀行、国際決済システムへのサイバー攻撃懸念＝調査報告書 - ｄメニューニュース",
-     "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQYlE0MEpiak8zdHVmWWlPRXQ1ZHg2MWdSMXVZVm1LclVCWlBtN2wzeDNqS3RHc25jbTlYZ2xYSnIyOXJ0Z05PMzA2QkU5WFFuT3V6b3JyVEtVMk1HZ05yM3N0WUt4dUJSYWlSZ1J0UklxeFE0Vm13c0FkYWJvQkdpNVFFQjMyMlHSAYcBQVVfeXFMUGJRNDBKYmpPM3R1ZllpT0V0NWR4NjFnUjF1WVZtS3JVQlpQbTdsM3gzakt0R3NuY205WGdsWEpyMjlydGdOTzMwNkJFOVhRbk91em9yclRLVTJNR2dOcjNzdFlLeHVCUmFpUmdSdFJJcXhRNFZtd3NBZGFib0JHaTVRRUIzMjJR?oc=5",
-     "source": "ｄメニューニュース",
-     "pubDate": "2026-12-02T02:01:00.000Z",
+     "title": "OECDは世界経済の成長予測を上方修正する一方、AI、インフレ、債務によるリスクを警告 - Informat.ro",
+     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNUTFob3ZyY3VqWjktcGZmS01TQnBTSE9WOUw3X1dPTEJ2Q1RMQWw0N3hZcGpFSS1XLURMR2IyVnRvaEJEbFJsQkxaYVU2NjIwYzRYY09fMWNxYnRIcmJFVmxNYWtBa1U1c1VPMFVfUGRTODFzM2hOQVlISGlhRzQwaWEwd1A4YjM0WlJtN3pmQkg3M0NBMFFaQQ?oc=5",
+     "source": "Informat.ro",
+     "pubDate": "2026-12-06T08:29:51.000Z",
      "lang": "ja",
-     "score": -0.8004990217606297,
+     "score": 0.7615941559557649,
      "matched": [
-      "懸念",
-      "攻撃"
+      "上方修正"
      ],
-     "ageDays": 3.0606961458333335
-    },
-    {
-     "title": "ブラジルの経済成長、世界平均の半分に／OECDが2027年予測を下方修正 - ブラジル日報",
-     "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1UWk5RU3k0bkZ4ZGJzT3JMY3kyZ1B0aERmSWdDUjZoeUpmNVZwZUVETW4wbnlvRnp5dUZxdXluMVdFT1ljV3FqZ29ReE10cUtTdGpsYVoxdWZwanY3bFQ5ZGl3?oc=5",
-     "source": "ブラジル日報",
-     "pubDate": "2026-12-04T23:45:48.000Z",
-     "lang": "ja",
-     "score": -0.7615941559557649,
-     "matched": [
-      "下方修正"
-     ],
-     "ageDays": 0.1545850347222222
-    },
-    {
-     "title": "ホルムズ海峡でイランが「ダブルタップ」戦術、同じ船舶を2度攻撃 - 日本経済新聞",
-     "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1nMjZLVGJwX0I4cTA5QVdWbG9RWnZlQVBQUHZGZGs5T2JySFdXVFM1YUh2cExBZEdrcGhrVUxUOHhBT0M5YlYwWkRsY2pfajJVelc0cV9ZXzlQNlVvTXppczEycWVwaC0yMDM3VjlVTkd1SWNncFBN?oc=5",
-     "source": "日本経済新聞",
-     "pubDate": "2026-12-02T15:00:00.000Z",
-     "lang": "ja",
-     "score": -0.6043677771171636,
-     "matched": [
-      "攻撃"
-     ],
-     "ageDays": 2.519723923611111
+     "ageDays": 1.9576861342592593
     },
     {
      "title": "新興国連続増配成長株オープン【09312126】：基準価格・投資信託情報 - Yahoo!ファイナンス",
@@ -756,19 +730,7 @@
      "matched": [
       "増配"
      ],
-     "ageDays": 1.8113905902777778
-    },
-    {
-     "title": "ETFs to Watch as Emerging Markets Are Set to Beat Developed Nations by 2034 - NewsBreak: Local News & Alerts",
-     "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQRWhyeEVNYlNsRVFhTEY2SlNsam05d2dGYmdCM3pvMEZXY1NWSkF1T1dNWmpWX0pnYUNsT1VxS1B3UEhwVG5LT2ZXV05nNXhOTTdxSDlMc19zUThaZHpRREp5R21oUm1iQ0N3cUh5TTljaWI4c2Fxb29xZmRwNjNGTGg4Y3A0LVhYd09fWElpMlZKUmY0dVhDc3JMYlA1MUJMelR5VFREWEFfZ2V2OXI3M1VJSlhiWDhnV1R1Q3RHNHBjRjFkRzI0dERKZGRfNnlxRzd3V1RSZTlqNjM3azB1Vng1Yjl4Zw?oc=5",
-     "source": "NewsBreak: Local News & Alerts",
-     "pubDate": "2026-12-01T13:11:39.000Z",
-     "lang": "en",
-     "score": 0.5370495669980353,
-     "matched": [
-      "beat"
-     ],
-     "ageDays": 3.5949669791666667
+     "ageDays": 4.978415300925926
     },
     {
      "title": "インド経済の見通し～投資・輸出が高成長を支えるも、2027年度は金融引き締めにより減速へ - ニッセイ基礎研究所",
@@ -780,7 +742,7 @@
      "matched": [
       "引き締め"
      ],
-     "ageDays": 2.519723923611111
+     "ageDays": 5.686748634259259
     },
     {
      "title": "インド金融政策（26年12月）～0.50％ポイントの大幅利上げ、追加利上げの余地残す - ニッセイ基礎研究所",
@@ -792,34 +754,22 @@
      "matched": [
       "利上げ"
      ],
-     "ageDays": 1.519723923611111
+     "ageDays": 4.686748634259259
     },
     {
-     "title": "利上げへの耐性を高める米国経済、更なるFRB利上げがもたらす「金融リスク」 - ダイヤモンド・オンライン",
-     "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFAzTEFwUi1aTzZvVmZKbEhLbGN6OW5YZnNnZGJFbEtaLXBDMlZjRjcwYWxCZ3IwVERSbmM0QzRVMV9Ia3RqcUtjb1JwVWw?oc=5",
-     "source": "ダイヤモンド・オンライン",
-     "pubDate": "2026-11-30T19:15:00.000Z",
-     "lang": "ja",
-     "score": -0.3799489622552249,
-     "matched": [
-      "利上げ"
-     ],
-     "ageDays": 4.342640590277778
-    },
-    {
-     "title": "新興国ｅｙｅ＞ポーランド中銀、予想通り金利据え置き―物価安定で当面据え置き、利上げは２７年以降(ウエルスアドバイザー) - Yahoo!ファイナンス",
-     "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNaHpfeWFRTksyanFwS1A1U1U2S3hRYk1lcmJteTBKemZYOFF4bm5kNVVPTlpITlJqMWFfbmhzdDZlckNmVHk4Q3hyaGVKZ2RJLTRMTEF2WGhxRkJBNHl3SmxZbXEzUllKWF9VVXJDNFdfYkh5eElXYnRDSU5QeWlma0dnSTF0QTA?oc=5",
+     "title": "新興国ｅｙｅ＞インド準備銀行、賛成多数で０．５ポイント利上げ―次回も追加利上げの可能性示唆(ウエルスアドバイザー) - Yahoo!ファイナンス",
+     "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNZ2JJZWppdi1WQm94cXg2QnVyYklscTJWTmpBX1VmLWYxdnJfcDNTSVVGSFk3VDZSdGs0YzVHemZmWDhreXRROEl5aFJQd292Wjhqa3pPVjd4WjNONmhtb1FPSTJ4aW9PM3lPU1N4Y2FKU19YRlBfTmdaMHlvTzVUZDBkNklCaEk?oc=5",
      "source": "Yahoo!ファイナンス",
-     "pubDate": "2026-12-03T22:55:00.000Z",
+     "pubDate": "2026-12-06T23:16:07.000Z",
      "lang": "ja",
      "score": -0.3799489622552249,
      "matched": [
       "利上げ"
      ],
-     "ageDays": 1.1898628125
+     "ageDays": 1.3422231712962962
     },
     {
-     "title": "FOMC利上げ確実？政策金利の最終到達点は＿来週のドル円見通しと注目経済 指標（12/7～12/13） - 外為どっとコム",
+     "title": "FOMC利上げ確実？政策金利の最終到達点は｜来週のドル円見通しと注目経済指標（12/7～12/13） - 外為どっとコム",
      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1qTjdsU1dkNUNDdUtiQ1dfMUlXWmp4X0l1bEhMRDdJdFFkaVBNMDNybjkzT3dNUzZmdnBUZEFXVXd0bnFrX2drOVhGQjFUdjZZdkVDeU5ncS1RRUw4UExncnZ2Yw?oc=5",
      "source": "外為どっとコム",
      "pubDate": "2026-12-04T21:31:28.000Z",
@@ -828,7 +778,56 @@
      "matched": [
       "利上げ"
      ],
-     "ageDays": 0.24787207175925927
+     "ageDays": 3.4148967824074075
+    },
+    {
+     "title": "米国の堅調な経済指標を受け、短期金利とドルが上昇 高ベータ株と新興国通貨は不安定な動き続く - VT Markets",
+     "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQbWt5NkNmZVloUmxoOTdjUDd6elhTaVJYTVc3WXhfd3A0Z19sRU5Yejdhd1RFX1ZCX3ZfeVJOV1BvOGprVHpkcmQxNWtIQnhaN1BULWMwVkdnWmllUTZCc3AxdVUyQnRTcDdEWHdDbHh5Sy1QX1o3UDJQbWRGbkV3SzI1dkNXRllOOFk0eW1wVDhHODVoYnR6V2RMNlRPSzFZQkZ5RGZ5M0VJdDdsSEFsUGVLZG1GZmFBSU13a2o0UllPY29hSmdRZ3BHWklfM1pHbWREMEVfcw?oc=5",
+     "source": "VT Markets",
+     "pubDate": "2026-12-05T19:40:56.000Z",
+     "lang": "ja",
+     "score": 0.3799489622552249,
+     "matched": [
+      "上昇"
+     ],
+     "ageDays": 2.491656041666667
+    },
+    {
+     "title": "New equity opportunities in 2027 as growth broadens - RankiaPro",
+     "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPQjdERjhyTW1rWUdZVm9BMi1OM2QzM2tVS3RXZlRuMEQxOUxseFpKNWJuWXNQU1VaSjhlcnlDVU5sR3RQR3dHLTMtbFJwVzJ2bjQtcDV4cGJjVXRrRXVYcGNvMUdSQ0EyZXZDLXZtV2FWcXJrZTFybmNzNGpFS0d5aE5Va3NMdFRXT3FXTnVBaw?oc=5",
+     "source": "RankiaPro",
+     "pubDate": "2026-12-03T11:49:08.000Z",
+     "lang": "en",
+     "score": 0.2913126124515909,
+     "matched": [
+      "growth"
+     ],
+     "ageDays": 4.8192949305555555
+    },
+    {
+     "title": "Future Growth: Can domestic demand carry the next decade? - OMFIF",
+     "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNdHdYN015ck5CWVdLM0JqcEJHOWN4dGwtMDhvU3JRalV0YzA3MDJ0V3ZINnd0bUttLXFOc2o5U0FYclF4N3VKTlpaNUxidzU1UWFBUWR2a3N1QllBczI3cTFwbXVMSFNsMnRiNDRTWEdZTE42RGxrWE1xX2l5T2U4aE1LNVRIcDYzT2Q0NWxzbkU?oc=5",
+     "source": "OMFIF",
+     "pubDate": "2026-12-01T10:47:08.000Z",
+     "lang": "en",
+     "score": 0.2913126124515909,
+     "matched": [
+      "growth"
+     ],
+     "ageDays": 6.8623504861111115
+    },
+    {
+     "title": "新興国ｅｙｅ＞前週のインド株、原油下落や外国人投資家からの資金流入を受け反発＝ＢＲＩＣｓ市況(ウエルスアドバイザー) - Yahoo!ファイナンス",
+     "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNOGN4ODQtbG1yMERsRDZhTTlOdVFpVjYxOHNpOGFrX014OE5UMWRwM0tFV3ZZejFVU05JYUg1Wl9hVXdlN21NUWFfakVzVUNYYnF2M0lKZEotaHc0LXVjZ0t0ZGZzUVExWnRCQTlvYjI0S0U3RXJ5LTJIS2NBb0FXeTMtZTZLR1U?oc=5",
+     "source": "Yahoo!ファイナンス",
+     "pubDate": "2026-12-06T23:17:26.000Z",
+     "lang": "ja",
+     "score": 0,
+     "matched": [
+      "反発",
+      "下落"
+     ],
+     "ageDays": 1.3413088194444445
     }
    ]
   },
@@ -836,28 +835,41 @@
    "id": "monetary_policy",
    "name": "金融政策",
    "short": {
-    "score": -0.2067478026088343,
+    "score": -0.12971204865330718,
     "confidence": 1,
-    "n": 19
+    "n": 22
    },
    "medium": {
-    "score": -0.25437030370264413,
+    "score": -0.17024255987521875,
     "confidence": 1,
-    "n": 52
+    "n": 54
    },
    "headlines": [
+    {
+     "title": "Trump slams Fed for housing slump as rate hike looms - Mortgage Professional America",
+     "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQVGhsNVp1R2FkU0VFZnNuYk1QNTJfWmNJdW9nZFFpQm02VlNXcTVCQ2xEODdTVk05WHlGbXZJYzRpdXZ0UUlkSktCQzltd1IzMmZ5OGxwNk1aVGc1Sml6bVJIakRDbUVkTHFHVjYtUmk1dldiNk40TkR3OHdvYWZCcWNpVmQ2ajM1NXlzTC1LS2tsdkJNNUNmZHQ1R2d5SUdqUzN2MEprbFg0WnNsQVJBZmRKdW9TY0NNMUg0?oc=5",
+     "source": "Mortgage Professional America",
+     "pubDate": "2026-12-07T14:46:54.000Z",
+     "lang": "en",
+     "score": -0.7615941559557649,
+     "matched": [
+      "rate hike",
+      "slump"
+     ],
+     "ageDays": 0.6958458564814815
+    },
     {
      "title": "異次元緩和、賃金・物価の緩やかな上昇メカニズム復活に寄与＝氷見野日銀副総裁 - Reuters",
      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQckRYdDlUN2VCTFVvUkVfODZFUUhPc0NGQWc3cTZDcnhLM0Q3RXhSWXhrZkVIbE1yTWtkc2JETXU1Z1VyaW9vOUh1d0lZeS1fNDh1UGpQNnREQkRBN0dYRG9wR3piSVUteC1SVjVIRmJsN3cyRTAtVlNVS0RoVVpBNFB0cXJjNU1oSUVHdFRxSlM?oc=5",
      "source": "Reuters",
-     "pubDate": "2026-12-04T03:29:43.000Z",
+     "pubDate": "2026-12-04T03:28:00.000Z",
      "lang": "ja",
      "score": 0.6640367702678491,
      "matched": [
       "上昇",
       "緩和"
      ],
-     "ageDays": 0.999087349537037
+     "ageDays": 4.167304189814815
     },
     {
      "title": "1ドル=161円台に大幅下落…植田日銀「12月利上げ」示唆でも円安加速の深刻事情 - au Webポータル",
@@ -870,7 +882,7 @@
       "利上げ",
       "下落"
      ],
-     "ageDays": 2.0544461458333334
+     "ageDays": 5.221470856481481
     },
     {
      "title": "韓国KOSPIが5%急落でウォンも動揺…為替市場は引け間際3分で5ウォン急騰 - BigGo ファイナンス",
@@ -882,20 +894,33 @@
      "matched": [
       "急落"
      ],
-     "ageDays": 0.8141683680555556
+     "ageDays": 3.9811930787037038
     },
     {
-     "title": "日銀12月利上げに前向き、総裁「物価上振れ警戒」 株安でもひるまず - 日本経済新聞",
-     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE03TzAzaGFiSUJ3UWpYc0xKdUIzNnJOX0JMNlhHdHhkaVVGOTBVUnVzT1FrbjBlLWFjektrQkxDMTBMVFBpSWJLSG5ZSGRxaDhKc0xINWF6UjBaUW5iOG02OWlaYnJEZThDZlJpZw?oc=5",
-     "source": "日本経済新聞",
-     "pubDate": "2026-11-30T08:37:17.000Z",
+     "title": "アングル：債券投資家、ＦＲＢの過度な利上げリスク警戒 金融環境引き締まりで - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOSDdoOU5ucUhuaFdQRUk1MHZaZk8yRWo3WllraERGdEJBd0VGN1BYbzVBMmJwVnlvX3BwNmxrY0xvak1JUk9mZXpEUi1way1zVVdJTndrWTJfamMtWmpJOHo5T2htaEFRUnl5c0NmYnhHUTJLSVV0bWlNeUZOaU43TzVyeXgtVnBwa2ZxMFNoTVRjQ0xMUDBBSS1zSQ?oc=5",
+     "source": "Reuters",
+     "pubDate": "2026-12-07T18:06:47.000Z",
      "lang": "ja",
      "score": -0.6043677771171636,
      "matched": [
       "利上げ",
       "警戒"
      ],
-     "ageDays": 4.785499386574074
+     "ageDays": 0.5570379861111111
+    },
+    {
+     "title": "ドル円160円台前半でもみ合い、FOMC控え神経質 日銀12月利上げ観測と介入警戒が交錯 - BigGo ファイナンス",
+     "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5UMnBGcEo2Mmp3SkZ2RVJOVzVldGJtbGRySzZsYWl1dHdrMkRiWjk2VDI2X3UwOFZXZzBGS3NpaDMzYmdhakhXMmQydVlhek9yLVJSblZFSTF0LXhjT0Q2RFZMMzJSOURhZTJyazcxc05sUFV3?oc=5",
+     "source": "BigGo ファイナンス",
+     "pubDate": "2026-12-07T22:05:00.000Z",
+     "lang": "ja",
+     "score": -0.6043677771171636,
+     "matched": [
+      "利上げ",
+      "警戒"
+     ],
+     "ageDays": 0.39160974537037035
     },
     {
      "title": "トランプ氏、改めて利下げ要求 ＦＲＢ議長と堅調な経済巡り協議 - Reuters",
@@ -907,67 +932,43 @@
      "matched": [
       "利下げ"
      ],
-     "ageDays": 1.2479299421296297
+     "ageDays": 4.414954652777777
     },
     {
-     "title": "コラム：日銀はＦＲＢの利上げに追随し切れるか、師走の日米金融政策イベント＝植野大作氏 - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPZDB1NGJ4d0NQY2w1NmY0TjBCMUJ4TDdubFoxMUJXRDdDQVpoa2VNUTJIcXlVeFNWc3F6cDNYR2Y3RmZEa2FGYk1pYTFNLUp1bTdxVmY0U1MzM3o2N2w1WWl6c0ZfVi1PMmgzV2JGaWlMYkdhbjE0TDJsbkMzc25YNkd0ZFJ3UjNkMlZpTGxn?oc=5",
-     "source": "Reuters",
-     "pubDate": "2026-12-01T22:21:42.000Z",
+     "title": "トランプ大統領、FRB会合を前に「巨額」利下げ要求を再表明 - BigGo ファイナンス",
+     "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1LbVZUZHhQZS05UDN2RFR5Wk9nZ0RmNlRJLWRGRHZQdEJWS3lUejhyV2lBY20yWHlwYzdOUlphYlZZc2VVd3ExTkw2N0lJZWRmcTYyQ0RWRnM0QXFYa3FXR0tpQ1RNNDVRVnduUmgyMXBoMUxI?oc=5",
+     "source": "BigGo ファイナンス",
+     "pubDate": "2026-12-06T23:25:00.000Z",
      "lang": "ja",
-     "score": -0.3799489622552249,
+     "score": 0.46211715726000974,
      "matched": [
-      "利上げ"
+      "利下げ"
      ],
-     "ageDays": 3.2129878125
+     "ageDays": 1.3360541898148148
     },
     {
-     "title": "円安が誘う日銀利上げ 盛り返す27年「3カ月に1回」説 - 日本経済新聞",
-     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9CbHBiWFNONkRxM19oTEVIbHJHLUpudTVQRTNHcEluLTBLcHZSRDNoQzRQLWtoLXVCZ0ZwbHdGdDE2LTBGWWxpY2NCS3ZLRDkyNmkzcEN1bjVtc3BENEZtSDByUzNwakNfOHFLMw?oc=5",
-     "source": "日本経済新聞",
-     "pubDate": "2026-12-02T05:30:36.000Z",
-     "lang": "ja",
-     "score": -0.3799489622552249,
+     "title": "Trump demands ‘giant’ Fed rate cut, days before an expected hike - NBC News",
+     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQaUtZM21TTHk5QWptNThLc0xoeTUtUmJ0dXpQZWdHWWZrdkxwTEFnNVdmenptdGVFTUdIQTVOc29aX1pRYVc2bWN3eG9PUFN3OUYxNy1UZnktd1JYR0sydF9Na1l4emZhMENacWVodWdFWDIySjYxNGhCX2ltdElnWmpKVXlsbkVTNV8xdkJQRDZjTldzNWN1eTU5V0xQRWFoR2hCOFZjRk5WNjA?oc=5",
+     "source": "NBC News",
+     "pubDate": "2026-12-06T18:09:29.000Z",
+     "lang": "en",
+     "score": 0.46211715726000974,
      "matched": [
-      "利上げ"
+      "rate cut"
      ],
-     "ageDays": 2.915140590277778
+     "ageDays": 1.5551629861111111
     },
     {
-     "title": "日銀 利上げの障壁は消えつつある | 藤代 宏一 | 第一ライフ資産運用経済研究所 - 第一ライフ資産運用経済研究所",
-     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1iOHVPWEgtX0E0TEZqYjRIQ1Bxb2wwNjRFc05rYkJBSmRZSTg0MU5aQkJLTG9fV1BGQ0lRN1BTVjJscElmc2Z5c28za19TZGNwdm4zUVpiUUpITVE?oc=5",
-     "source": "第一ライフ資産運用経済研究所",
-     "pubDate": "2026-12-03T02:03:59.000Z",
-     "lang": "ja",
-     "score": -0.3799489622552249,
+     "title": "Trump blames Fed for ‘dead’ housing market, demands immediate major rate cut - The Hill",
+     "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOam9HSUlVNGozXzFDWEZINlN1MHVxYkw4cHdCcUJpaWVYOUFXaEpyQWtkT3RQeHNMMVRGUXNGdEM5dDBHZjVFd1k5Z1ZnakYwOFAzZGU3elJJODNfb0F0UGdGQ3dOdUk3eFlMSlIyVmZldUI1VmhkWVNMYUFHYk5lckVqRG85b0c2a1A1QtIBkgFBVV95cUxPNnZHRzBoRWpKbEdhaTJlMjh6U1JNUkpxY19YMEFLNGRidmUzVzFuUkxzRy02M01OMEFfNE1EbnpzNEVjYXAzQVdEV1pMakVfLUVDV0dhbEZ5Q1AzZ1JoR1NxZ0dlNERTQXhQbm5pX1Q4YU9pRmMzUGhjVGMxeVllT3RPeFJmXzV3MWFmNUlhSGkzUQ?oc=5",
+     "source": "The Hill",
+     "pubDate": "2026-12-07T00:33:00.000Z",
+     "lang": "en",
+     "score": 0.46211715726000974,
      "matched": [
-      "利上げ"
+      "rate cut"
      ],
-     "ageDays": 2.058624386574074
-    },
-    {
-     "title": "【ドル円見通し】170円突破か反転か？日銀の追加利上げとAIバブル崩壊リスク、日米経済の行方を徹底討論 2026年12月3日 - 外為どっとコム",
-     "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE52MlE3ajdlSW0yVnJGV1E0YnpkZTRudURhdmhFOXZyQ0JScnJLbXhmZVdSTUNaSkUzLW96ZTlybVBzdWJRM2Q2TTVEbzRkOGhCb0FFdTlYUWhEcUYtZ095SExGSQ?oc=5",
-     "source": "外為どっとコム",
-     "pubDate": "2026-12-03T06:52:00.000Z",
-     "lang": "ja",
-     "score": -0.3799489622552249,
-     "matched": [
-      "利上げ"
-     ],
-     "ageDays": 1.8586128125
-    },
-    {
-     "title": "植田総裁講演、12月利上げ示唆だけじゃない「これからが正念場」の重さ（愛宕伸康） - トウシル",
-     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE12UWFvalBkZTVmdDhEekZEUzdMOW9KU2trTm9fdkZ2c1lfeUtvMjBXck5qWG1CSTd2TURWeGlVNG9jNlNacGc4Ml90enhVd2VuRkZ2SklhM1o1UQ?oc=5",
-     "source": "トウシル",
-     "pubDate": "2026-12-01T23:00:00.000Z",
-     "lang": "ja",
-     "score": -0.3799489622552249,
-     "matched": [
-      "利上げ"
-     ],
-     "ageDays": 3.1863905902777776
+     "ageDays": 1.2888319675925926
     }
    ]
   },
@@ -975,14 +976,14 @@
    "id": "fx",
    "name": "為替",
    "short": {
-    "score": -0.047122223359022,
+    "score": -0.22139098718810835,
     "confidence": 1,
     "n": 33
    },
    "medium": {
-    "score": -0.012414628336902756,
+    "score": -0.17338962184320578,
     "confidence": 1,
-    "n": 67
+    "n": 74
    },
    "headlines": [
     {
@@ -996,7 +997,19 @@
       "rate hike",
       "plunge"
      ],
-     "ageDays": 1.2523628125
+     "ageDays": 4.419387523148148
+    },
+    {
+     "title": "外為サマリー：１６０円３０銭前後で推移、７～９月期ＧＤＰ改定値は下方修正 - 株探",
+     "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1XdzRaWEFMSFo4c1FDQllsMDdYeTBJYnJ1LXhTQ0RoaDBxZ2FKck1iOTV5cWVxeDdCMGdxNlV5Z18wRHpzQnNfMUJPWmlLY29YbEE?oc=5",
+     "source": "株探",
+     "pubDate": "2026-12-08T01:31:00.000Z",
+     "lang": "ja",
+     "score": -0.7615941559557649,
+     "matched": [
+      "下方修正"
+     ],
+     "ageDays": 0.2485541898148148
     },
     {
      "title": "Japanese Yen weakens against US Dollar as latter rallies further ahead of NFP release - FXStreet",
@@ -1009,7 +1022,33 @@
       "yen weakens",
       "rallies"
      ],
-     "ageDays": 0.790962349537037
+     "ageDays": 3.957987060185185
+    },
+    {
+     "title": "コラム：株価反発に伴い円安再燃、円買い介入の行方を占う＝高島修氏 - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNZE5KXzhqeEw3R3g5eVU0LXFoendrV0Z1aU1JUEROMU9wSWR4YTRGVDA5YnY2bVNfcGZ1ZkJTZVVtVHBtR1pwazYtajhwUHUtM0ZKTFFUVFdmRlVEeFFybkpxUkZYd1BUT1M0UTN3X3BiNlZyMGRJRThtbVI2R1lQMGZXSEF0UDJfYWZQaWZB?oc=5",
+     "source": "Reuters",
+     "pubDate": "2026-12-03T07:07:36.000Z",
+     "lang": "ja",
+     "score": 0.7162978701990245,
+     "matched": [
+      "反発",
+      "円安"
+     ],
+     "ageDays": 5.014804189814815
+    },
+    {
+     "title": "【豪ドル円見通し】12月RBA会合後の豪ドル、5回利上げ後の106円台の見通しは？据え置き声明と円高リスク 2026年12月6日 - 外為どっとコム",
+     "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBhMllveFJEaTFKTV9CdF9tZWFQVXlTbHR5WGV4eExMdU12dUxWeUNtZUp3RS1LNTJRQld6SGhONDNCei1TVlRtTXZDYW05bkRCOWJHM29TRTdIc2hIWTF4RXJRbw?oc=5",
+     "source": "外為どっとコム",
+     "pubDate": "2026-12-06T03:00:00.000Z",
+     "lang": "ja",
+     "score": -0.7162978701990245,
+     "matched": [
+      "利上げ",
+      "円高"
+     ],
+     "ageDays": 2.1867486342592595
     },
     {
      "title": "円、一時160円台後半に下落 強い米景気指標で連続利上げ観測 - 日本経済新聞",
@@ -1022,7 +1061,32 @@
       "利上げ",
       "下落"
      ],
-     "ageDays": 3.499353553240741
+     "ageDays": 6.666378263888889
+    },
+    {
+     "title": "Dollar rallies on US growth, interest rate bets - WKZO",
+     "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNazJOeDZOM1dNdnhvSDdYcTViallTR3NRRk5HQXVxRS1wVGJiU0pjakJWUm5GLW9IekdjNUoxUVdOWTc4RDBINEhTWHBaVklJdFJDdnB5b0p2dEtXX09EYk9Fcy1JTThWZDBZYS03WmdqNnJUZ1RzcmFaUzZieXQwQ3dVZWk1YWp2SnVNZ3hwNjZTbElh?oc=5",
+     "source": "WKZO",
+     "pubDate": "2026-12-03T02:05:52.000Z",
+     "lang": "en",
+     "score": 0.6640367702678491,
+     "matched": [
+      "rallies",
+      "growth"
+     ],
+     "ageDays": 5.224341226851852
+    },
+    {
+     "title": "Dollar-yen holds firm in upper 160s despite Nikkei's 1,600-point plunge; intervention jitters provide support - finance.biggo.com",
+     "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1iVmxEQk5Wd2F5cDNYTWxINUdPdG9LX2NNWG1xdTBYd2FDLXFwVHJ1MXpUeGZLSmRXTlJ6eTgtS3JQbXcyTmd3c2hDV2NQSi1QWWF6SjZDM09FblBYck5BaHMzS05rd2JMRWQySXVHdDZBeGs1bVE?oc=5",
+     "source": "finance.biggo.com",
+     "pubDate": "2026-12-04T08:25:00.000Z",
+     "lang": "en",
+     "score": -0.6640367702678491,
+     "matched": [
+      "plunge"
+     ],
+     "ageDays": 3.961054189814815
     },
     {
      "title": "Yen Little Changed in Lower 161 Range as Traders Await U.S. Employment Report; Tokyo Market Briefly Slips to Upper 160s on Stock Selloff - BigGo Finance",
@@ -1034,19 +1098,7 @@
      "matched": [
       "selloff"
      ],
-     "ageDays": 0.6690294791666667
-    },
-    {
-     "title": "円安は転換点を迎えたか 2027年の米ドル円相場、4つの注目点 野村證券・後藤祐二朗 - 野村證券",
-     "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFAyX3ZhSmRkLVYzOFAyUjJFLTlkNWxKdjViY2tTdEZjMHZsUGhQRWRSQTlyeEc0YktDQXNMeThnVjktTllKNkpTcGtFMmxpdkxSVUlxQnNMSFU5elpCNGlZ?oc=5",
-     "source": "野村證券",
-     "pubDate": "2026-12-01T02:30:00.000Z",
-     "lang": "ja",
-     "score": 0.46211715726000974,
-     "matched": [
-      "円安"
-     ],
-     "ageDays": 4.040557256944444
+     "ageDays": 3.836054189814815
     },
     {
      "title": "為替市場の時限爆弾、1ドル160円台でも高水準の投機筋の円買い、年末の巻き戻しでさらなる円安リスク 【唐鎌大輔の為替から見る日本】実需の円売りと投機の円買いが拮抗、年末に繰り返されるポジション縮小の意味 - JBpress",
@@ -1058,55 +1110,7 @@
      "matched": [
       "円安"
      ],
-     "ageDays": 1.269723923611111
-    },
-    {
-     "title": "円相場、対ドル一時１６１円台…４か月ぶりの円安・ドル高水準（読売新聞オンライン） - Yahoo!ニュース",
-     "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBLOFFBa1RuZzR1RkRxNmhFU0o4RnhLa2UydWs3NnFMZFNPWlR4S1R0eUxER0JyY2NOWF9PdDQ4N09obUZqM3QxMHBIbEpJNGdKU3B6bEl2ZTh4Vm9WWW5wSWI2Tkc3MGdLZGhJZU10VFk1YzhDVURYdVR4SE9nQzg?oc=5",
-     "source": "Yahoo!ニュース",
-     "pubDate": "2026-12-02T09:14:00.000Z",
-     "lang": "ja",
-     "score": 0.46211715726000974,
-     "matched": [
-      "円安"
-     ],
-     "ageDays": 2.7600017013888887
-    },
-    {
-     "title": "円相場 4か月ぶりの円安水準に 夕方には1ドル＝161円台 - NHKニュース",
-     "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBqN096ZEpvVjZxOTl0TW9qRXRnblgwMjN0V2pMc05DOE5qRzVyWjRwOUpPQ08zOWNiN0pDa285d1ZKRlJBRnE5Z29PdEN3ODg3MEl3a3ppR0NucWUzQVRv?oc=5",
-     "source": "NHKニュース",
-     "pubDate": "2026-12-02T01:35:55.000Z",
-     "lang": "ja",
-     "score": 0.46211715726000974,
-     "matched": [
-      "円安"
-     ],
-     "ageDays": 3.0781151273148146
-    },
-    {
-     "title": "COMMENTARY: コラム：円安是正の介入、「ファンダメンタルズ」では正当化できず - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFA1V3NSRG1kRl9fejRKRkVpa3ZvR0lYb1FkTm5QT3l5Q0JTbEEyaXZodHRzb3BoSldna3AwdFBRMEpWdUdTUFlVUkEwTkxwNE9abHY1VlBjb2hxWWRkcHVtUENUQTZvWGNkRG10bmFkTG9sZm0weGgzUzlUcTVrUQ?oc=5",
-     "source": "Reuters",
-     "pubDate": "2026-12-04T01:30:00.000Z",
-     "lang": "ja",
-     "score": 0.46211715726000974,
-     "matched": [
-      "円安"
-     ],
-     "ageDays": 1.082223923611111
-    },
-    {
-     "title": "外為：1ドル160円92銭前後と小幅なドル高・円安で推移 - 株探",
-     "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9WbzdjQTBaZWZraERiRl9MMjlvcVZsUkdMZFduTDVqSmlTcFZRNW9FYUNaTllOb3pSVW1HQnoyaWNMTmF2RURmdGpJSXQtT3BpMFE?oc=5",
-     "source": "株探",
-     "pubDate": "2026-12-04T00:01:01.000Z",
-     "lang": "ja",
-     "score": 0.46211715726000974,
-     "matched": [
-      "円安"
-     ],
-     "ageDays": 1.1440179050925925
+     "ageDays": 4.436748634259259
     }
    ]
   },
@@ -1114,30 +1118,16 @@
    "id": "commodities",
    "name": "資源",
    "short": {
-    "score": -0.0728075360463067,
+    "score": 0.09802321445179796,
     "confidence": 1,
     "n": 24
    },
    "medium": {
-    "score": -0.14456506192086607,
+    "score": 0.05217828328559401,
     "confidence": 1,
-    "n": 75
+    "n": 71
    },
    "headlines": [
-    {
-     "title": "イスラエル・イラン攻撃懸念で原油と債券利回り上昇、ビットコインは6万1000ドル割れ - BigGo ファイナンス",
-     "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5ILWdMV0U5QktONENRM2xxR1hYM2dzbFZLazdkWHo1Vm5LZ1NybGtTMFluc0xWNFpjOGF5NjFEd0ZWdDVNZF9SOXZlMElLRlRZeG5vQmdGZmkyQ3NtRnA3Q0VzNkJZc0RKM3RZU3NtUmtONkFJ?oc=5",
-     "source": "BigGo ファイナンス",
-     "pubDate": "2026-12-02T09:15:00.000Z",
-     "lang": "ja",
-     "score": -0.8853516482022625,
-     "matched": [
-      "上昇",
-      "懸念",
-      "攻撃"
-     ],
-     "ageDays": 2.7593072569444446
-    },
     {
      "title": "原油先物は続伸、ホルムズ海峡の船舶攻撃で供給懸念 (ロイター) - Yahoo!ニュース",
      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOZ21FaGd1MEZibW03YlVGWVBPQ0lIb1NNbGlKSHh6VXRSajh3LVVjaUdXNkxhcUhFeVNXbGxBckRubTQyeVludEdPMW1RbUlpdVdBMnMtRDl4QV96ZF83Ynl6eXdGbFFXZVJKT19kLXRxWXRveWg4OVl4U05Hb3p6YU5hcm9Ud2tRZlVZR2NR?oc=5",
@@ -1149,7 +1139,7 @@
       "懸念",
       "攻撃"
      ],
-     "ageDays": 3.0300827199074076
+     "ageDays": 6.197107430555556
     },
     {
      "title": "マッコーリー、2027年ブレント原油平均価格予想を78ドルに下方修正 世界の供給過剩は日量300万バレルと予測 - BigGo ファイナンス",
@@ -1161,21 +1151,33 @@
      "matched": [
       "下方修正"
      ],
-     "ageDays": 0.7315294791666667
+     "ageDays": 3.898554189814815
     },
     {
-     "title": "欧州ガソリン価格、イラン紛争後の最安値圏に下落 製油所が増産拡大 - 日本経済新聞",
-     "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBqOHE1Rjd2OTNJVDU1bElvU1FWZWFOWFJxcTRJd283RF8tOWt2Ql9lR3ZITHVBM2xDTE5yaTd2MXBPZ0RFUW85UGpfbktjMmRLSmc1XzlEOXFZNzZKVzhjaXZvd29lVlllOGtSa045bHBHUDZNNzA4?oc=5",
-     "source": "日本経済新聞",
-     "pubDate": "2026-12-03T15:00:00.000Z",
+     "title": "ＩＮＰＥＸ－7日続伸 原油価格が上昇 ホルムズ海峡での船舶攻撃を受け - Moomoo",
+     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE4tbHZKdVVWWlJpdE9JY3lobEJFblN1LW1ReVExMUpXbkFocFRlV1FlMWVjajZkYm1TZWNpM3dLSWpqMzlxZ1ptSEFwdlp6SHJWeU85SzhEc3N5UQ?oc=5",
+     "source": "Moomoo",
+     "pubDate": "2026-12-03T00:13:00.000Z",
      "lang": "ja",
      "score": -0.7615941559557649,
      "matched": [
-      "最安値",
-      "下落",
-      "紛争"
+      "上昇",
+      "攻撃"
      ],
-     "ageDays": 1.519723923611111
+     "ageDays": 5.302720856481481
+    },
+    {
+     "title": "カナダ商品市況：ホルムズ海峡での船舶攻撃再開を受け、原油価格が上昇 - Moomoo",
+     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOaFZUVjJoa1Q2R1RwMk9WT3RmMDN6NmVuRWRzRzdXWF9WYVU0NWtoS3h0WC1jbjcwRmhac3pGWHh4dVVfZDFlQUlMMlBEN1gzbk5MYXJGMk5tNTRqX1NPLUVlUzFMMnViV1JUREhpSS13ejBJR3BsM0Z6c3puczZoaFEzUVJGV0Q2aTdZVWxFdmNzSEFaWm9BODE0LVowOGg0clJEUk9JX0pSM25jUHJsOERn?oc=5",
+     "source": "Moomoo",
+     "pubDate": "2026-12-01T15:01:10.000Z",
+     "lang": "ja",
+     "score": -0.7615941559557649,
+     "matched": [
+      "上昇",
+      "攻撃"
+     ],
+     "ageDays": 6.685938449074074
     },
     {
      "title": "Oil Prices Tumble as Demand Fears Overshadow Hormuz Risks - Crude Oil Prices Today | OilPrice.com",
@@ -1188,19 +1190,33 @@
       "tumble",
       "fears"
      ],
-     "ageDays": 0.4475017013888889
+     "ageDays": 3.614526412037037
     },
     {
-     "title": "11月の大宗商品市場が急落：国際原油価格は5連騰が途絶え、LME銅は約15年ぶり最悪の月間パフォーマンス - BigGo ファイナンス",
-     "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBPMXJKR2huazB5dTlQS0VoVFd0RlpRNnFYdUttS0NUc1g0M0JZelZEd2pNUHVNNDZiR3BhaV9BeG5LenpleHIyMU55SWwwWGxkS0dJYVZldTVhdEoxVDBEVW1Jclg0enNwQ0wzTjV6VUR0SXpP?oc=5",
-     "source": "BigGo ファイナンス",
-     "pubDate": "2026-11-30T23:25:00.000Z",
+     "title": "原油高と米利上げ期待で米ドル円163円台 夏場に160-165円レンジでピークを付ける局面に 野村證券・後藤祐二朗 - 野村證券",
+     "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE8yQTRlX0JxR2EtWG9YT2RVS2lNMEZnb3VUN3RFNlU1RTV5RlBtTHFWaXRYeVlPTzBUQk10WjRMTF9PaV9EeGJxU29zSDRZNG8tSTBzOVk0b05tOHpYWmVR?oc=5",
+     "source": "野村證券",
+     "pubDate": "2026-12-04T08:00:00.000Z",
      "lang": "ja",
-     "score": -0.6640367702678491,
+     "score": -0.7162978701990245,
      "matched": [
-      "急落"
+      "利上げ",
+      "原油高"
      ],
-     "ageDays": 4.169029479166666
+     "ageDays": 3.978415300925926
+    },
+    {
+     "title": "Gold rallies as cryptocurrencies slump, oil prices slide (GLD:NYSEARCA) - Seeking Alpha",
+     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOYTVzbWVpSW9yYUlpUldrUUEzYXo2Q2hlME44VnQtV1dfS1ZlU0hONGRFek00QXFRMFVrUFVDZXk1M3g2aXBJNXZYRXlKbzV5UVdTcTVGSlk2NEkyaGlVdmU0Z1IxaHV0ZzlfWDRQTWFad3ROMnhSa3NHMGpaVFE1RGtYRlpJUm9WdkZKQkZUVUhhLXRIOGZTWQ?oc=5",
+     "source": "Seeking Alpha",
+     "pubDate": "2026-12-03T22:45:42.000Z",
+     "lang": "en",
+     "score": 0.7162978701990245,
+     "matched": [
+      "rallies",
+      "slump"
+     ],
+     "ageDays": 4.363345856481481
     },
     {
      "title": "ウォール街「来年の原油価格は60ドルまで急落の可能性」…供給洪水に需要鈍化が重なる - BigGo ファイナンス",
@@ -1212,32 +1228,19 @@
      "matched": [
       "急落"
      ],
-     "ageDays": 0.29402947916666666
+     "ageDays": 3.461054189814815
     },
     {
-     "title": "中東の砲火の中でも出荷続く、国際原油価格は11月に約2割急落 ブレントは91ドル割れ - BigGo ファイナンス",
-     "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5OQ3QzbUZraEk1SHRvRlhJaXY5Y2NPQWNlcTRBcEVlbExZZEd6YjJNYWdrT0NlcGY5VW9POVJ1SHBuMEdpUkNFbDNMdkJ5ckxHdHlPeE1MTGxEZkZXSlpaRmtackZHTGJSZjRiSGtvZFNrRkVC?oc=5",
-     "source": "BigGo ファイナンス",
-     "pubDate": "2026-12-01T01:25:00.000Z",
+     "title": "ウォール街は動揺し、原油価格は急落した。 - Vietnam.vn",
+     "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE03X1VNdUxZWlRSeHdJbHdibDRkaGphb2VHWEMtSTlSVlpUUmtPX0ZCMWFieDlrMVhka2Fkb0tUSTVzMnhQRmpYb1FsTVMxRXlKcnZ2TVI4WFFqSU9uVHNtME51dUdMdXRrT0NQUUpB?oc=5",
+     "source": "Vietnam.vn",
+     "pubDate": "2026-12-08T07:24:09.000Z",
      "lang": "ja",
      "score": -0.6640367702678491,
      "matched": [
       "急落"
      ],
-     "ageDays": 4.085696145833333
-    },
-    {
-     "title": "原油価格の回復と米ドルの調整が重なり、カナダドルは底堅さを示して反発しました。 - Moomoo",
-     "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPM3hGT1FIYzl2TW54V0VPTWxrYlNkeDhaTlRGQ09sNnJDclRwNEhFaEozS3ZCWVN4RHV5ZzY3X0drcVpaRjBIVGlXY0p6am1YTUg5aUl5VFo2N3RuN1k3M2g1Y25ianRJbGxkR3ZSNnRsRGxsT3NVZHVpQWkxVWY1T2FycldneWpkUXpjcW5wYUkzMEVhSF9FNjh6Y0JkY2htM2c?oc=5",
-     "source": "Moomoo",
-     "pubDate": "2026-12-01T11:14:35.000Z",
-     "lang": "ja",
-     "score": 0.6640367702678491,
-     "matched": [
-      "回復",
-      "反発"
-     ],
-     "ageDays": 3.676263275462963
+     "ageDays": 0.0033111342592592593
     },
     {
      "title": "原油価格が20%急落した後、市場は「供給過剰」に賭け始めたか？複数の機関が警告：楽観は禁物 - Moomoo",
@@ -1249,7 +1252,7 @@
      "matched": [
       "急落"
      ],
-     "ageDays": 3.7986822569444443
+     "ageDays": 6.965706967592593
     }
    ]
   }
@@ -1258,29 +1261,29 @@
   {
    "symbol": "JPY=X",
    "name": "ドル円",
-   "last": 160.93499755859375,
-   "changePct": 0.2223185133660932,
+   "last": 160.36700439453125,
+   "changePct": -0.2320524361613785,
    "stale": false
   },
   {
    "symbol": "CL=F",
    "name": "WTI原油",
-   "last": 83.06999969482422,
-   "changePct": -1.5291618138858265,
+   "last": 81.05000305175781,
+   "changePct": -0.661837615357308,
    "stale": false
   },
   {
    "symbol": "^TNX",
    "name": "米国10年債利回り",
-   "last": 5.022000312805176,
-   "changePct": -1.0638277885202885,
+   "last": 5.004000186920166,
+   "changePct": -0.3584159624804517,
    "stale": false
   },
   {
    "symbol": "^VIX",
    "name": "VIX",
-   "last": 21.670000076293945,
-   "changePct": 17.388955314311637,
+   "last": 23.260000228881836,
+   "changePct": 7.337333396354184,
    "stale": false
   }
  ],
@@ -1291,13 +1294,11 @@
    "market": "JP",
    "kind": "index",
    "stale": false,
-   "asOf": "2026-12-04",
-   "last": 59944.73046875,
-   "changePct": -2.7027604508051972,
+   "asOf": "2026-12-08",
+   "last": 60012.328125,
+   "changePct": 0.6523764411756616,
    "history": {
     "dates": [
-     "2025-11-10",
-     "2025-11-11",
      "2025-11-12",
      "2025-11-13",
      "2025-11-14",
@@ -1555,11 +1556,11 @@
      "2026-12-01",
      "2026-12-02",
      "2026-12-03",
-     "2026-12-04"
+     "2026-12-04",
+     "2026-12-07",
+     "2026-12-08"
     ],
     "closes": [
-     50911.76171875,
-     50842.9296875,
      51063.30859375,
      51281.828125,
      50376.53125,
@@ -1817,152 +1818,154 @@
      60355.8515625,
      60632.73046875,
      61609.8984375,
-     59944.73046875
+     59944.73046875,
+     59623.359375,
+     60012.328125
     ]
    },
    "features": {
-    "last": 59944.73046875,
-    "sma5": 60522.7921875,
-    "sma25": 60083.44734375,
-    "sma50": 63140.006171875,
-    "sma75": 63964.77046875,
-    "sma200": 62521.716484375,
-    "rsi14": 47.53712281962071,
+    "last": 60012.328125,
+    "sma5": 60364.609375,
+    "sma25": 59750.89171875,
+    "sma50": 62922.061171875,
+    "sma75": 63720.79234375,
+    "sma200": 62549.82251953125,
+    "rsi14": 47.99257573569359,
     "macd": {
-     "macd": -731.1826277080108,
-     "signal": -1197.2588765027508,
-     "hist": 466.07624879473997
+     "macd": -625.2973886574691,
+     "signal": -1002.2879822957694,
+     "hist": 376.9905936383003
     },
     "bb": {
-     "mid": 59389.4109375,
-     "upper": 62272.14842068045,
-     "lower": 56506.67345431954,
-     "percentB": 0.5963180890542507
+     "mid": 59560.6818359375,
+     "upper": 62288.664629113395,
+     "lower": 56832.69904276161,
+     "percentB": 0.5827802671982206
     },
-    "slope60": -0.0023916012623258773,
-    "vol20": 0.026387773449069278
+    "slope60": -0.0024446024763274065,
+    "vol20": 0.021742833914150987
    },
    "techScores": {
-    "maShort": 0.13767378851087284,
-    "maLong": 0.07481284044440818,
-    "ma75": -0.6606124234259552,
-    "rsi": 0.049257543607585746,
-    "macd": 0.5293888167245147,
-    "bollinger": -0.1926361781085013,
-    "slope": -0.6056608395773758
+    "maShort": 0.23190236156213526,
+    "maLong": 0.05468594781998201,
+    "ma75": -0.7124921105035146,
+    "rsi": 0.04014848528612816,
+    "macd": 0.5210901234028371,
+    "bollinger": -0.16556053439644125,
+    "slope": -0.7018305328478157
    },
    "news": {
-    "short": -0.1344072133972756,
-    "medium": -0.09446838742689044,
+    "short": -0.1614438684910916,
+    "medium": -0.121883831701979,
     "headlines": []
    },
    "prediction": {
     "1d": {
      "days": 1,
-     "score": -0.04226517234364396,
+     "score": -0.04619460646747767,
      "direction": "flat",
-     "expectedPct": -0.11152837925899452,
+     "expectedPct": -0.10044016561519319,
      "rangePct": [
-      -2.7503057241659223,
-      2.527248965647933
+      -2.2747235570302915,
+      2.0738432257999055
      ],
      "confidence": "mid",
      "contributions": [
       {
        "key": "rsi",
        "weight": 0.175,
-       "score": 0.049257543607585746
+       "score": 0.04014848528612816
       },
       {
        "key": "bollinger",
        "weight": 0.175,
-       "score": -0.1926361781085013
+       "score": -0.16556053439644125
       },
       {
        "key": "maShort",
        "weight": 0.075,
-       "score": 0.13767378851087284
+       "score": 0.23190236156213526
       },
       {
        "key": "macd",
        "weight": 0.075,
-       "score": 0.5293888167245147
+       "score": 0.5210901234028371
       },
       {
        "key": "news",
        "weight": 0.5,
-       "score": -0.1344072133972756
+       "score": -0.1614438684910916
       }
      ]
     },
     "1w": {
      "days": 5,
-     "score": 0.048763658122582626,
+     "score": 0.051535856137329,
      "direction": "flat",
-     "expectedPct": 0.28772925868858085,
+     "expectedPct": 0.2505593684746618,
      "rangePct": [
-      -5.612756262009719,
-      6.18821477938688
+      -4.611286097078282,
+      5.112404834027605
      ],
      "confidence": "low",
      "contributions": [
       {
        "key": "macd",
        "weight": 0.175,
-       "score": 0.5293888167245147
+       "score": 0.5210901234028371
       },
       {
        "key": "maShort",
        "weight": 0.175,
-       "score": 0.13767378851087284
+       "score": 0.23190236156213526
       },
       {
        "key": "rsi",
        "weight": 0.075,
-       "score": 0.049257543607585746
+       "score": 0.04014848528612816
       },
       {
        "key": "bollinger",
        "weight": 0.075,
-       "score": -0.1926361781085013
+       "score": -0.16556053439644125
       },
       {
        "key": "news",
        "weight": 0.5,
-       "score": -0.11443780041208301
+       "score": -0.14166385009653532
       }
      ]
     },
     "1m": {
      "days": 21,
-     "score": -0.26817567100535133,
+     "score": -0.31290247542726934,
      "direction": "down",
-     "expectedPct": -3.242886659470671,
+     "expectedPct": -3.1177033868232735,
      "rangePct": [
-      -15.335283584641262,
-      8.849510265699921
+      -13.081521610268261,
+      6.846114836621713
      ],
      "confidence": "high",
      "contributions": [
       {
        "key": "maLong",
        "weight": 0.21,
-       "score": 0.07481284044440818
+       "score": 0.05468594781998201
       },
       {
        "key": "slope",
        "weight": 0.21,
-       "score": -0.6056608395773758
+       "score": -0.7018305328478157
       },
       {
        "key": "ma75",
        "weight": 0.18,
-       "score": -0.6606124234259552
+       "score": -0.7124921105035146
       },
       {
        "key": "news",
        "weight": 0.4,
-       "score": -0.09446838742689044
+       "score": -0.121883831701979
       }
      ]
     }
@@ -1974,13 +1977,11 @@
    "market": "JP",
    "kind": "index",
    "stale": false,
-   "asOf": "2026-12-04",
-   "last": 411.20001220703125,
-   "changePct": -1.8147029148660065,
+   "asOf": "2026-12-08",
+   "last": 409.6000061035156,
+   "changePct": 0.0977502161661814,
    "history": {
     "dates": [
-     "2025-11-10",
-     "2025-11-11",
      "2025-11-12",
      "2025-11-13",
      "2025-11-14",
@@ -2238,11 +2239,11 @@
      "2026-12-01",
      "2026-12-02",
      "2026-12-03",
-     "2026-12-04"
+     "2026-12-04",
+     "2026-12-07",
+     "2026-12-08"
     ],
     "closes": [
-     347.8999938964844,
-     348.1000061035156,
      352.20001220703125,
      354.8999938964844,
      352.20001220703125,
@@ -2500,153 +2501,155 @@
      411,
      411.8999938964844,
      418.79998779296875,
-     411.20001220703125
+     411.20001220703125,
+     409.20001220703125,
+     409.6000061035156
     ]
    },
    "features": {
-    "last": 411.20001220703125,
-    "sma5": 412.1599975585938,
-    "sma25": 407.13199951171873,
-    "sma50": 417.3739984130859,
-    "sma75": 420.5213326009115,
-    "sma200": 408.66089950561525,
-    "rsi14": 51.2785360510565,
+    "last": 409.6000061035156,
+    "sma5": 412.14000244140624,
+    "sma25": 406.3760009765625,
+    "sma50": 416.7279992675781,
+    "sma75": 419.7893330891927,
+    "sma200": 408.74489959716794,
+    "rsi14": 50.08830633947594,
     "macd": {
-     "macd": -1.6172258060624358,
-     "signal": -4.008458692303903,
-     "hist": 2.3912328862414673
+     "macd": -1.1401466312691468,
+     "signal": -3.013668840348186,
+     "hist": 1.8735222090790393
     },
     "bb": {
-     "mid": 404.9,
-     "upper": 422.90132405477055,
-     "lower": 386.8986759452294,
-     "percentB": 0.6749874672513795
+     "mid": 406.3050003051758,
+     "upper": 422.7233328452443,
+     "lower": 389.8866677651073,
+     "percentB": 0.6003453240546345
     },
-    "slope60": -0.0012194598362105188,
-    "vol20": 0.02304002986596164
+    "slope60": -0.0012033930783514793,
+    "vol20": 0.015253844649353095
    },
    "techScores": {
-    "maShort": 0.26176977012079156,
-    "maLong": 0.18299405344533265,
-    "ma75": -0.3101304853226901,
-    "rsi": -0.02557072102112997,
-    "macd": 0.4658804169829282,
-    "bollinger": -0.34997493450275896,
-    "slope": -0.3884536282346619
+    "maShort": 0.43409302069628536,
+    "maLong": 0.25062219068662356,
+    "ma75": -0.48569613592755534,
+    "rsi": -0.001766126789518836,
+    "macd": 0.5368513130836229,
+    "bollinger": -0.20069064810926895,
+    "slope": -0.5448925757480303
    },
    "note": "ETF の価格",
    "news": {
-    "short": -0.1344072133972756,
-    "medium": -0.09446838742689044,
+    "short": -0.1614438684910916,
+    "medium": -0.121883831701979,
     "headlines": []
    },
    "prediction": {
     "1d": {
      "days": 1,
-     "score": -0.07835033238253937,
+     "score": -0.043331044819340546,
      "direction": "flat",
-     "expectedPct": -0.18051939981017284,
+     "expectedPct": -0.0660965026168377,
      "rangePct": [
-      -2.484522386406337,
-      2.123483586785991
+      -1.591480967552147,
+      1.4592879623184718
      ],
      "confidence": "high",
      "contributions": [
       {
        "key": "rsi",
        "weight": 0.175,
-       "score": -0.02557072102112997
+       "score": -0.001766126789518836
       },
       {
        "key": "bollinger",
        "weight": 0.175,
-       "score": -0.34997493450275896
+       "score": -0.20069064810926895
       },
       {
        "key": "maShort",
        "weight": 0.075,
-       "score": 0.26176977012079156
+       "score": 0.43409302069628536
       },
       {
        "key": "macd",
        "weight": 0.075,
-       "score": 0.4658804169829282
+       "score": 0.5368513130836229
       },
       {
        "key": "news",
        "weight": 0.5,
-       "score": -0.1344072133972756
+       "score": -0.1614438684910916
       }
      ]
     },
     "1w": {
      "days": 5,
-     "score": 0.041953958372817776,
+     "score": 0.08389907524580717,
      "direction": "flat",
-     "expectedPct": 0.21614290433733555,
+     "expectedPct": 0.28616828130933886,
      "rangePct": [
-      -4.935764394054224,
-      5.368050202728894
+      -3.1246950741081574,
+      3.697031636726835
      ],
      "confidence": "low",
      "contributions": [
       {
        "key": "macd",
        "weight": 0.175,
-       "score": 0.4658804169829282
+       "score": 0.5368513130836229
       },
       {
        "key": "maShort",
        "weight": 0.175,
-       "score": 0.26176977012079156
+       "score": 0.43409302069628536
       },
       {
        "key": "rsi",
        "weight": 0.075,
-       "score": -0.02557072102112997
+       "score": -0.001766126789518836
       },
       {
        "key": "bollinger",
        "weight": 0.075,
-       "score": -0.34997493450275896
+       "score": -0.20069064810926895
       },
       {
        "key": "news",
        "weight": 0.5,
-       "score": -0.11443780041208301
+       "score": -0.14166385009653532
       }
      ]
     },
     "1m": {
      "days": 21,
-     "score": -0.13675735303459954,
-     "direction": "flat",
-     "expectedPct": -1.443920796273619,
+     "score": -0.19797561801064698,
+     "direction": "down",
+     "expectedPct": -1.3838871406135451,
      "rangePct": [
-      -12.002188883754865,
-      9.114347291207629
+      -8.374076915089313,
+      5.606302633862223
      ],
      "confidence": "high",
      "contributions": [
       {
        "key": "maLong",
        "weight": 0.21,
-       "score": 0.18299405344533265
+       "score": 0.25062219068662356
       },
       {
        "key": "slope",
        "weight": 0.21,
-       "score": -0.3884536282346619
+       "score": -0.5448925757480303
       },
       {
        "key": "ma75",
        "weight": 0.18,
-       "score": -0.3101304853226901
+       "score": -0.48569613592755534
       },
       {
        "key": "news",
        "weight": 0.4,
-       "score": -0.09446838742689044
+       "score": -0.121883831701979
       }
      ]
     }
@@ -2658,12 +2661,11 @@
    "market": "US",
    "kind": "index",
    "stale": false,
-   "asOf": "2026-12-04",
-   "last": 7297.06982421875,
-   "changePct": -1.4705704921863294,
+   "asOf": "2026-12-07",
+   "last": 7222.5400390625,
+   "changePct": -1.0213659311424927,
    "history": {
     "dates": [
-     "2025-11-21",
      "2025-11-24",
      "2025-11-25",
      "2025-11-26",
@@ -2922,10 +2924,10 @@
      "2026-12-01",
      "2026-12-02",
      "2026-12-03",
-     "2026-12-04"
+     "2026-12-04",
+     "2026-12-07"
     ],
     "closes": [
-     6602.990234375,
      6705.1201171875,
      6765.8798828125,
      6812.60986328125,
@@ -3184,152 +3186,153 @@
      7404.2001953125,
      7401.259765625,
      7405.97998046875,
-     7297.06982421875
+     7297.06982421875,
+     7222.5400390625
     ]
    },
    "features": {
-    "last": 7297.06982421875,
-    "sma5": 7370.64794921875,
-    "sma25": 7395.70634765625,
-    "sma50": 7560.986201171875,
-    "sma75": 7597.43720703125,
-    "sma200": 7367.26041015625,
-    "rsi14": 44.684837524217386,
+    "last": 7222.5400390625,
+    "sma5": 7346.2099609375,
+    "sma25": 7381.40515625,
+    "sma50": 7550.568798828125,
+    "sma75": 7591.85560546875,
+    "sma200": 7368.8255615234375,
+    "rsi14": 41.71667634945862,
     "macd": {
-     "macd": -66.9761916924408,
-     "signal": -88.0073385873986,
-     "hist": 21.0311468949578
+     "macd": -71.11468245695232,
+     "signal": -84.62880732916148,
+     "hist": 13.514124872209152
     },
     "bb": {
-     "mid": 7357.995947265625,
-     "upper": 7689.877736192091,
-     "lower": 7026.114158339158,
-     "percentB": 0.40821110847336406
+     "mid": 7350.279956054687,
+     "upper": 7687.186273726975,
+     "lower": 7013.3736383824,
+     "percentB": 0.3104222000425036
     },
-    "slope60": -0.0010914671133407108,
-    "vol20": 0.017509368768042665
+    "slope60": -0.0011515869087969793,
+    "vol20": 0.01762348571644982
    },
    "techScores": {
-    "maShort": -0.09645414599245736,
-    "maLong": 0.29164128823282315,
-    "ma75": -0.6367281110327443,
-    "rsi": 0.10630324951565229,
-    "macd": 0.31781139027511346,
-    "bollinger": 0.18357778305327188,
-    "slope": -0.4485263317832893
+    "maShort": -0.134457373525467,
+    "maLong": 0.2728097043085555,
+    "ma75": -0.7259462996452023,
+    "rsi": 0.16566647301082754,
+    "macd": 0.20920720691111525,
+    "bollinger": 0.3791555999149928,
+    "slope": -0.466941221029724
    },
    "news": {
-    "short": -0.22821221052686114,
-    "medium": -0.19339058802111017,
+    "short": -0.19199856555672526,
+    "medium": -0.1808027865002237,
     "headlines": []
    },
    "prediction": {
     "1d": {
      "days": 1,
-     "score": -0.04677513124266963,
+     "score": 0.0049508174875795286,
      "direction": "flat",
-     "expectedPct": -0.08190030221014963,
+     "expectedPct": 0.008725066127710781,
      "rangePct": [
-      -1.8328371790144162,
-      1.669036574594117
+      -1.7536235055172713,
+      1.7710736377726928
      ],
-     "confidence": "mid",
+     "confidence": "low",
      "contributions": [
       {
        "key": "rsi",
        "weight": 0.175,
-       "score": 0.10630324951565229
+       "score": 0.16566647301082754
       },
       {
        "key": "bollinger",
        "weight": 0.175,
-       "score": 0.18357778305327188
+       "score": 0.3791555999149928
       },
       {
        "key": "maShort",
        "weight": 0.075,
-       "score": -0.09645414599245736
+       "score": -0.134457373525467
       },
       {
        "key": "macd",
        "weight": 0.075,
-       "score": 0.31781139027511346
+       "score": 0.20920720691111525
       },
       {
        "key": "news",
        "weight": 0.5,
-       "score": -0.22821221052686114
+       "score": -0.19199856555672526
       }
      ]
     },
     "1w": {
      "days": 5,
-     "score": -0.0449221044448587,
+     "score": -0.03925746170231228,
      "direction": "flat",
-     "expectedPct": -0.17587964687930277,
+     "expectedPct": -0.15470310440838136,
      "rangePct": [
-      -4.0910935277248175,
-      3.739334233966212
+      -4.09543431065622,
+      3.786028101839457
      ],
      "confidence": "mid",
      "contributions": [
       {
        "key": "macd",
        "weight": 0.175,
-       "score": 0.31781139027511346
+       "score": 0.20920720691111525
       },
       {
        "key": "maShort",
        "weight": 0.175,
-       "score": -0.09645414599245736
+       "score": -0.134457373525467
       },
       {
        "key": "rsi",
        "weight": 0.075,
-       "score": 0.10630324951565229
+       "score": 0.16566647301082754
       },
       {
        "key": "bollinger",
        "weight": 0.075,
-       "score": 0.18357778305327188
+       "score": 0.3791555999149928
       },
       {
        "key": "news",
        "weight": 0.5,
-       "score": -0.21080139927398567
+       "score": -0.1864006760284745
       }
      ]
     },
     "1m": {
      "days": 21,
-     "score": -0.22491315433993592,
+     "score": -0.2437590670476713,
      "direction": "down",
-     "expectedPct": -1.8046583421106204,
+     "expectedPct": -1.968621560644717,
      "rangePct": [
-      -9.82845911715574,
-      6.219142432934499
+      -10.044717291105153,
+      6.107474169815719
      ],
      "confidence": "high",
      "contributions": [
       {
        "key": "maLong",
        "weight": 0.21,
-       "score": 0.29164128823282315
+       "score": 0.2728097043085555
       },
       {
        "key": "slope",
        "weight": 0.21,
-       "score": -0.4485263317832893
+       "score": -0.466941221029724
       },
       {
        "key": "ma75",
        "weight": 0.18,
-       "score": -0.6367281110327443
+       "score": -0.7259462996452023
       },
       {
        "key": "news",
        "weight": 0.4,
-       "score": -0.19339058802111017
+       "score": -0.1808027865002237
       }
      ]
     }
@@ -3341,12 +3344,11 @@
    "market": "US",
    "kind": "index",
    "stale": false,
-   "asOf": "2026-12-04",
-   "last": 24186.779296875,
-   "changePct": -2.366446422227564,
+   "asOf": "2026-12-07",
+   "last": 23826.0390625,
+   "changePct": -1.4914769343498668,
    "history": {
     "dates": [
-     "2025-11-21",
      "2025-11-24",
      "2025-11-25",
      "2025-11-26",
@@ -3605,10 +3607,10 @@
      "2026-12-01",
      "2026-12-02",
      "2026-12-03",
-     "2026-12-04"
+     "2026-12-04",
+     "2026-12-07"
     ],
     "closes": [
-     22273.080078125,
      22872.009765625,
      23025.58984375,
      23214.689453125,
@@ -3867,152 +3869,153 @@
      24800.05078125,
      24689.009765625,
      24773.01953125,
-     24186.779296875
+     24186.779296875,
+     23826.0390625
     ]
    },
    "features": {
-    "last": 24186.779296875,
-    "sma5": 24585.6140625,
-    "sma25": 24604.929609375,
-    "sma50": 25696.1887890625,
-    "sma75": 25926.141432291668,
-    "sma200": 25221.809892578123,
-    "rsi14": 44.426690217166424,
+    "last": 23826.0390625,
+    "sma5": 24454.9796875,
+    "sma25": 24540.491171875,
+    "sma50": 25631.33515625,
+    "sma75": 25896.2596875,
+    "sma200": 25226.509736328124,
+    "rsi14": 41.59079175057061,
     "macd": {
-     "macd": -347.15777182941747,
-     "signal": -469.28981349142487,
-     "hist": 122.1320416620074
+     "macd": -367.3991498698997,
+     "signal": -448.9116805423838,
+     "hist": 81.5125306724841
     },
     "bb": {
-     "mid": 24454.9205078125,
-     "upper": 25791.494636866064,
-     "lower": 23118.34637875894,
-     "percentB": 0.39969085697948753
+     "mid": 24417.2509765625,
+     "upper": 25779.877959783986,
+     "lower": 23054.623993341014,
+     "percentB": 0.28306171779133094
     },
-    "slope60": -0.002214311624198327,
-    "vol20": 0.02423908201773192
+    "slope60": -0.0023118139565599504,
+    "vol20": 0.024306040520525717
    },
    "techScores": {
-    "maShort": -0.016192009835789445,
-    "maLong": 0.1539557475377206,
-    "ma75": -0.7271263387194175,
-    "rsi": 0.11146619565667151,
-    "macd": 0.39409964142815873,
-    "bollinger": 0.20061828604102494,
-    "slope": -0.6091802784178453
+    "maShort": -0.07155732057665608,
+    "maLong": 0.13128419682356432,
+    "ma75": -0.7991794457340016,
+    "rsi": 0.16818416498858782,
+    "macd": 0.2742987335389128,
+    "bollinger": 0.43387656441733813,
+    "slope": -0.6271715457295363
    },
    "news": {
-    "short": -0.22821221052686114,
-    "medium": -0.19339058802111017,
+    "short": -0.19199856555672526,
+    "medium": -0.1808027865002237,
     "headlines": []
    },
    "prediction": {
     "1d": {
      "days": 1,
-     "score": -0.031148248596906,
+     "score": 0.02456695083984367,
      "direction": "flat",
-     "expectedPct": -0.07550049524491077,
+     "expectedPct": 0.059712530257900354,
      "rangePct": [
-      -2.4994086970181026,
-      2.348407706528281
+      -2.3708915217946713,
+      2.4903165823104723
      ],
-     "confidence": "mid",
+     "confidence": "low",
      "contributions": [
       {
        "key": "rsi",
        "weight": 0.175,
-       "score": 0.11146619565667151
+       "score": 0.16818416498858782
       },
       {
        "key": "bollinger",
        "weight": 0.175,
-       "score": 0.20061828604102494
+       "score": 0.43387656441733813
       },
       {
        "key": "maShort",
        "weight": 0.075,
-       "score": -0.016192009835789445
+       "score": -0.07155732057665608
       },
       {
        "key": "macd",
        "weight": 0.075,
-       "score": 0.39409964142815873
+       "score": 0.2742987335389128
       },
       {
        "key": "news",
        "weight": 0.5,
-       "score": -0.22821221052686114
+       "score": -0.19199856555672526
       }
      ]
     },
     "1w": {
      "days": 5,
-     "score": -0.015860527981000974,
+     "score": -0.012566036040397882,
      "direction": "flat",
-     "expectedPct": -0.08596443454413068,
+     "expectedPct": -0.06829635419264131,
      "rangePct": [
-      -5.505987944928265,
-      5.334059075840003
+      -5.50329224096863,
+      5.366699532583347
      ],
      "confidence": "mid",
      "contributions": [
       {
        "key": "macd",
        "weight": 0.175,
-       "score": 0.39409964142815873
+       "score": 0.2742987335389128
       },
       {
        "key": "maShort",
        "weight": 0.175,
-       "score": -0.016192009835789445
+       "score": -0.07155732057665608
       },
       {
        "key": "rsi",
        "weight": 0.075,
-       "score": 0.11146619565667151
+       "score": 0.16818416498858782
       },
       {
        "key": "bollinger",
        "weight": 0.075,
-       "score": 0.20061828604102494
+       "score": 0.43387656441733813
       },
       {
        "key": "news",
        "weight": 0.5,
-       "score": -0.21080139927398567
+       "score": -0.1864006760284745
       }
      ]
     },
     "1m": {
      "days": 21,
-     "score": -0.3038361276627654,
+     "score": -0.32030975810246387,
      "direction": "down",
-     "expectedPct": -3.374933563147939,
+     "expectedPct": -3.5677468749875025,
      "rangePct": [
-      -14.482676375397885,
-      7.732809249102006
+      -14.706173927984798,
+      7.570680178009793
      ],
      "confidence": "high",
      "contributions": [
       {
        "key": "maLong",
        "weight": 0.21,
-       "score": 0.1539557475377206
+       "score": 0.13128419682356432
       },
       {
        "key": "slope",
        "weight": 0.21,
-       "score": -0.6091802784178453
+       "score": -0.6271715457295363
       },
       {
        "key": "ma75",
        "weight": 0.18,
-       "score": -0.7271263387194175
+       "score": -0.7991794457340016
       },
       {
        "key": "news",
        "weight": 0.4,
-       "score": -0.19339058802111017
+       "score": -0.1808027865002237
       }
      ]
     }
@@ -4024,12 +4027,11 @@
    "market": "US",
    "kind": "index",
    "stale": false,
-   "asOf": "2026-12-04",
-   "last": 50760.7890625,
-   "changePct": -0.7742499155668492,
+   "asOf": "2026-12-07",
+   "last": 50420.609375,
+   "changePct": -0.670162331560975,
    "history": {
     "dates": [
-     "2025-11-21",
      "2025-11-24",
      "2025-11-25",
      "2025-11-26",
@@ -4288,10 +4290,10 @@
      "2026-12-01",
      "2026-12-02",
      "2026-12-03",
-     "2026-12-04"
+     "2026-12-04",
+     "2026-12-07"
     ],
     "closes": [
-     46245.41015625,
      46448.26953125,
      47112.44921875,
      47427.12109375,
@@ -4550,152 +4552,153 @@
      50935.328125,
      51257.3203125,
      51156.87109375,
-     50760.7890625
+     50760.7890625,
+     50420.609375
     ]
    },
    "features": {
-    "last": 50760.7890625,
-    "sma5": 50986.8078125,
-    "sma25": 51150.99109375,
-    "sma50": 51491.60453125,
-    "sma75": 51871.12666666666,
-    "sma200": 50813.413671875,
-    "rsi14": 47.36195256807842,
+    "last": 50420.609375,
+    "sma5": 50906.18359375,
+    "sma25": 51097.003125,
+    "sma50": 51463.444296875,
+    "sma75": 51839.9453125,
+    "sma200": 50817.386875,
+    "rsi14": 44.776202266144004,
     "macd": {
-     "macd": -274.17442074697465,
-     "signal": -385.6673865661993,
-     "hist": 111.49296581922465
+     "macd": -282.3563061317109,
+     "signal": -365.0051703150223,
+     "hist": 82.64886418331145
     },
     "bb": {
-     "mid": 50917.7294921875,
-     "upper": 53187.99147838499,
-     "lower": 48647.46750599001,
-     "percentB": 0.46543561257651084
+     "mid": 50874.4734375,
+     "upper": 53148.00502499491,
+     "lower": 48600.94185000508,
+     "percentB": 0.40018523054696464
     },
-    "slope60": -0.0003823026028785107,
-    "vol20": 0.012964034649934978
+    "slope60": -0.0003851672572405059,
+    "vol20": 0.013005653825397019
    },
    "techScores": {
-    "maShort": -0.12316690602570494,
-    "maLong": 0.20304200662233363,
-    "ma75": -0.5008099775993854,
-    "rsi": 0.05276094863843156,
-    "macd": 0.3264513304187437,
-    "bollinger": 0.06912877484697832,
-    "slope": -0.22453281836191324
+    "maShort": -0.14259211651472245,
+    "maLong": 0.19305107371767358,
+    "ma75": -0.6054618383497854,
+    "rsi": 0.10447595467711991,
+    "macd": 0.24686647135096731,
+    "bollinger": 0.1996295389060707,
+    "slope": -0.2254586188302484
    },
    "news": {
-    "short": -0.22821221052686114,
-    "medium": -0.19339058802111017,
+    "short": -0.19199856555672526,
+    "medium": -0.1808027865002237,
     "headlines": []
    },
    "prediction": {
     "1d": {
      "days": 1,
-     "score": -0.07752907182400594,
+     "score": -0.034960244788585906,
      "direction": "flat",
-     "expectedPct": -0.10050895735037108,
+     "expectedPct": -0.04546808413714885,
      "rangePct": [
-      -1.396912422343869,
-      1.1958945076431269
+      -1.3460334666768508,
+      1.255097298402553
      ],
      "confidence": "mid",
      "contributions": [
       {
        "key": "rsi",
        "weight": 0.175,
-       "score": 0.05276094863843156
+       "score": 0.10447595467711991
       },
       {
        "key": "bollinger",
        "weight": 0.175,
-       "score": 0.06912877484697832
+       "score": 0.1996295389060707
       },
       {
        "key": "maShort",
        "weight": 0.075,
-       "score": -0.12316690602570494
+       "score": -0.14259211651472245
       },
       {
        "key": "macd",
        "weight": 0.075,
-       "score": 0.3264513304187437
+       "score": 0.24686647135096731
       },
       {
        "key": "news",
        "weight": 0.5,
-       "score": -0.22821221052686114
+       "score": -0.19199856555672526
       }
      ]
     },
     "1w": {
      "days": 5,
-     "score": -0.06068419610680532,
+     "score": -0.0521444138991551,
      "direction": "flat",
-     "expectedPct": -0.17591415577439606,
+     "expectedPct": -0.1516439130931331,
      "rangePct": [
-      -3.0747604297661266,
-      2.7229321182173343
+      -3.0597965176349247,
+      2.7565086914486585
      ],
      "confidence": "mid",
      "contributions": [
       {
        "key": "macd",
        "weight": 0.175,
-       "score": 0.3264513304187437
+       "score": 0.24686647135096731
       },
       {
        "key": "maShort",
        "weight": 0.175,
-       "score": -0.12316690602570494
+       "score": -0.14259211651472245
       },
       {
        "key": "rsi",
        "weight": 0.075,
-       "score": 0.05276094863843156
+       "score": 0.10447595467711991
       },
       {
        "key": "bollinger",
        "weight": 0.075,
-       "score": 0.06912877484697832
+       "score": 0.1996295389060707
       },
       {
        "key": "news",
        "weight": 0.5,
-       "score": -0.21080139927398567
+       "score": -0.1864006760284745
       }
      ]
     },
     "1m": {
      "days": 21,
-     "score": -0.17201510164164519,
+     "score": -0.18810982997669157,
      "direction": "down",
-     "expectedPct": -1.0219188424847865,
+     "expectedPct": -1.121123170600438,
      "rangePct": [
-      -6.962785852020524,
-      4.918948167050951
+      -7.08106248232782,
+      4.838816141126944
      ],
      "confidence": "high",
      "contributions": [
       {
        "key": "maLong",
        "weight": 0.21,
-       "score": 0.20304200662233363
+       "score": 0.19305107371767358
       },
       {
        "key": "slope",
        "weight": 0.21,
-       "score": -0.22453281836191324
+       "score": -0.2254586188302484
       },
       {
        "key": "ma75",
        "weight": 0.18,
-       "score": -0.5008099775993854
+       "score": -0.6054618383497854
       },
       {
        "key": "news",
        "weight": 0.4,
-       "score": -0.19339058802111017
+       "score": -0.1808027865002237
       }
      ]
     }
@@ -4707,12 +4710,11 @@
    "market": "US",
    "kind": "stock",
    "stale": false,
-   "asOf": "2026-12-04",
-   "last": 30.989999771118164,
-   "changePct": -10.536950585573656,
+   "asOf": "2026-12-07",
+   "last": 31.209999084472656,
+   "changePct": 0.7099042109691256,
    "history": {
     "dates": [
-     "2025-11-21",
      "2025-11-24",
      "2025-11-25",
      "2025-11-26",
@@ -4971,10 +4973,10 @@
      "2026-12-01",
      "2026-12-02",
      "2026-12-03",
-     "2026-12-04"
+     "2026-12-04",
+     "2026-12-07"
     ],
     "closes": [
-     41.709999084472656,
      46.7599983215332,
      47.060001373291016,
      46.900001525878906,
@@ -5233,82 +5235,45 @@
      27.889999389648438,
      28.790000915527344,
      34.63999938964844,
-     30.989999771118164
+     30.989999771118164,
+     31.209999084472656
     ]
    },
    "features": {
-    "last": 30.989999771118164,
-    "sma5": 29.713999938964843,
-    "sma25": 28.07760009765625,
-    "sma50": 32.5426001739502,
-    "sma75": 34.97893346150716,
-    "sma200": 40.602700061798096,
-    "rsi14": 53.95857106827045,
+    "last": 31.209999084472656,
+    "sma5": 30.703999710083007,
+    "sma25": 28.12440002441406,
+    "sma50": 32.257200164794924,
+    "sma75": 34.84133346557617,
+    "sma200": 40.599250059127804,
+    "rsi14": 54.340845106231285,
     "macd": {
-     "macd": -0.7058856682849957,
-     "signal": -1.900163198763357,
-     "hist": 1.1942775304783613
+     "macd": -0.4053761070495874,
+     "signal": -1.6012057769538823,
+     "hist": 1.195829669904295
     },
     "bb": {
-     "mid": 27.888500022888184,
-     "upper": 37.077098395259185,
-     "lower": 18.699901650517184,
-     "percentB": 0.6687689254955257
+     "mid": 27.818000030517577,
+     "upper": 36.88108525968188,
+     "lower": 18.754914801353273,
+     "percentB": 0.6871326909207413
     },
-    "slope60": -0.009523030019507443,
-    "vol20": 0.09300310661235428
+    "slope60": -0.009436635947375427,
+    "vol20": 0.0798953393412942
    },
    "techScores": {
-    "maShort": 0.30346349372171416,
-    "maLong": -0.4027206669046138,
-    "ma75": -0.38738982840866887,
-    "rsi": -0.07917142136540903,
-    "macd": 0.6797967385129199,
-    "bollinger": -0.3375378509910514,
-    "slope": -0.6601877375606702
+    "maShort": 0.5182963629500247,
+    "maLong": -0.47333177886046235,
+    "ma75": -0.40935762136895304,
+    "rsi": -0.0868169021246257,
+    "macd": 0.7438951036729401,
+    "bollinger": -0.3742653818414825,
+    "slope": -0.723473542663553
    },
    "news": {
-    "short": 0.12610744665226836,
-    "medium": 0.1666077486589912,
+    "short": 0.13237512018007086,
+    "medium": 0.2026464408459805,
     "headlines": [
-     {
-      "title": "IonQ's (NYSE: IONQ) Share Count Has Doubled Since 2024 Even As Revenue Surges 336% - Can The Rally Hold? - Foreign Policy Journal",
-      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOakpmS3U5eWlST2k4ZkQyb01NUE5BMFR4b21WR2x6N2J6Sm9USWhIcFlrRzRtSmNZaXpNbEtxTkt0NGd6Z0xPSnR3Mm90OWlKR0tmY3RiN3NIY3cxaHdKN1F1Z1NhaGNUQjJCVkhIN2VBOG1BajlnYkZVZGRPazhaSVdMUHF6aVBaWEJKNVVDWmhNWnhKTzlRdnluNnZESmxNUDdQTl9acGRHZXc2VmtRMGxyY0xWVHozWlVYR1k5N0JJSmN4NDM4d0VtWEpHaUt6VnlPU200Y0Y2Z05GcEE?oc=5",
-      "source": "Foreign Policy Journal",
-      "pubDate": "2026-12-01T21:55:00.000Z",
-      "lang": "en",
-      "score": 0.8004990217606297,
-      "matched": [
-       "surges",
-       "rally"
-      ],
-      "ageDays": 3.231529479166667
-     },
-     {
-      "title": "米IonQ株、ハイテク株反発で上昇もチャートは依然弱気基調 - BigGo ファイナンス",
-      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1LcWFGQWFxTTBsMmxHYlFkb0piUERidTlEUTg1NUU5RnlyeGdBU1lRZVJ0S01mT0RFdVMtdGVWdEJwWGxhX0U5a0stMHRRUlRVN0Y2Q3VjcnE1dkJoQlZ2ZW5Gb19tenRIOFF5dmtrb0h3VmR2?oc=5",
-      "source": "BigGo ファイナンス",
-      "pubDate": "2026-11-30T22:35:00.000Z",
-      "lang": "ja",
-      "score": 0.6640367702678491,
-      "matched": [
-       "上昇",
-       "反発"
-      ],
-      "ageDays": 4.203751701388889
-     },
-     {
-      "title": "CrowdStrike, Rigetti, IonQ and D-Wave Stocks Soar as Tech Companies Back New Cybersecurity Standards - Yahoo Finance",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNMDhGOEZJY3Q1d2k3TUVGSXpPMVVxS0xLaU5UVFQ4b2xBWFBvYUVTSlpPa1Z6VU90OFNfSmxiLW9mLTJoNGpsZVRocjA2UEFPTFVpdVNJSkVmNE9nTHhld2txdk93THViNXJzODJXR2NReVROeElQWkxRZmh0RWtUeVBtSHF5d2ZzNDZRSGtIekhVMlFRZVJJ?oc=5",
-      "source": "Yahoo Finance",
-      "pubDate": "2026-12-03T11:09:58.000Z",
-      "lang": "en",
-      "score": 0.6043677771171636,
-      "matched": [
-       "soar"
-      ],
-      "ageDays": 1.6794692939814815
-     },
      {
       "title": "IonQ (NYSE:IONQ) Stock Surges 18% as NSA Advisory Boosts Quantum Shares and Backlog Tops $1.2 Billion - Kalkine",
       "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNZVNjTkJlR3VHUFFjVS1UQS1QbFp2RnNBRnR4NThJb0ZUTnpKanhsMm9SY0d4LUs1eWVsYTFCbGhQSzBqemM1MkMzWFM1QzZac0hJTUl5X2tQNVk3YWVWaDVEMFVPdjh6M3FuT3hTdG5pQW9pUURZQV96clFING1BcDFuWC1qWld6bGFNbVlid2Q3SV85Vzc3VWtmaDBCYXZfRUI2akNPMXIyQlpnZlBRYlFVeFg1VmtBRHVnMUlVdlcxVlBZZXMyV0xqQWM0ME0?oc=5",
@@ -5319,31 +5284,19 @@
       "matched": [
        "surges"
       ],
-      "ageDays": 1.3384739236111112
+      "ageDays": 4.50549863425926
      },
      {
-      "title": "IonQ Revenue Surges 336%. Has The Quantum Computing Revolution Arrived? - 24/7 Wall St.",
-      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPYmhGYzZkaWZnWFpqUlBiUGpWcW0yWVlIX1FIclRoeE9NRS1FdFpGUkNZTVBEOTNaakltOHJWN0hhdmh1aXhCMGNUTXpoZFpBS1BIekhjdWdkU0VMTnE1X2N2SWZ4UmFwLWl4c1VJclpESXAzRUFOYnpDRzc5Y0U2TEZsS3I0X3NadkFLcnFZSHFNTHdaSFRsMDltbVYtZzBOZk9rVXdVUjB2bGlRSHppeU53?oc=5",
-      "source": "24/7 Wall St.",
-      "pubDate": "2026-11-29T17:05:00.000Z",
+      "title": "IonQ stock rallies on India quantum deal and NSA security push - Crypto Briefing",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFAtZFU0NGNVM1poS1FLTFNkaUYtVVVvT3lZMWhDWTAtTVRQOVlScGoxQWhxYWVDbU5KU2ZZOHlWTy1wWXc3ckNUa3paV25YZmJGQ0xrM3ZQQ1lnZkw2alFXdXB3X3dLUzhrbElpY2N3?oc=5",
+      "source": "Crypto Briefing",
+      "pubDate": "2026-12-06T17:02:20.000Z",
       "lang": "en",
-      "score": 0.5370495669980353,
+      "score": 0.46211715726000974,
       "matched": [
-       "surges"
+       "rallies"
       ],
-      "ageDays": 5.432918368055556
-     },
-     {
-      "title": "The 3 Best Quantum Computing Stocks to Buy in the Tech Sell-Off - The Motley Fool",
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOVlBhbHpwU2hmQVVVeFRodWt2b0VrQlAyczZ4dW5jMy1WWHRYbVY3cjNGY0Q0djlaRkIwX25Da2N4VEJVRGZZX2NSLTVZcEZkRWVZeTBhekFCMmg5SDdHZ2JuRUdNMk1PLS1iQXV0UUo3V20ybEo3V00wLUxCX3FNRWpIRjJVZU9MT0dwaWV4ZWNzODFwenNsQnhkVlBCSjdmRHJQbXdiblI1QQ?oc=5",
-      "source": "The Motley Fool",
-      "pubDate": "2026-11-28T14:37:02.000Z",
-      "lang": "en",
-      "score": -0.5370495669980353,
-      "matched": [
-       "sell-off"
-      ],
-      "ageDays": 6.535672997685185
+      "ageDays": 1.6017949305555557
      },
      {
       "title": "IonQ Jumps 7% as Tech Rally Lifts Quantum Computing Stocks - Benzinga",
@@ -5355,7 +5308,7 @@
       "matched": [
        "rally"
       ],
-      "ageDays": 3.408589664351852
+      "ageDays": 6.575614375
      },
      {
       "title": "Quantum Stock IonQ (NYSE: IONQ) Rallies Sharply After Signing India Expansion Agreement - Investorideas.com",
@@ -5367,7 +5320,7 @@
       "matched": [
        "rallies"
       ],
-      "ageDays": 1.438473923611111
+      "ageDays": 4.605498634259259
      },
      {
       "title": "アンソロピックのAI暗号研究で量子株が急騰、リゲッティ、IonQ、D-Waveが上昇 - BigGo ファイナンス",
@@ -5379,7 +5332,31 @@
       "matched": [
        "上昇"
       ],
-      "ageDays": 3.2523628125
+      "ageDays": 6.419387523148148
+     },
+     {
+      "title": "【米株プレマーケット】ビットコインが4万8000ドル超に回復 暗号資産・量子・サイバー株が時間外高 - Moomoo",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1aTjNxa2VlT2ZnRnBsMWFBeF81dnNwOUJwb1AwQ2NyYVRjYmJEbVl4Y2V3c2xWS3NhMXc4NnpjcHMxVEotbjJ2T2RzTHN2Tm9odXhYOEhDclNuQQ?oc=5",
+      "source": "Moomoo",
+      "pubDate": "2026-12-07T09:41:48.000Z",
+      "lang": "ja",
+      "score": 0.3799489622552249,
+      "matched": [
+       "回復"
+      ],
+      "ageDays": 0.9077208564814815
+     },
+     {
+      "title": "IONQの株価が本日上昇している理由とは - Investing.com - FX | 株式市場 | ファイナンス | 金融ニュース",
+      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1mRG5jaDB5M1RVaWIxTlZlRnNib3VaR3g4NFBlNFp4SDlCdXNlNHdZQjFuX3JkNWZBbjFxVmFydENEYkV4TEc1WGVlRm5oNF9Ld1JXTDJYd3JoMmpJRU9SNEVvV2M3YUItNUlnSzBoTlFUOVc0RFg4?oc=5",
+      "source": "Investing.com - FX | 株式市場 | ファイナンス | 金融ニュース",
+      "pubDate": "2026-12-07T13:24:00.000Z",
+      "lang": "ja",
+      "score": 0.3799489622552249,
+      "matched": [
+       "上昇"
+      ],
+      "ageDays": 0.7534153009259259
      },
      {
       "title": "IonQ、寄り前取引で10%上昇－大手テック企業がポスト量子暗号への移行加速を支持 - BigGo ファイナンス",
@@ -5391,117 +5368,141 @@
       "matched": [
        "上昇"
       ],
-      "ageDays": 1.5023628125
+      "ageDays": 4.669387523148148
+     },
+     {
+      "title": "【米株プレマーケット】量子コンピューター・サイバーセキュリティー関連株が軒並み上昇 LAESは39％超高 - Moomoo",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1KMEF3UkxRRTRpV29hWlFsa2xUUjdxdy1OQVMwQ2QtdE8yVzJNa2FuZTM2SDVHWGNjTWZQakRiTGVtVExHZkZ5Skx2UG1lMHVtZGdDWjNpc0N5dw?oc=5",
+      "source": "Moomoo",
+      "pubDate": "2026-12-03T09:27:51.000Z",
+      "lang": "ja",
+      "score": 0.3799489622552249,
+      "matched": [
+       "上昇"
+      ],
+      "ageDays": 4.917408356481482
+     },
+     {
+      "title": "【米株ザラ場速報】アンソロピックが6％超上昇し上場来高値を更新 - Moomoo",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1RR1hnRE9wVkE1UXE4VWVXUDRWZzVJNVlnTUdxNFg2aUFTbHFueWU4aTVRdVBFTnI3X00yNXlZWXFibHFRR0N3TkhLbEVEUHJjS3pyVjFNNVRkZGlQdEtBdUV4cXlSWlE?oc=5",
+      "source": "Moomoo",
+      "pubDate": "2026-12-03T15:42:17.000Z",
+      "lang": "ja",
+      "score": 0.3799489622552249,
+      "matched": [
+       "上昇"
+      ],
+      "ageDays": 4.657385208333333
      }
     ]
    },
    "prediction": {
     "1d": {
      "days": 1,
-     "score": 0.06387411808135116,
+     "score": 0.08016252039268887,
      "direction": "flat",
-     "expectedPct": 0.5940491413690008,
+     "expectedPct": 0.6404611769227293,
      "rangePct": [
-      -8.706261519866429,
-      9.894359802604429
+      -7.349072757206691,
+      8.62999511105215
      ],
      "confidence": "mid",
      "contributions": [
       {
        "key": "rsi",
        "weight": 0.175,
-       "score": -0.07917142136540903
+       "score": -0.0868169021246257
       },
       {
        "key": "bollinger",
        "weight": 0.175,
-       "score": -0.3375378509910514
+       "score": -0.3742653818414825
       },
       {
        "key": "maShort",
        "weight": 0.075,
-       "score": 0.30346349372171416
+       "score": 0.5182963629500247
       },
       {
        "key": "macd",
        "weight": 0.075,
-       "score": 0.6797967385129199
+       "score": 0.7438951036729401
       },
       {
        "key": "news",
        "weight": 0.5,
-       "score": 0.12610744665226836
+       "score": 0.13237512018007086
       }
      ]
     },
     "1w": {
      "days": 5,
-     "score": 0.21399614404214132,
+     "score": 0.27005772561807356,
      "direction": "up",
-     "expectedPct": 4.450290956994366,
+     "expectedPct": 4.824619342324117,
      "rangePct": [
-      -16.34583589339407,
-      25.2464178073828
+      -13.040521642930592,
+      22.689760327578824
      ],
      "confidence": "high",
      "contributions": [
       {
        "key": "macd",
        "weight": 0.175,
-       "score": 0.6797967385129199
+       "score": 0.7438951036729401
       },
       {
        "key": "maShort",
        "weight": 0.175,
-       "score": 0.30346349372171416
+       "score": 0.5182963629500247
       },
       {
        "key": "rsi",
        "weight": 0.075,
-       "score": -0.07917142136540903
+       "score": -0.0868169021246257
       },
       {
        "key": "bollinger",
        "weight": 0.075,
-       "score": -0.3375378509910514
+       "score": -0.3742653818414825
       },
       {
        "key": "news",
        "weight": 0.5,
-       "score": 0.14635759765562978
+       "score": 0.16751078051302568
       }
      ]
     },
     "1m": {
      "days": 21,
-     "score": -0.2262978345876735,
+     "score": -0.2439549130280626,
      "direction": "down",
-     "expectedPct": -9.64467286047978,
+     "expectedPct": -8.93183438776469,
      "rangePct": [
-      -52.264050452195924,
-      32.974704731236365
+      -45.54447840833108,
+      27.680809632801704
      ],
      "confidence": "mid",
      "contributions": [
       {
        "key": "maLong",
        "weight": 0.21,
-       "score": -0.4027206669046138
+       "score": -0.47333177886046235
       },
       {
        "key": "slope",
        "weight": 0.21,
-       "score": -0.6601877375606702
+       "score": -0.723473542663553
       },
       {
        "key": "ma75",
        "weight": 0.18,
-       "score": -0.38738982840866887
+       "score": -0.40935762136895304
       },
       {
        "key": "news",
        "weight": 0.4,
-       "score": 0.1666077486589912
+       "score": 0.2026464408459805
       }
      ]
     }
