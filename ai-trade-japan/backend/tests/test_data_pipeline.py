@@ -265,3 +265,49 @@ def __settings(ctx):
     from app.db.repo import get_settings
     with ctx.db.SessionLocal() as s:
         return get_settings(s)
+
+
+# ---- 個別銘柄の株価取得 ----
+def test_fetch_single_stock(tmp_path):
+    ctx = make_ctx(tmp_path, fixed_now="2026-12-08T10:45:00+09:00", refresh=False)
+    with TestClient(create_app(ctx)) as c:
+        r = c.post("/api/stocks/7203/fetch")
+        assert r.status_code == 200
+        body = r.json()
+        assert body["name"] == "トヨタ自動車" and body["data"]["state"] == "sample"
+        assert body["quote"]["price"] > 0 and body["quote"]["as_of"].startswith("2026-12-08T10:4")
+        assert body["data"]["fetched_at"] and body["sources_tried"][0]["status"] == "ok"
+        # 取得した銘柄だけが手元にあり、分析できる
+        assert set(ctx.store.stocks) == {"7203"}
+        assert c.get("/api/analysis/7203").json()["available"] is True
+        # 連続取得は間隔を空ける・存在しない銘柄・形式エラー
+        assert c.post("/api/stocks/7203/fetch").status_code == 429
+        assert c.post("/api/stocks/0000/fetch").status_code == 404
+        assert c.post("/api/stocks/72031/fetch").status_code == 422
+    # 全体の更新でも、個別に取得した銘柄は更新対象に残る
+    refresh_now(ctx)
+    assert "7203" in ctx.store.stocks and len(ctx.store.stocks) == 28
+
+
+def test_fetch_single_failure_hides_price(tmp_path):
+    src = Fake(fail={"6758"})
+    ctx = make_ctx(tmp_path, sources=[src], fixed_now="2026-12-08T10:45:00+09:00", refresh=False)
+    with TestClient(create_app(ctx)) as c:
+        body = c.post("/api/stocks/6758/fetch").json()
+        assert body["quote"] is None and body["data"]["state"] == "error" and body["note"]
+
+
+def test_fetch_single_daily_only(tmp_path):
+    ctx = make_ctx(tmp_path, sources=[eod_provider()], fixed_now="2026-12-08T17:00:00+09:00", refresh=False)
+    with TestClient(create_app(ctx)) as c:
+        body = c.post("/api/stocks/7203/fetch").json()
+        assert body["data"]["state"] == "daily"
+        assert body["quote"]["basis"] == "終値" and body["quote"]["as_of"].startswith("2026-12-08T15:30")
+
+
+def test_fetch_single_blocked_while_refreshing(tmp_path):
+    ctx = make_ctx(tmp_path, refresh=False)
+    with ctx.db.SessionLocal() as db:
+        acquire_lock(db, "someone", 600, datetime.now(timezone.utc))
+    with TestClient(create_app(ctx)) as c:
+        assert c.post("/api/stocks/7203/fetch").status_code == 409

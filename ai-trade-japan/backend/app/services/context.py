@@ -34,6 +34,7 @@ class AppContext:
         self._cache: OrderedDict[tuple, ScreeningResult] = OrderedDict()
         self._lock = threading.Lock()
         self.refresh_mutex = threading.Lock()
+        self.single_fetch_at: dict[str, float] = {}  # 個別銘柄の最終取得（連続取得の制限用）
         self.last_scan: datetime | None = None
         self.last_scan_error: str | None = None
         self._catalog: dict[str, StockInfo] | None = None

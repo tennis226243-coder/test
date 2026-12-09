@@ -109,6 +109,12 @@ class MarketStore:
             self.stocks, self.indices, self.updated_at = stocks, indices, at
             self.version += 1
 
+    def put(self, sd: StockData) -> None:
+        """1銘柄だけ差し替える（個別銘柄の取得）。"""
+        with self._lock:
+            self.stocks = {**self.stocks, sd.info.code: sd}
+            self.version += 1
+
     def get(self, code: str) -> StockData | None:
         return self.stocks.get(code)
 

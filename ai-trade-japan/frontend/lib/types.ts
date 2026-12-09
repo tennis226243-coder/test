@@ -547,3 +547,21 @@ export interface Review {
   narrative_source: "llm" | "template";
   proposals: Proposal[];
 }
+
+/** 個別銘柄の株価取得の結果 */
+export interface StockFetchResult {
+  code: string;
+  name: string;
+  market: string;
+  quote: {
+    price: number;
+    prev_close: number;
+    change: number;
+    change_pct: number | null;
+    as_of: string;
+    basis: string;
+  } | null;
+  data: StockQuality;
+  sources_tried: { source: string; label: string; status: string; error: string | null }[];
+  note: string | null;
+}

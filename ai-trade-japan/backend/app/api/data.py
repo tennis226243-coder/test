@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from collections import Counter
+from datetime import time
 
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import JSONResponse
@@ -9,13 +10,17 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_ctx, get_db, require_token
+from app.data.market import JST
 from app.data.providers.public import links_for
 from app.data.quality import kind_of
 from app.db.models import DataRefreshRun
 from app.db.repo import get_settings
 from app.schemas import CODE_RE
 from app.services.context import AppContext
-from app.services.refresh import RefreshBusy, RefreshTooSoon, run_dict, start_refresh
+from app.data.providers.base import ProviderError
+from app.services.refresh import (
+    RefreshBusy, RefreshTooSoon, UnknownStock, fetch_single, run_dict, start_refresh,
+)
 
 router = APIRouter()
 INTERVALS = (0, 30, 60, 300)
@@ -93,3 +98,40 @@ def stock_links(code: str):
         raise HTTPException(422, "銘柄コードの形式が正しくありません")
     return {"code": code, "links": links_for(code),
             "note": "これらのサイトは自動取得していません。ブラウザで開いて確認してください。"}
+
+
+PRICE_STATES = ("realtime", "delayed", "sample", "daily")  # 価格を表示してよい状態
+
+
+@router.post("/stocks/{code}/fetch", dependencies=[Depends(require_token)])
+def fetch_stock_price(code: str, ctx: AppContext = Depends(get_ctx)):
+    """入力された1銘柄の株価を取得する（リアルタイムとは限らない。データの種類と時刻を必ず返す）。"""
+    code = code.strip().upper()
+    if not CODE_RE.match(code):
+        raise HTTPException(422, "銘柄コードの形式が正しくありません（例 7203）")
+    now = ctx.now()
+    try:
+        sd = fetch_single(ctx, code, now)
+    except UnknownStock:
+        raise HTTPException(404, "銘柄が見つかりません（東証プライム・スタンダード・グロースの銘柄コードを入力してください）")
+    except ProviderError as e:
+        raise HTTPException(503, f"銘柄一覧を取得できません：{e}")
+    except RefreshBusy:
+        return JSONResponse(status_code=409, content={"detail": "株価データを更新中です。終わってからもう一度お試しください"})
+    except RefreshTooSoon as e:
+        return JSONResponse(status_code=429, content={"detail": str(e), "wait_sec": e.wait_sec})
+    q = ctx.quality(code, now)
+    price = None
+    if q.state in PRICE_STATES and not q.from_previous:
+        try:
+            p = ctx.provider.quote(code, now)
+            price = {"price": p.price, "prev_close": p.prev_close, "change": round(p.price - p.prev_close, 2),
+                     "change_pct": round((p.price / p.prev_close - 1) * 100, 2) if p.prev_close else None,
+                     "as_of": p.as_of.isoformat(),
+                     "basis": "終値" if q.state == "daily" or p.as_of.astimezone(JST).time() >= time(15, 30)
+                     else "直近の約定（1分足の終値）"}
+        except ProviderError:
+            price = None
+    return {"code": code, "name": sd.info.name, "market": sd.info.market, "quote": price,
+            "data": q.to_dict(), "sources_tried": sd.sources_tried,
+            "note": None if price else q.message}

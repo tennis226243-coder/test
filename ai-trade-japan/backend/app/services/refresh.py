@@ -213,7 +213,8 @@ def run_refresh(ctx, run_id: int, now: datetime, trigger: str) -> dict:
     for s in sources:
         try:
             known = {i.code: i for i in s.universe()}
-            for c in list(s.target_codes()) + watch_codes:
+            # 提供元の対象銘柄・ウォッチリスト・個別に取得した銘柄（手元にある銘柄）を更新する
+            for c in list(s.target_codes()) + watch_codes + list(ctx.store.stocks):
                 if c in known and c not in infos:
                     infos[c] = known[c]
         except RateLimitError as e:
@@ -389,7 +390,7 @@ def _bar_rows(code: str, tf: str, bars: list[Bar], source: str, at: datetime) ->
              "source": source, "fetched_at": at} for b in bars]
 
 
-def _persist(db: Session, stocks: dict[str, StockData], indices: dict[str, IndexData], run_id: int,
+def _persist(db: Session, stocks: dict[str, StockData], indices: dict[str, IndexData], run_id: int | None,
              now: datetime) -> None:
     fresh = [sd for sd in stocks.values() if not sd.from_previous and (sd.daily or sd.intraday)]
     codes = [sd.info.code for sd in fresh] + [f"^{k}" for k, v in indices.items() if not v.error]
@@ -509,6 +510,56 @@ def start_refresh(ctx, trigger: str, now: datetime, background: bool = True) -> 
         threading.Thread(target=work, daemon=True).start()
         return {"run_id": run_id, "status": "running"}
     return work()
+
+
+class UnknownStock(Exception):
+    pass
+
+
+def fetch_single(ctx, code: str, now: datetime) -> StockData:
+    """入力された1銘柄だけを、すべての提供元から取得・検査して保存する（個別銘柄の株価取得）。
+
+    全体の更新と同じロックを使い、同時には動かさない。同じ銘柄の連続取得は提供元への過剰な
+    アクセスを避けるため間隔を空ける。
+    """
+    info = ctx.catalog().get(code)
+    if info is None:
+        raise UnknownStock(code)
+    wait = min_manual_interval(ctx.sources) - (_time.monotonic() - ctx.single_fetch_at.get(code, -1e9))
+    if wait > 0:
+        raise RefreshTooSoon(int(wait) + 1)
+    if not ctx.refresh_mutex.acquire(blocking=False):
+        raise RefreshBusy(None)
+    owner = uuid.uuid4().hex
+    try:
+        with ctx.db.SessionLocal() as db:
+            if not acquire_lock(db, owner, 120, datetime.now(timezone.utc)):
+                raise RefreshBusy(None)
+            settings = get_settings(db)
+        try:
+            ctx.single_fetch_at[code] = _time.monotonic()
+            results: list[Fetched] = []
+            for s in ordered_sources(ctx.sources, settings.source_priority):
+                try:
+                    if code not in {i.code for i in s.universe()}:
+                        results.append(Fetched(s, "error", error="この提供元の銘柄一覧にありません"))
+                        continue
+                    results.append(fetch_stock(s, info, now))
+                except RateLimitError as e:
+                    results.append(Fetched(s, "error", error=str(e)))
+                except (ProviderError, KeyError) as e:
+                    results.append(Fetched(s, "error", error=str(e) or "取得できません"))
+            sd = _merge(code, info, results, ctx.store.get(code), now, settings.crosscheck_tolerance_pct)
+            ctx.store.put(sd)
+            ctx.invalidate()
+            with ctx.db.SessionLocal() as db:
+                _persist(db, {code: sd}, {}, None, now)
+        finally:
+            with ctx.db.SessionLocal() as db:
+                release_lock(db, owner)
+    finally:
+        ctx.refresh_mutex.release()
+    return sd
 
 
 def run_dict(r: DataRefreshRun) -> dict:

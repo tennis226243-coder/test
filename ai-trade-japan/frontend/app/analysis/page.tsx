@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useApp } from "@/components/AppContext";
 import { CandidateCard } from "@/components/CandidateCard";
 import { DataNotice } from "@/components/DataStatusBadge";
+import { StockFetchResultCard, useStockFetch } from "@/components/StockFetch";
 import { Button, Empty, ErrorBox, Loading, Section } from "@/components/ui";
 import { isStockCode } from "@/lib/validate";
 import type { Screening } from "@/lib/types";
@@ -14,6 +15,8 @@ export default function AnalysisListPage() {
   const router = useRouter();
   const { data, error, reload } = useApi<Screening>(`/screening?v=${version}`, 60000);
   const [code, setCode] = useState("");
+  const fetcher = useStockFetch();
+  const valid = isStockCode(code.trim());
   const buys = data?.candidates.filter((c) => c.direction === "buy") ?? [];
   const sells = data?.candidates.filter((c) => c.direction === "sell") ?? [];
 
@@ -36,10 +39,32 @@ export default function AnalysisListPage() {
           data-testid="code-input"
           className="min-h-[48px] flex-1 rounded-xl border border-navy-500 bg-navy-900 px-3"
         />
-        <Button type="submit" disabled={!isStockCode(code.trim())} testId="code-go">
+        <Button type="submit" disabled={!valid} testId="code-go">
           分析
         </Button>
       </form>
+      <Button
+        variant="ghost"
+        onClick={() => fetcher.run(code.trim())}
+        disabled={!valid || fetcher.busy}
+        testId="code-fetch"
+        className="mt-2 w-full"
+      >
+        {fetcher.busy ? "取得中…" : "この銘柄の株価を取得"}
+      </Button>
+      <p className="mt-1 text-[11px] text-ink-faint">
+        データ提供元から1銘柄だけ取得します（リアルタイムとは限りません。データの種類と時刻を表示します）。
+      </p>
+      {fetcher.error && (
+        <p role="alert" data-testid="fetch-error" className="mt-2 rounded-lg bg-up/15 px-3 py-2 text-xs text-up">
+          {fetcher.error}
+        </p>
+      )}
+      {fetcher.result && (
+        <div className="mt-3">
+          <StockFetchResultCard r={fetcher.result} />
+        </div>
+      )}
       <div className="mt-3">
         <DataNotice status={data?.status ?? null} />
       </div>

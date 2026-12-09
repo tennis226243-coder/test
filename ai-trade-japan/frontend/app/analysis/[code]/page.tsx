@@ -8,6 +8,7 @@ import { DataNotice } from "@/components/DataStatusBadge";
 import { BackIcon } from "@/components/Icons";
 import { PriceChart } from "@/components/PriceChart";
 import { DailySummaryCard, StockLinks, StockQualityCard } from "@/components/StockDataInfo";
+import { StockFetchButton } from "@/components/StockFetch";
 import { TradeForm } from "@/components/TradeForm";
 import { Button, Card, ErrorBox, Loading, Section, Stat } from "@/components/ui";
 import { ApiError, post } from "@/lib/api";
@@ -77,6 +78,11 @@ export default function AnalysisDetailPage() {
         戻る
       </button>
       {error && <ErrorBox message={error} onRetry={reload} />}
+      {error && (
+        <div className="mt-3">
+          <StockFetchButton code={code} />
+        </div>
+      )}
       {!data && !error && <Loading />}
       {data && (
         <>
@@ -98,6 +104,9 @@ export default function AnalysisDetailPage() {
               <StockQualityCard q={data.data} />
             </div>
           )}
+          <div className="mt-3">
+            <StockFetchButton code={data.code} />
+          </div>
 
           {!data.available ? (
             <>

@@ -17,6 +17,8 @@ The design document is `docs/DESIGN.md`. The market data provider survey (terms,
 > or turn on automatic refresh in Settings. Each refresh fetches from every configured provider, validates the data,
 > stores only valid bars, recomputes indicators and reruns the AI screening. If data is stale, failed or inconsistent,
 > no new candidates are produced.
+> To get the price of a single stock, enter its code on the AI売買分析 screen and press 「この銘柄の株価を取得」.
+> Only that stock is fetched and validated; the result always shows the data kind (sample / delayed / daily close) and its time.
 
 ## Setup (development)
 

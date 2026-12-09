@@ -73,6 +73,26 @@ test("銘柄コード入力と存在しない銘柄のエラー表示", async ({
   await expect(page.getByTestId("error")).toContainText("銘柄が見つかりません");
 });
 
+test("個別銘柄の株価を取得（データの種類と時刻を表示）", async ({ page }) => {
+  await page.goto("/analysis");
+  await expect(page.getByTestId("code-fetch")).toBeDisabled();
+  await page.getByTestId("code-input").fill("6758");
+  await page.getByTestId("code-fetch").click();
+  const card = page.getByTestId("fetch-result");
+  await expect(card).toContainText("ソニー");
+  await expect(page.getByTestId("fetch-price")).toContainText("円");
+  await expect(page.getByTestId("fetch-state")).toHaveText("サンプル");
+  await expect(page.getByTestId("fetch-as-of")).toContainText("時点");
+  await expect(card).toContainText("実際の株価ではありません");
+  await page.getByTestId("fetch-open").click();
+  await expect(page.getByTestId("stock-name")).toContainText("ソニー");
+  // 存在しない銘柄
+  await page.goto("/analysis");
+  await page.getByTestId("code-input").fill("0000");
+  await page.getByTestId("code-fetch").click();
+  await expect(page.getByTestId("fetch-error")).toContainText("銘柄が見つかりません");
+});
+
 test("取引を記録 → 保有中 → 決済 → 履歴と損益", async ({ page }) => {
   await page.goto("/analysis/7203");
   await page.getByTestId("open-trade-form").click();
