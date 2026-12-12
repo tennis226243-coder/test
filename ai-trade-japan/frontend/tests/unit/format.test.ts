@@ -43,3 +43,15 @@ describe("format", () => {
     expect(modeLabel("aggressive")).toBe("積極");
   });
 });
+
+describe("データの種類の表示", () => {
+  it("日次更新の分足をリアルタイムと表示しない", async () => {
+    const { STATE_TEXT } = await import("@/lib/format");
+    expect(STATE_TEXT.eod_minute).toBe("日次更新の分足データ");
+    expect(STATE_TEXT.eod_minute).not.toContain("リアルタイム");
+    expect(STATE_TEXT.delayed).toBe("遅延データ");
+    expect(STATE_TEXT.daily).toBe("日足データ");
+    expect(STATE_TEXT.sample).toBe("サンプルデータ");
+    expect(STATE_TEXT.error).toBe("データ取得エラー");
+  });
+});

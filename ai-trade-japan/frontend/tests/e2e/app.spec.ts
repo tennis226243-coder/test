@@ -17,7 +17,14 @@ test("起動直後はデータ未取得 → 株価データ更新で取得・判
   await expect(btn).toBeEnabled();
   await expect(page.getByTestId("ok-count")).toHaveText("28");
   await expect(page.getByTestId("refresh-summary")).toContainText("AI銘柄選定をやり直しました");
-  await expect(page.getByTestId("data-kind")).toHaveText("サンプル");
+  await expect(page.getByTestId("data-kind")).toHaveText("サンプルデータ");
+  // 更新結果はデータの種類ごとに分けて表示する（サンプルは取引中のリアルタイム判定に使えない）
+  const kindResult = page.getByTestId("data-kind-result").first();
+  await expect(kindResult).toHaveAttribute("data-kind", "sample");
+  await expect(kindResult).toHaveAttribute("data-status", "updated");
+  await expect(kindResult).toContainText("開発・画面テストのみ");
+  await expect(kindResult).toContainText("取引中のリアルタイム判定：不可");
+  await expect(kindResult).toContainText("対象日 2026/12/08");
   await expect(page.getByTestId("sources")).toContainText("サンプル（合成データ）");
   await toast(page, /28銘柄の株価データを更新しました/);
   await expect(page.getByTestId("data-notice")).toContainText("サンプル");
@@ -81,7 +88,7 @@ test("個別銘柄の株価を取得（データの種類と時刻を表示）",
   const card = page.getByTestId("fetch-result");
   await expect(card).toContainText("ソニー");
   await expect(page.getByTestId("fetch-price")).toContainText("円");
-  await expect(page.getByTestId("fetch-state")).toHaveText("サンプル");
+  await expect(page.getByTestId("fetch-state")).toHaveText("サンプルデータ");
   await expect(page.getByTestId("fetch-as-of")).toContainText("時点");
   await expect(card).toContainText("実際の株価ではありません");
   await page.getByTestId("fetch-open").click();
@@ -171,10 +178,52 @@ test("バックテストの実行と結果表示", async ({ page }) => {
 test("銘柄のデータ品質と外部リンク（自動取得しない）", async ({ page }) => {
   await page.goto("/analysis/7203");
   await expect(page.getByTestId("stock-quality")).toContainText("サンプル");
-  await expect(page.getByTestId("stock-quality")).toContainText("取得時刻");
+  await expect(page.getByTestId("stock-quality")).toContainText("最終取得");
+  await expect(page.getByTestId("data-kind-label")).toHaveText("データ種別：サンプルデータ");
+  await expect(page.getByTestId("data-usage")).toContainText("開発・画面テストのみ");
+  await expect(page.getByTestId("realtime-judgement")).toHaveText("取引中のリアルタイム判定：不可");
   const links = page.getByTestId("stock-links");
   await expect(links).toContainText("自動取得していません");
   await expect(links.getByRole("link").first()).toHaveAttribute("rel", /noopener/);
+});
+
+test("日次更新の分足データはリアルタイムとして表示しない（APIの応答を差し替えて画面だけ確認）", async ({ page }) => {
+  // e2e のバックエンドはサンプルデータのため、J-Quants 分足（日次更新）の状態は応答を書き換えて表示を確かめる
+  const eod = {
+    state: "eod_minute",
+    kind: "eod_minute",
+    kind_label: "日次更新の分足データ",
+    minute_target_date: "2026-12-07",
+    daily_target_date: "2026-12-07",
+    usage: "過去分析・バックテスト（日次更新のため、取引中の判定には使いません）",
+    realtime_judgement: false,
+    message: "日次更新の分足データです（リアルタイムではありません）",
+  };
+  await page.route("**/api/analysis/7203*", async (route) => {
+    const j = await (await route.fetch()).json();
+    await route.fulfill({
+      json: {
+        ...j,
+        available: false,
+        daily_summary: null,
+        reason: "このデータは日次更新の分足（対象日 12/07）で、リアルタイムではありません。",
+        data: { ...j.data, ...eod },
+      },
+    });
+  });
+  await page.route("**/api/stocks/7203/bars*", async (route) => {
+    const j = await (await route.fetch()).json();
+    await route.fulfill({ json: { ...j, target_date: "2026-12-07", data: { ...(j.data ?? {}), ...eod } } });
+  });
+  await page.goto("/analysis/7203");
+  await expect(page.getByTestId("stock-state")).toHaveText("日次更新の分足データ");
+  await expect(page.getByTestId("stock-state")).not.toHaveText(/リアルタイム/);
+  await expect(page.getByTestId("target-date")).toHaveText("対象日：2026/12/07");
+  await expect(page.getByTestId("realtime-judgement")).toHaveText("取引中のリアルタイム判定：不可");
+  await expect(page.getByTestId("data-usage")).toContainText("バックテスト");
+  await expect(page.getByTestId("not-available")).toContainText("リアルタイムではありません");
+  await expect(page.getByTestId("chart-target")).toContainText("対象日 2026/12/07");
+  await expect(page.getByTestId("plan-entry")).toHaveCount(0); // エントリー条件を出さない
 });
 
 test("株価データの設定（自動更新・遅延データ・提供元）", async ({ page }) => {

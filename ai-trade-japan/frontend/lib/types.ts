@@ -4,7 +4,7 @@ export type Mode = "cautious" | "aggressive";
 export type Direction = "buy" | "sell";
 export type Label = "強い候補" | "候補" | "様子見";
 /** 全体のデータ状態 */
-export type DataState = "realtime" | "delayed" | "daily" | "sample" | "stale" | "error" | "none";
+export type DataState = "realtime" | "delayed" | "daily" | "eod_minute" | "sample" | "stale" | "error" | "none";
 /** 銘柄ごとのデータ状態（全体の状態に加えて、不整合・不足がある） */
 export type StockState = DataState | "invalid" | "insufficient";
 export type Timeframe = "1m" | "3m" | "5m" | "15m" | "30m" | "1d";
@@ -37,6 +37,35 @@ export interface StockQuality {
   from_previous: boolean;
   issues: QualityIssue[];
   message: string;
+  /** データの種類の表示名（リアルタイム・遅延データ・日次更新の分足データ・日足データ・サンプルデータ） */
+  kind_label?: string | null;
+  /** 対象日（取得日時 fetched_at とは別） */
+  daily_target_date?: string | null;
+  minute_target_date?: string | null;
+  /** 日次更新データで、提供元が更新済みのはずの日付 */
+  expected_date?: string | null;
+  usage?: string | null;
+  /** 取引中のリアルタイム判定に使えるか */
+  realtime_judgement?: boolean;
+}
+
+/** 提供元のデータの種類ごとの用途 */
+export interface SourceRole {
+  kind: string;
+  label: string;
+  usage: string;
+  realtime_judgement: boolean;
+}
+
+/** 更新結果（提供元 × データの種類ごと） */
+export interface DataKindResult extends SourceRole {
+  source: string;
+  source_label: string;
+  status: "updated" | "not_updated" | "failed";
+  message: string;
+  target_date: string | null;
+  expected_date: string;
+  fetched_at: string;
 }
 
 export interface RefreshSourceSummary {
@@ -59,6 +88,7 @@ export interface RefreshSummary {
   duration_ms: number;
   stocks: { total: number; ok: number; failed: number; invalid: number; insufficient: number };
   sources: RefreshSourceSummary[];
+  data_kinds?: DataKindResult[];
   adopted: Record<string, number>;
   warnings: string[];
   indices: Record<string, { source: string | null; kind: string; error: string | null }>;
@@ -94,6 +124,8 @@ export interface Capabilities {
   min_refresh_interval_sec: number;
   indices: string[];
   notes: string;
+  /** データの種類ごとの用途（取引中の判定に使えるか） */
+  roles?: SourceRole[];
 }
 
 export interface DataStatusResponse {
@@ -327,7 +359,20 @@ export interface BarsResponse {
   code: string;
   tf: Timeframe;
   status: DataStatus;
-  bars: { time: number; open: number; high: number; low: number; close: number; volume: number }[];
+  bars: {
+    time: number;
+    open: number;
+    high: number;
+    low: number;
+    close: number;
+    volume: number;
+    /** 欠けている1分足の数（集計した足のみ） */
+    missing?: number;
+    confirmed?: boolean;
+  }[];
+  /** 分足の対象日 */
+  target_date?: string | null;
+  data?: StockQuality;
   overlays: Partial<Record<"sma5" | "sma25" | "sma75" | "bb_upper" | "bb_lower" | "vwap", ChartPoint[]>>;
   oscillators?: { rsi: ChartPoint[]; macd: ChartPoint[]; signal: ChartPoint[]; hist: ChartPoint[] };
 }
@@ -559,6 +604,8 @@ export interface StockFetchResult {
     change: number;
     change_pct: number | null;
     as_of: string;
+    /** 価格の対象日 */
+    target_date?: string;
     basis: string;
   } | null;
   data: StockQuality;

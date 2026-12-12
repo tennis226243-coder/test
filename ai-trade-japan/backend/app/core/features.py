@@ -62,6 +62,8 @@ class Features:
     prev_high: float | None
     prev_low: float | None
     avg_turnover_20d: float | None
+    # データの欠け：直近の確定5分足で約定（1分足）がなかった分の数。0 でなければ判定に使わない
+    m5_missing: int = 0
 
     def to_dict(self) -> dict:
         d = asdict(self)
@@ -173,6 +175,7 @@ def compute_features(info: StockInfo, today_1m: list[Bar], prior_1m: list[Bar], 
         d_sma25=_f(ind.last(ind.sma(dc, 25))), d_sma75=_f(ind.last(ind.sma(dc, 75))),
         prev_high=daily[-1].h, prev_low=daily[-1].l,
         avg_turnover_20d=float(np.mean(turnovers)) if turnovers else None,
+        m5_missing=int(getattr(m5_today[-1], "missing", 0)),
     )
 
 

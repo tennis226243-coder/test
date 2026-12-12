@@ -157,6 +157,7 @@ def bars(code: str, tf: Literal["1m", "3m", "5m", "15m", "30m", "1d"] = "5m", ct
         raise HTTPException(404, "銘柄が見つかりません")
     now = ctx.now()
     session = latest_session_date(now)
+    q = ctx.quality(code, now)
     try:
         if tf == "1d":
             data = ctx.provider.daily(code, session, 120)
@@ -170,6 +171,9 @@ def bars(code: str, tf: Literal["1m", "3m", "5m", "15m", "30m", "1d"] = "5m", ct
             vw = None
         else:
             days = {"1m": 1, "3m": 2, "5m": 2, "15m": 5, "30m": 5}[tf]
+            if q.kind == "eod_minute" and q.minute_target_date:
+                # 日次更新の分足は「当日」ではなく、取得できた最新の対象日を表示する（現在値ではない）
+                session = q.minute_target_date
             ds = [session]
             for _ in range(days - 1):
                 ds.insert(0, previous_trading_day(ds[0]))
@@ -192,15 +196,17 @@ def bars(code: str, tf: Literal["1m", "3m", "5m", "15m", "30m", "1d"] = "5m", ct
                 vw = _series([_chart_time(b) for b in tfb], np.array([v[e] for e in ends]))
     except ProviderError as e:
         raise HTTPException(503, str(e)) from e
+    meta = {"data": q.to_dict(), "target_date": session.isoformat() if tf != "1d" else None}
     if not data:
-        return {"code": code, "tf": tf, "bars": [], "overlays": {}, "status": status_dict(ctx, now)}
+        return {"code": code, "tf": tf, "bars": [], "overlays": {}, "status": status_dict(ctx, now), **meta}
     t = [_chart_time(b) for b in data]
     a = ind.arrays(data)
     up, mid, lo = ind.bollinger(a["c"])
     line, sig, hist = ind.macd(a["c"])
     return {
-        "code": code, "tf": tf, "status": status_dict(ctx, now),
-        "bars": [{"time": ti, "open": b.o, "high": b.h, "low": b.l, "close": b.c, "volume": b.v}
+        "code": code, "tf": tf, "status": status_dict(ctx, now), **meta,
+        "bars": [{"time": ti, "open": b.o, "high": b.h, "low": b.l, "close": b.c, "volume": b.v,
+                  "missing": int(getattr(b, "missing", 0)), "confirmed": bool(getattr(b, "confirmed", True))}
                  for ti, b in zip(t, data)],
         "overlays": {"sma5": _series(t, ind.sma(a["c"], 5)), "sma25": _series(t, ind.sma(a["c"], 25)),
                      "sma75": _series(t, ind.sma(a["c"], 75)), "bb_upper": _series(t, up),
@@ -238,10 +244,15 @@ def _analysis(code: str, mode: Mode | None, ctx: AppContext, db: Session) -> dic
             "data": q.to_dict()}
     if q.state in ("error", "invalid", "insufficient", "none"):
         return {**base, "available": False, "reason": q.message, "daily_summary": None}
-    if q.state == "daily" or (q.state == "stale" and q.kind == "daily"):
+    if q.state in ("daily", "eod_minute") or (q.state == "stale" and q.kind in ("daily", "eod_minute")):
         daily = ctx.provider.daily(code, latest_session_date(now), 120)
-        return {**base, "available": False, "daily_summary": daily_summary(daily),
-                "reason": "このデータ提供元は日足のみのため、当日のデイトレード判定はできません（日足分析のみ）"}
+        if q.kind == "eod_minute":
+            target = q.minute_target_date.strftime("%m/%d") if q.minute_target_date else "不明"
+            reason = (f"このデータは日次更新の分足（対象日 {target}）で、リアルタイムではありません。"
+                      "過去分析・バックテスト用のため、取引中の新規エントリー判定はできません")
+        else:
+            reason = "このデータ提供元は日足のみのため、当日のデイトレード判定はできません（日足分析のみ）"
+        return {**base, "available": False, "daily_summary": daily_summary(daily), "reason": reason}
     if f is None:
         return {**base, "available": False, "daily_summary": None,
                 "reason": "判定に必要なデータが足りません（寄り付き直後・データ取得前など）"}

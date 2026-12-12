@@ -115,6 +115,16 @@ export function PriceChart({ code, plan, initialTf = "5m" }: { code: string; pla
       </div>
       {error && <ErrorBox message={error} onRetry={reload} />}
       <div ref={box} className="h-[300px] w-full overflow-hidden rounded-xl border border-navy-600" data-bars={data?.bars.length ?? 0} />
+      {data && data.data?.kind === "eod_minute" && data.target_date && tf !== "1d" && (
+        <p data-testid="chart-target" className="mt-2 text-xs text-warn">
+          日次更新の分足（対象日 {data.target_date.replaceAll("-", "/")}）です。リアルタイムではなく、現在の価格ではありません。
+        </p>
+      )}
+      {data && data.bars.some((b) => (b.missing ?? 0) > 0) && (
+        <p data-testid="chart-gaps" className="mt-1 text-xs text-ink-muted">
+          1分足が欠けている足が {data.bars.filter((b) => (b.missing ?? 0) > 0).length}本あります（補っていません。AI判定では通常の足として扱いません）
+        </p>
+      )}
       {data && data.bars.length === 0 && (
         <p data-testid="no-bars" className="mt-2 text-xs text-ink-muted">
           この時間足のデータはありません（データ提供元が提供していない時間足は作り出しません）

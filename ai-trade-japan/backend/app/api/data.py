@@ -63,6 +63,12 @@ def get_refresh(run_id: int, db: Session = Depends(get_db)):
     return run_dict(r)
 
 
+def source_kind(cap) -> str:
+    """提供元の主なデータの種類（J-Quants の分足アドオンありなら「日次更新の分足」）。"""
+    roles = cap.roles()
+    return roles[0]["kind"] if roles else kind_of(cap.latency)
+
+
 @router.get("/data/status")
 def data_status(ctx: AppContext = Depends(get_ctx), db: Session = Depends(get_db)):
     from app.api.market import status_dict
@@ -72,7 +78,7 @@ def data_status(ctx: AppContext = Depends(get_ctx), db: Session = Depends(get_db
     last = db.scalar(select(DataRefreshRun).order_by(DataRefreshRun.id.desc()).limit(1))
     return {
         "status": status_dict(ctx, now),
-        "sources": [{"name": s.name, "label": s.label, "kind": kind_of(s.capabilities.latency),
+        "sources": [{"name": s.name, "label": s.label, "kind": source_kind(s.capabilities),
                      "capabilities": s.capabilities.to_dict()} for s in ctx.sources],
         "priority": settings.source_priority or [s.name for s in ctx.sources],
         "stocks": dict(Counter(q.state for q in qs.values())),
@@ -100,7 +106,7 @@ def stock_links(code: str):
             "note": "これらのサイトは自動取得していません。ブラウザで開いて確認してください。"}
 
 
-PRICE_STATES = ("realtime", "delayed", "sample", "daily")  # 価格を表示してよい状態
+PRICE_STATES = ("realtime", "delayed", "sample", "daily", "eod_minute")  # 価格を表示してよい状態
 
 
 @router.post("/stocks/{code}/fetch", dependencies=[Depends(require_token)])
@@ -127,8 +133,8 @@ def fetch_stock_price(code: str, ctx: AppContext = Depends(get_ctx)):
             p = ctx.provider.quote(code, now)
             price = {"price": p.price, "prev_close": p.prev_close, "change": round(p.price - p.prev_close, 2),
                      "change_pct": round((p.price / p.prev_close - 1) * 100, 2) if p.prev_close else None,
-                     "as_of": p.as_of.isoformat(),
-                     "basis": "終値" if q.state == "daily" or p.as_of.astimezone(JST).time() >= time(15, 30)
+                     "as_of": p.as_of.isoformat(), "target_date": p.as_of.astimezone(JST).date().isoformat(),
+                     "basis": "終値" if q.state in ("daily", "eod_minute") or p.as_of.astimezone(JST).time() >= time(15, 30)
                      else "直近の約定（1分足の終値）"}
         except ProviderError:
             price = None

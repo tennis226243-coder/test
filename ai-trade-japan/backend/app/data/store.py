@@ -12,7 +12,7 @@ from typing import Literal
 
 from app.data.market import JST, latest_session_date, previous_trading_day
 from app.data.providers.base import Bar, DataStatus, MarketDataProvider, ProviderError, Quote
-from app.data.quality import Issue, data_end, freshness
+from app.data.quality import Issue, data_end, expected_daily_date, freshness
 from app.data.universe import StockInfo
 
 StockStatus = Literal["ok", "invalid", "error", "insufficient"]
@@ -23,7 +23,7 @@ class StockData:
     info: StockInfo
     source: str  # 採用した提供元
     source_label: str
-    kind: str  # realtime / delayed / daily / sample
+    kind: str  # realtime / delayed / daily / eod_minute（日次更新の分足） / sample
     delay_sec: int
     fetched_at: datetime  # 取得した時刻
     status: StockStatus
@@ -38,6 +38,16 @@ class StockData:
 
     def last_intraday(self, session: date) -> list[Bar]:
         return self.intraday.get(session, [])
+
+    def daily_target_date(self, now: datetime) -> date | None:
+        """日足の対象日（最新の日足の日付）。取得日時とは別に扱う。"""
+        days = [b.t.astimezone(JST).date() for b in self.daily if b.t.date() <= now.date()]
+        return max(days) if days else None
+
+    def minute_target_date(self, now: datetime) -> date | None:
+        """分足の対象日（分足がある最新の日付）。"""
+        days = [d for d, bars in self.intraday.items() if bars and d <= now.date()]
+        return max(days) if days else None
 
     def as_of(self, now: datetime) -> datetime | None:
         session = latest_session_date(now)
@@ -60,7 +70,7 @@ class IndexData:
 @dataclass
 class StockQuality:
     """銘柄ごとのデータ状態（画面と判定の可否に使う）。"""
-    state: str  # realtime / delayed / daily / sample / stale / error / invalid / insufficient / none
+    state: str  # realtime / delayed / daily / eod_minute / sample / stale / error / invalid / insufficient / none
     kind: str | None
     source: str | None
     source_label: str | None
@@ -69,10 +79,18 @@ class StockQuality:
     from_previous: bool
     issues: list[Issue]
     message: str
+    daily_target_date: date | None = None  # 日足の対象日
+    minute_target_date: date | None = None  # 分足の対象日
+    expected_date: date | None = None  # 日次更新データで、提供元が更新済みのはずの日付
 
     @property
     def usable_for_intraday(self) -> bool:
-        return self.state in ("realtime", "delayed", "sample")
+        return self.state in INTRADAY_STATES
+
+    @property
+    def realtime_judgement(self) -> bool:
+        """取引中のリアルタイム判定に使えるか（日次更新・日足・サンプルは不可）。"""
+        return self.state in ("realtime", "delayed")
 
     def to_dict(self) -> dict:
         return {
@@ -80,13 +98,37 @@ class StockQuality:
             "fetched_at": self.fetched_at.isoformat() if self.fetched_at else None,
             "as_of": self.as_of.isoformat() if self.as_of else None, "from_previous": self.from_previous,
             "issues": [i.to_dict() for i in self.issues], "message": self.message,
+            "kind_label": KIND_LABELS.get(self.kind or "", None),
+            "daily_target_date": self.daily_target_date.isoformat() if self.daily_target_date else None,
+            "minute_target_date": self.minute_target_date.isoformat() if self.minute_target_date else None,
+            "expected_date": self.expected_date.isoformat() if self.expected_date else None,
+            "usage": USAGE.get(self.kind or "", None),
+            "realtime_judgement": self.realtime_judgement,
         }
+
+
+# 当日の分足判定に使ってよい状態（サンプルは検証用。実際の投資判断には使えない旨を画面に出す）
+INTRADAY_STATES = ("realtime", "delayed", "sample")
+
+KIND_LABELS = {
+    "realtime": "リアルタイム", "delayed": "遅延データ", "eod_minute": "日次更新の分足データ",
+    "daily": "日足データ", "sample": "サンプルデータ",
+}
+
+USAGE = {
+    "realtime": "取引中の株価更新・AI候補選定",
+    "delayed": "取引中の株価更新・AI候補選定（遅延分を考慮）",
+    "eod_minute": "過去分析・バックテスト（日次更新のため、取引中の判定には使いません）",
+    "daily": "日足分析・中長期トレンド",
+    "sample": "開発・画面テストのみ",
+}
 
 
 STATE_MESSAGES = {
     "realtime": "リアルタイムのデータです",
     "delayed": "遅延データです。現在の価格とは異なる可能性があります",
     "daily": "日足のみのデータです。当日のデイトレード判定はできません",
+    "eod_minute": "日次更新の分足データです（リアルタイムではありません）。過去分析・バックテスト用で、取引中の新規エントリー判定には使いません",
     "sample": "サンプル（合成）データです。検証専用で、実際の投資判断には使えません",
     "stale": "データが古いため、新規の候補を出しません。株価データを更新してください",
     "error": "最新のデータを取得できませんでした。判定を停止しています",
@@ -123,20 +165,33 @@ class MarketStore:
         if sd is None:
             return StockQuality("none", None, None, None, None, None, False, [], STATE_MESSAGES["none"])
         as_of = sd.as_of(now)
+        expected = None
         if sd.status in ("error", "invalid", "insufficient"):
             state = sd.status
             msg = STATE_MESSAGES[state]
             if sd.error:
                 msg = f"{msg}（{sd.error}）"
-        elif sd.kind == "daily":
-            state = "daily" if freshness("daily", as_of, now, stale_after_sec) else "stale"
-            msg = STATE_MESSAGES[state]
-        elif freshness(sd.kind, as_of, now, stale_after_sec, sd.delay_sec):
+        elif sd.kind in ("daily", "eod_minute"):
+            expected = expected_daily_date(now)
+            latest = as_of.astimezone(JST).date() if as_of else None
+            if sd.kind == "eod_minute":
+                # 日次更新の分足は、分足そのものの対象日がそろっているかで見る（日足だけ新しくても未更新）
+                minute_day = sd.minute_target_date(now)
+                latest = min(latest, minute_day) if latest and minute_day else None
+            if latest is not None and latest >= expected:
+                state, msg = sd.kind, STATE_MESSAGES[sd.kind]
+            else:
+                state = "stale"
+                msg = (f"未更新：取得できた最新の対象日は {latest:%m/%d} で、{expected:%m/%d} 分はまだ確認できていません"
+                       "（提供元の更新待ち、または取得失敗）。新規の候補は出しません" if latest
+                       else STATE_MESSAGES["stale"])
+        elif sd.kind in KIND_LABELS and freshness(sd.kind, as_of, now, stale_after_sec, sd.delay_sec):
             state, msg = sd.kind, STATE_MESSAGES[sd.kind]
         else:
             state, msg = "stale", STATE_MESSAGES["stale"]
         return StockQuality(state, sd.kind, sd.source, sd.source_label, sd.fetched_at, as_of,
-                            sd.from_previous, sd.issues, msg)
+                            sd.from_previous, sd.issues, msg,
+                            sd.daily_target_date(now), sd.minute_target_date(now), expected)
 
 
 class StoreProvider(MarketDataProvider):

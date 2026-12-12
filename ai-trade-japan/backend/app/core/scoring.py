@@ -203,6 +203,8 @@ def evaluate_gates(f: Features, res: ScoreResult, settings: Settings, mode: Mode
         names = "・".join(TRIGGER_NAMES[t] for t in res.triggers) or "なし"
         gates.append(Gate("trigger", f"売買のきっかけ（{names}）", bool(res.triggers)))
     gates += [
+        # 欠けのある足を正常な足として判定に使わない（約定のない分とデータの欠けは区別できないため安全側）
+        Gate("data_gaps", "直近の5分足に欠けがない（1分足がそろっている）", f.m5_missing == 0),
         Gate("liquidity", "流動性が十分", liquid),
         Gate("rr", f"リスクリワード 1:{settings.min_rr:g} 以上", rr_ok),
     ]

@@ -76,11 +76,12 @@ export function labelClass(l: Label): string {
 
 export const STATE_TEXT: Record<StockState, string> = {
   realtime: "リアルタイム",
-  delayed: "遅延",
-  daily: "日足のみ",
-  sample: "サンプル",
+  delayed: "遅延データ",
+  daily: "日足データ",
+  eod_minute: "日次更新の分足データ",
+  sample: "サンプルデータ",
   stale: "データが古い",
-  error: "取得エラー",
+  error: "データ取得エラー",
   none: "未取得",
   invalid: "データ不整合",
   insufficient: "データ不足",

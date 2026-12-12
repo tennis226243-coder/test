@@ -141,10 +141,14 @@ def expected_daily_date(now: datetime, update_hour: tuple[int, int] = (16, 30)) 
 
 
 def freshness(kind: str, as_of: datetime | None, now: datetime, stale_after_sec: int, delay_sec: int = 0) -> bool:
-    """データが十分新しいか。kind は realtime / delayed / daily / sample。"""
+    """データが十分新しいか。kind は realtime / delayed / daily / eod_minute / sample。
+
+    daily と eod_minute（日次更新の分足）は「提供元が更新したはずの日付」までそろっているかで見る。
+    更新予定時刻を過ぎても、実際に取得して対象日を確認できるまでは新しいとはみなさない。
+    """
     if as_of is None:
         return False
-    if kind == "daily":
+    if kind in ("daily", "eod_minute"):
         return as_of.astimezone(JST).date() >= expected_daily_date(now)
     allowed = stale_after_sec + (delay_sec if kind == "delayed" else 0)
     return (expected_data_end(now) - as_of).total_seconds() <= allowed

@@ -70,7 +70,7 @@ class AppContext:
             return DataStatus("none", None, names, STATE_MESSAGES["none"])
         qs = self.qualities(now)
         states = Counter(q.state for q in qs.values())
-        usable = [q for q in qs.values() if q.state in ("realtime", "delayed", "sample", "daily")]
+        usable = [q for q in qs.values() if q.state in ("realtime", "delayed", "sample", "daily", "eod_minute")]
         as_of = max((q.as_of for q in qs.values() if q.as_of and q.state not in ("error", "invalid")), default=None)
         if not usable:
             if states.get("stale"):

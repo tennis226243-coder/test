@@ -131,8 +131,9 @@ def summary(a: Analysis, rank: int | None) -> dict:
 # データ状態ごとの扱い（新規候補を出さない状態と、画面に出す除外理由）
 EXCLUDE_REASON = {
     "error": "取得エラー", "invalid": "データ不整合", "stale": "データが古い", "daily": "日足のみ",
-    "insufficient": "データ不足", "none": "未取得",
+    "eod_minute": "日次更新データのみ（リアルタイムではない）", "insufficient": "データ不足", "none": "未取得",
 }
+SCREENABLE_STATES = ("realtime", "delayed", "sample")  # これ以外（状態不明を含む）は候補を出さない
 
 
 def screen(provider: MarketDataProvider, settings: Settings, mode: Mode, now: datetime,
@@ -145,8 +146,8 @@ def screen(provider: MarketDataProvider, settings: Settings, mode: Mode, now: da
     universe = provider.universe()
     for info in universe:
         state = qualities[info.code].state if qualities and info.code in qualities else "sample"
-        if state in EXCLUDE_REASON:
-            excluded[EXCLUDE_REASON[state]] += 1
+        if state not in SCREENABLE_STATES:
+            excluded[EXCLUDE_REASON.get(state, "データ状態が不明")] += 1
             continue
         if state == "delayed" and settings.delayed_policy == "exclude":
             excluded["遅延データ"] += 1

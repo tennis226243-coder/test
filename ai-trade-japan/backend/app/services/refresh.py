@@ -24,7 +24,7 @@ from sqlalchemy.orm import Session
 
 from app.core.features import PRIOR_DAYS
 from app.data.market import JST, latest_session_date, previous_trading_day, trading_days_back
-from app.data.providers.base import Bar, MarketDataProvider, ProviderError, RateLimitError
+from app.data.providers.base import Bar, MarketDataProvider, NotYetUpdated, ProviderError, RateLimitError
 from app.data.quality import (
     Issue, check_bars, check_code, cross_check, enough_data, expected_daily_date, has_invalid, kind_of,
 )
@@ -110,7 +110,8 @@ def fetch_stock(src: MarketDataProvider, info: StockInfo, now: datetime) -> Fetc
     if issues:
         return Fetched(src, "invalid", issues=issues, error=issues[0].message)
     session = latest_session_date(now)
-    daily_end = session if cap.latency == "eod" else previous_trading_day(session)
+    # 日次更新の提供元は、更新済みのはずの日（16:30 より前なら前営業日）までを求める
+    daily_end = expected_daily_date(now) if cap.latency == "eod" else previous_trading_day(session)
     try:
         daily = sorted(src.daily(code, daily_end, DAILY_DAYS), key=lambda b: b.t)
     except RateLimitError:
@@ -126,6 +127,12 @@ def fetch_stock(src: MarketDataProvider, info: StockInfo, now: datetime) -> Fetc
             bars = sorted(src.intraday(code, d, now), key=lambda b: b.t)
         except RateLimitError:
             raise
+        except NotYetUpdated as e:
+            # 更新予定時刻を過ぎていても、取得して確認できるまでは「未更新」。空の日は保存しない
+            if cap.intraday_today:
+                return Fetched(src, "error", daily=daily, error=str(e))
+            issues.append(Issue("warning", "minute_not_updated", f"{d:%m/%d} の分足は未更新です（{e}）"))
+            continue
         except (ProviderError, KeyError) as e:
             if cap.intraday_today:
                 return Fetched(src, "error", daily=daily, error=str(e) or "分足を取得できません")
@@ -164,7 +171,7 @@ def fetch_index(src: MarketDataProvider, code: str, now: datetime) -> IndexData:
     session = latest_session_date(now)
     kind = kind_of(cap.latency)
     try:
-        daily_end = session if cap.latency == "eod" else previous_trading_day(session)
+        daily_end = expected_daily_date(now) if cap.latency == "eod" else previous_trading_day(session)
         daily = sorted(src.index_daily(code, daily_end, DAILY_DAYS), key=lambda b: b.t)
         intraday: dict[date, list[Bar]] = {}
         if cap.intraday_today:
@@ -205,7 +212,8 @@ def run_refresh(ctx, run_id: int, now: datetime, trigger: str) -> dict:
 
     src_summary: dict[str, dict] = {
         s.name: {"name": s.name, "label": s.label, "kind": kind_of(s.capabilities.latency), "ok": 0,
-                 "failed": 0, "invalid": 0, "errors": Counter(), "aborted": None}
+                 "failed": 0, "invalid": 0, "errors": Counter(), "aborted": None,
+                 "daily_target": None, "minute_target": None, "minute_not_updated": 0}
         for s in sources}
 
     # 対象銘柄（提供元の銘柄一覧に載っているもの）
@@ -259,6 +267,7 @@ def run_refresh(ctx, run_id: int, now: datetime, trigger: str) -> dict:
             results.append(f)
         for f in results:
             sm = src_summary[f.source.name]
+            _track_targets(sm, f, now)
             if f.status == "ok":
                 sm["ok"] += 1
             elif f.status == "invalid":
@@ -302,8 +311,13 @@ def run_refresh(ctx, run_id: int, now: datetime, trigger: str) -> dict:
         "data_time": now.isoformat(), "duration_ms": int((_time.monotonic() - started) * 1000),
         "stocks": {"total": len(new_stocks), "ok": ok, "failed": counts.get("error", 0),
                    "invalid": counts.get("invalid", 0), "insufficient": counts.get("insufficient", 0)},
-        "sources": [{**v, "errors": [{"message": m, "count": n} for m, n in v["errors"].most_common(5)]}
+        "sources": [{**{k: x for k, x in v.items() if k not in ("daily_target", "minute_target")},
+                     "daily_target_date": v["daily_target"].isoformat() if v["daily_target"] else None,
+                     "minute_target_date": v["minute_target"].isoformat() if v["minute_target"] else None,
+                     "fetched_at": now.isoformat(),
+                     "errors": [{"message": m, "count": n} for m, n in v["errors"].most_common(5)]}
                     for v in src_summary.values()],
+        "data_kinds": data_kind_results(sources, src_summary, now),
         "adopted": dict(adopted_count), "warnings": warnings[:20],
         "indices": {k: {"source": v.source, "kind": v.kind, "error": v.error} for k, v in new_indices.items()},
     }
@@ -330,6 +344,54 @@ def run_refresh(ctx, run_id: int, now: datetime, trigger: str) -> dict:
         db.commit()
     ctx.hub.broadcast_threadsafe({"type": "refresh", "data": {"run_id": run_id, "status": status}})
     return summary
+
+
+def _track_targets(sm: dict, f: Fetched, now: datetime) -> None:
+    """提供元ごとに、実際に取得できたデータの対象日（取得日時とは別）を記録する。"""
+    if f.status not in ("ok", "insufficient"):
+        return
+    if f.daily:
+        d = max(b.t.astimezone(JST).date() for b in f.daily)
+        sm["daily_target"] = max(sm["daily_target"] or d, d)
+    days = [d for d, bars in f.intraday.items() if bars]
+    if days:
+        sm["minute_target"] = max(sm["minute_target"] or max(days), max(days))
+    sm["minute_not_updated"] += sum(1 for i in f.issues if i.code == "minute_not_updated")
+
+
+def data_kind_results(sources: list[MarketDataProvider], src_summary: dict, now: datetime) -> list[dict]:
+    """更新結果を「提供元 × データの種類」ごとにまとめる（更新済み・未更新・失敗をはっきり分ける）。
+
+    更新予定時刻を過ぎていても、取得して対象日を確認できなければ「未更新」とする。
+    """
+    out = []
+    for s in sources:
+        sm = src_summary[s.name]
+        for role in s.capabilities.roles():
+            kind = role["kind"]
+            if kind == "daily":
+                target, expected = sm["daily_target"], expected_daily_date(now)
+            elif kind == "eod_minute":
+                target, expected = sm["minute_target"], expected_daily_date(now)
+            else:  # realtime / delayed / sample：当日の分足
+                target, expected = sm["minute_target"], latest_session_date(now)
+            if sm["aborted"] or (sm["ok"] == 0 and (sm["failed"] or sm["invalid"])):
+                status = "failed"
+                msg = f"取得に失敗しました（{sm['aborted'] or '全銘柄で取得できませんでした'}）"
+            elif target is None:
+                status, msg = "not_updated", "取得できたデータがありません（未更新）"
+            elif target < expected:
+                status = "not_updated"
+                msg = (f"未更新：最新の対象日は {target:%m/%d}。{expected:%m/%d} 分はまだ取得を確認できていません"
+                       + ("（提供元の更新待ち）" if kind in ("daily", "eod_minute") else ""))
+            else:
+                status, msg = "updated", f"更新しました（対象日 {target:%m/%d}）"
+            if kind == "eod_minute" and sm["minute_not_updated"]:
+                msg += f"。{sm['minute_not_updated']}銘柄で当日分の分足が未更新です"
+            out.append({**role, "source": s.name, "source_label": s.label, "status": status, "message": msg,
+                        "target_date": target.isoformat() if target else None,
+                        "expected_date": expected.isoformat(), "fetched_at": now.isoformat()})
+    return out
 
 
 def _message(status: str, ok: int, failed: int, timed_out: bool, src_summary: dict) -> str:
@@ -361,7 +423,10 @@ def _merge(code: str, info: StockInfo, results: list[Fetched], prev: StockData |
                 if i:
                     issues.append(i)
         cap = main.source.capabilities
-        return StockData(info, main.source.name, main.source.label, kind_of(cap.latency), cap.delay_sec, now,
+        kind = kind_of(cap.latency)
+        if kind == "daily" and any(main.intraday.values()):
+            kind = "eod_minute"  # 日次更新の分足（J-Quants 分足アドオンなど）。リアルタイムとは別物
+        return StockData(info, main.source.name, main.source.label, kind, cap.delay_sec, now,
                          main.status, main.daily, main.intraday, main.bid, main.ask, issues, main.error,
                          False, tried)
     worst = next((f for f in results if f.status == "invalid"), results[0] if results else None)
@@ -387,7 +452,7 @@ def _utc(dt: datetime) -> datetime:
 def _bar_rows(code: str, tf: str, bars: list[Bar], source: str, at: datetime) -> list[dict]:
     at = _utc(at)
     return [{"code": code, "tf": tf, "t": _utc(b.t), "o": b.o, "h": b.h, "l": b.l, "c": b.c, "v": b.v,
-             "source": source, "fetched_at": at} for b in bars]
+             "va": b.va, "source": source, "fetched_at": at} for b in bars]
 
 
 def _persist(db: Session, stocks: dict[str, StockData], indices: dict[str, IndexData], run_id: int | None,
@@ -416,6 +481,8 @@ def _persist(db: Session, stocks: dict[str, StockData], indices: dict[str, Index
         row.issues = [i.to_dict() for i in sd.issues]
         row.sources_tried = sd.sources_tried
         row.run_id = run_id
+        row.daily_target_date = sd.daily_target_date(now)
+        row.minute_target_date = sd.minute_target_date(now)
         db.add(row)
     db.commit()
 
@@ -432,10 +499,10 @@ def load_store(ctx) -> None:
         if not statuses:
             return
         bars: dict[tuple[str, str], list[Bar]] = {}
-        for code, tf, t, o, h, low, c, v in db.execute(
+        for code, tf, t, o, h, low, c, v, va in db.execute(
                 select(PriceBar.code, PriceBar.tf, PriceBar.t, PriceBar.o, PriceBar.h, PriceBar.l, PriceBar.c,
-                       PriceBar.v).order_by(PriceBar.code, PriceBar.tf, PriceBar.t)):
-            bars.setdefault((code, tf), []).append(Bar(aware(t), o, h, low, c, v))
+                       PriceBar.v, PriceBar.va).order_by(PriceBar.code, PriceBar.tf, PriceBar.t)):
+            bars.setdefault((code, tf), []).append(Bar(aware(t), o, h, low, c, v, va))
         last = db.scalar(select(DataRefreshRun).where(DataRefreshRun.finished_at.is_not(None))
                          .order_by(DataRefreshRun.id.desc()).limit(1))
     stocks: dict[str, StockData] = {}

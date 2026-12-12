@@ -16,7 +16,7 @@ from app.data.universe import StockInfo
 # 画面に出すデータ状態
 #   realtime: リアルタイム / delayed: 遅延 / daily: 日足のみ / sample: サンプル（検証専用）
 #   stale: 古い / error: 取得エラー / none: 未取得
-DataState = Literal["realtime", "delayed", "daily", "sample", "stale", "error", "none"]
+DataState = Literal["realtime", "delayed", "daily", "eod_minute", "sample", "stale", "error", "none"]
 # 提供元が配信するデータの性質
 Latency = Literal["realtime", "delayed", "eod", "sample"]
 Support = Literal["native", "aggregated", "none"]
@@ -30,6 +30,7 @@ class Bar:
     l: float
     c: float
     v: float
+    va: float | None = None  # 売買代金（円）。提供元が出さない場合は None
 
 
 @dataclass
@@ -68,9 +69,26 @@ class Capabilities:
     indices: tuple[str, ...] = ()
     notes: str = ""
 
+    def roles(self) -> list[dict]:
+        """この提供元のデータを何に使うか（データの種類ごと）。対象時刻の違うデータを混ぜないために明示する。"""
+        out = []
+        if self.latency == "sample":
+            return [{"kind": "sample", "label": "サンプルデータ", "usage": "開発・画面テストのみ", "realtime_judgement": False}]
+        if self.latency in ("realtime", "delayed") and self.intraday_today:
+            out.append({"kind": self.latency, "label": "リアルタイム" if self.latency == "realtime" else "遅延データ",
+                        "usage": "取引中の株価更新・AI候補選定", "realtime_judgement": True})
+        if self.latency == "eod" and self.history_intraday:
+            out.append({"kind": "eod_minute", "label": "日次更新の分足データ",
+                        "usage": "過去分析・バックテスト・5分/15分足の集計・条件検証", "realtime_judgement": False})
+        if self.daily != "none":
+            out.append({"kind": "daily", "label": "日足データ", "usage": "日足分析・中長期トレンド",
+                        "realtime_judgement": False})
+        return out
+
     def to_dict(self) -> dict:
         d = asdict(self)
         d["indices"] = list(self.indices)
+        d["roles"] = self.roles()
         return d
 
 
@@ -80,6 +98,10 @@ class ProviderError(RuntimeError):
 
 class RateLimitError(ProviderError):
     """提供元の利用上限に達した。すぐに再試行してはいけない。"""
+
+
+class NotYetUpdated(ProviderError):
+    """提供元の更新予定時刻を過ぎても、その日のデータがまだ載っていない（未更新として扱う）。"""
 
 
 class MarketDataProvider(ABC):

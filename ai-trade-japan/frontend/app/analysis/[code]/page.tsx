@@ -114,7 +114,12 @@ export default function AnalysisDetailPage() {
                 <p data-testid="not-available" className="text-sm text-warn">{data.reason}</p>
               </Card>
               {data.daily_summary && <DailySummaryCard d={data.daily_summary} />}
-              {data.daily_summary && (
+              {data.data?.kind === "eod_minute" && (
+                <Section title="チャート（日次更新の分足・過去分析用）">
+                  <PriceChart code={data.code} plan={null} initialTf="5m" />
+                </Section>
+              )}
+              {data.daily_summary && data.data?.kind !== "eod_minute" && (
                 <Section title="チャート（日足）">
                   <PriceChart code={data.code} plan={null} initialTf="1d" />
                 </Section>

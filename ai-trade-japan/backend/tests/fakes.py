@@ -68,5 +68,12 @@ def eod_provider(**kw) -> Fake:
                 indices=(), **kw)
 
 
+def eod_minute_provider(**kw) -> Fake:
+    """日次更新の分足を出す提供元（J-Quants の分足アドオンありに相当。当日分は取れない）。"""
+    return Fake("eodm", "日次更新の分足の提供元", latency="eod", intraday_today=False, history_intraday=True,
+                m1="native", m5="aggregated", m15="aggregated", quote=False, vwap=False,
+                min_refresh_interval_sec=3600, indices=(), **kw)
+
+
 def shift(bars: list[Bar], minutes: int) -> list[Bar]:
     return [Bar(b.t + timedelta(minutes=minutes), b.o, b.h, b.l, b.c, b.v) for b in bars]

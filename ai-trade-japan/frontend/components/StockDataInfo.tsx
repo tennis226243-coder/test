@@ -14,9 +14,17 @@ export function StockQualityCard({ q }: { q: StockQuality }) {
         <span className="text-ink-muted">{q.message}</span>
       </div>
       <div className="mt-2 space-y-0.5 text-ink-muted">
+        {q.kind_label && <p data-testid="data-kind-label">データ種別：{q.kind_label}</p>}
         <p>提供元：{q.source_label || "—"}</p>
-        <p>取得時刻：{q.fetched_at ? dateTime(q.fetched_at) : "—"}</p>
+        {targetDate(q) && <p data-testid="target-date">対象日：{targetDate(q)}</p>}
+        <p>最終取得：{q.fetched_at ? dateTime(q.fetched_at) : "—"}</p>
         <p>データ時刻：{q.as_of ? dateTime(q.as_of) : "—"}</p>
+        {q.usage && <p data-testid="data-usage">用途：{q.usage}</p>}
+        {q.realtime_judgement !== undefined && (
+          <p data-testid="realtime-judgement" className={q.realtime_judgement ? "" : "text-warn"}>
+            取引中のリアルタイム判定：{q.realtime_judgement ? "可" : "不可"}
+          </p>
+        )}
         {q.from_previous && <p className="text-up">今回の取得に失敗（前回のデータは現在値として使いません）</p>}
       </div>
       {q.issues.length > 0 && (
@@ -30,6 +38,14 @@ export function StockQualityCard({ q }: { q: StockQuality }) {
       )}
     </Card>
   );
+}
+
+/** 対象日（分足があれば分足の対象日、なければ日足の対象日）。取得日時とは別のもの */
+function targetDate(q: StockQuality): string | null {
+  const d = q.kind === "daily" ? q.daily_target_date : q.minute_target_date ?? q.daily_target_date;
+  if (!d) return null;
+  const [y, m, day] = d.split("-");
+  return `${y}/${m}/${day}${q.kind === "daily" ? "（日足）" : ""}`;
 }
 
 /** 日足だけの分析（日足しか取得できない提供元のとき） */

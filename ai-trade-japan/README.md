@@ -76,16 +76,18 @@ Generate VAPID keys with, for example, `npx web-push generate-vapid-keys`.
 ## Steps that need a human (external contracts and credentials)
 
 1. **Real-time intraday price data (required)**
-   The app's decisions use 1-minute bars. J-Quants only provides daily bars, so it can be used **for daily data and backtests only**.
+   The app's decisions use 1-minute bars. J-Quants has no same-day intraday data: its minute bars (add-on) are updated once a day
+   (around 16:30) and are shown as "日次更新の分足データ", for **past analysis and backtests only**, never as real-time data.
    Real-time use needs a contract with a market data API that has 1-minute bars or tick prices (such as a broker API or a paid data vendor),
    plus implementing `MarketDataProvider` in `backend/app/data/providers/` (the interface is in `base.py`).
    Check the license terms (personal use, display permission) yourself.
 2. **J-Quants**: read the terms, choose a plan (and the minute-bar add-on if you want real-data backtests), issue an API key and set
    `DATA_SOURCES=jquants`, `JQUANTS_API_KEY`, `JQUANTS_PLAN`, `JQUANTS_MINUTE_ADDON`. **Real API calls are untested** (no API key in this
    environment; only mocked tests). J-Quants has no same-day intraday data and no Nikkei 225, so with J-Quants alone the app shows
-   daily analysis only and produces no day-trade candidates. See `docs/DATA_SOURCES.md`.
+   daily analysis only and produces no day-trade candidates. Data is "not updated" until the new target date has actually been fetched,
+   even after 16:30. See `docs/DATA_SOURCES.md` (section 6).
 3. **Claude API**: issue an API key in the Anthropic Console and set `ANTHROPIC_API_KEY` (usage is billed).
-4. **Supabase**: create a project, apply `supabase/migrations/0001_init.sql` and then `0002_market_data.sql`, and set `DATABASE_URL`.
+4. **Supabase**: create a project, apply `supabase/migrations/0001_init.sql`, `0002_market_data.sql` and `0003_target_dates_turnover.sql` in order, and set `DATABASE_URL`.
    The app is single-user (one passphrase); per-user separation would need a schema and auth change and is a human decision.
    RLS is enabled with no policies (the backend connects directly as the service role).
 5. **Web Push**: generate VAPID keys and set them. On iPhone, notifications work only after you add the app to the home screen.

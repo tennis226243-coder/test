@@ -1,9 +1,9 @@
 """データベースのテーブル定義（SQLite / PostgreSQL 共通）。"""
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
-from sqlalchemy import JSON, Boolean, DateTime, Float, ForeignKey, Integer, String, Text, UniqueConstraint
+from sqlalchemy import JSON, Boolean, Date, DateTime, Float, ForeignKey, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -172,6 +172,9 @@ class StockDataStatus(Base):
     issues: Mapped[list] = mapped_column(JSON, default=list)
     sources_tried: Mapped[list] = mapped_column(JSON, default=list)
     run_id: Mapped[int | None] = mapped_column(ForeignKey("data_refresh_runs.id", ondelete="SET NULL"), nullable=True)
+    # データの対象日（取得日時 fetched_at とは別に保存する）
+    daily_target_date: Mapped[date | None] = mapped_column(Date, nullable=True)
+    minute_target_date: Mapped[date | None] = mapped_column(Date, nullable=True)
 
 
 class PriceBar(Base):
@@ -188,6 +191,7 @@ class PriceBar(Base):
     l: Mapped[float] = mapped_column(Float)
     c: Mapped[float] = mapped_column(Float)
     v: Mapped[float] = mapped_column(Float)
+    va: Mapped[float | None] = mapped_column(Float, nullable=True)  # 売買代金（円）。提供元が出す場合のみ
     source: Mapped[str] = mapped_column(String(20))
     fetched_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 

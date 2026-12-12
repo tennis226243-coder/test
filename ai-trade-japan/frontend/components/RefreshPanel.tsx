@@ -5,7 +5,7 @@ import { StateChip } from "@/components/DataStatusBadge";
 import { Button, Card } from "@/components/ui";
 import { api, ApiError, post } from "@/lib/api";
 import { dateTime, STATE_TEXT } from "@/lib/format";
-import type { DataStatusResponse, RefreshRun, StockState } from "@/lib/types";
+import type { DataKindResult, DataStatusResponse, RefreshRun, StockState } from "@/lib/types";
 
 const POLL_MS = 1000;
 const CLIENT_TIMEOUT_MS = 6 * 60 * 1000; // サーバー側の上限（5分）より少し長く待つ
@@ -17,9 +17,52 @@ const RUN_TEXT: Record<RefreshRun["status"], string> = {
   error: "失敗",
 };
 
+const KIND_STATUS: Record<DataKindResult["status"], { text: string; cls: string }> = {
+  updated: { text: "更新済み", cls: "text-buy" },
+  not_updated: { text: "未更新", cls: "text-warn" },
+  failed: { text: "失敗", cls: "text-up" },
+};
+
+function ymd(d: string | null): string {
+  return d ? d.replaceAll("-", "/") : "—";
+}
+
+/** 更新結果を「提供元 × データの種類」ごとに分けて表示する（リアルタイムと日次更新を混同しない） */
+export function DataKindResults({ items }: { items: DataKindResult[] }) {
+  if (items.length === 0) return null;
+  return (
+    <ul className="mt-1 space-y-1.5" data-testid="data-kinds">
+      {items.map((k) => (
+        <li
+          key={`${k.source}-${k.kind}`}
+          data-testid="data-kind-result"
+          data-kind={k.kind}
+          data-status={k.status}
+          className="rounded-lg border border-navy-600 px-2 py-1.5"
+        >
+          <p className="flex flex-wrap items-center gap-2">
+            <span className="font-semibold text-ink">{k.label}</span>
+            <span className="text-ink-faint">{k.source_label}</span>
+            <span className={`ml-auto font-semibold ${KIND_STATUS[k.status].cls}`}>{KIND_STATUS[k.status].text}</span>
+          </p>
+          <p>
+            対象日 {ymd(k.target_date)}・最終取得 {dateTime(k.fetched_at)}
+          </p>
+          <p>用途：{k.usage}</p>
+          <p className={k.realtime_judgement ? "" : "text-warn"}>
+            取引中のリアルタイム判定：{k.realtime_judgement ? "可" : "不可"}
+          </p>
+          {k.status !== "updated" && <p className={KIND_STATUS[k.status].cls}>{k.message}</p>}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /**
  * 「株価データ更新」ボタンと、最後の更新結果。
  * 押すとサーバーが全提供元から取得→検査→保存→指標の再計算→AI銘柄選定のやり直しを行う。
+ * 現在値を取得するボタンではない。どの提供元のどの種類のデータを、どの対象日まで取得できたかを分けて表示する。
  */
 export function RefreshPanel() {
   const { toast, bump, refreshStatus, version } = useApp();
@@ -193,6 +236,7 @@ export function RefreshPanel() {
             {run?.message}（成功 <span data-testid="ok-count">{s.stocks.ok}</span>・失敗 {s.stocks.failed}・不整合{" "}
             {s.stocks.invalid}・不足 {s.stocks.insufficient}、{(s.duration_ms / 1000).toFixed(1)}秒）
           </p>
+          {s.data_kinds && <DataKindResults items={s.data_kinds} />}
           {s.sources.map((x) => (
             <p key={x.name}>
               {x.label}：成功 {x.ok}・失敗 {x.failed}・不整合 {x.invalid}
