@@ -298,6 +298,11 @@ export default function ResearchPage() {
           <RunDetail id={sel} onChanged={reloadList} />
         </Section>
       )}
+      <p className="mt-6 text-[11px] leading-relaxed text-ink-faint" data-testid="data-credits">
+        出典：米国の経済指標は FRED（セントルイス連銀）、日本の統計は政府統計の総合窓口（e-Stat）、提出書類の情報は EDINET（金融庁）。
+        This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.
+        このサービスは、政府統計総合窓口(e-Stat)のAPI機能を使用していますが、サービスの内容は国によって保証されたものではありません。
+      </p>
     </div>
   );
 }
