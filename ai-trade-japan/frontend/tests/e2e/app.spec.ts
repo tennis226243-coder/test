@@ -264,6 +264,47 @@ test("CSV の取り込みと RSS 中継の案内", async ({ page }) => {
   expect(r.ok()).toBeTruthy();
 });
 
+test("Excel アドイン：Excel の外では案内を出し、偽の Excel で読み取りと送信を確認", async ({ page }) => {
+  // Excel の外（Office.js を読めない）
+  await page.route("https://appsforoffice.microsoft.com/**", (r) => r.abort());
+  await page.goto("/excel-addin");
+  await expect(page.getByTestId("addin-outside-excel")).toBeVisible();
+  await expect(page.getByTestId("tab-home")).toHaveCount(0); // 作業ウィンドウでは下のメニューを出さない
+  const m = await page.request.get("/excel-addin/manifest.xml");
+  expect(await m.text()).toContain('<SourceLocation DefaultValue="http://localhost:3000/excel-addin"/>');
+
+  // 偽の Office.js（Excel の中で開いた状態を再現。実際の Excel ではありません）
+  await page.unroute("https://appsforoffice.microsoft.com/**");
+  await page.route("https://appsforoffice.microsoft.com/**", (r) =>
+    r.fulfill({
+      contentType: "application/javascript",
+      body: `
+        const sheets = { "1分足": { values: [["銘柄コード", 7203], ["日付","時刻","始値","高値","安値","終値","出来高"],
+          [46363, 0.375, 2800, 2810, 2795, 2805, 1200], [46363, 0.3756944444, 2805, 2806, 2804, 2805, 100]],
+          text: [["銘柄コード","7203"],["日付","時刻","始値","高値","安値","終値","出来高"],
+          ["2026/12/07","9:00","2800","2810","2795","2805","1200"],["2026/12/07","9:01","2805","2806","2804","2805","100"]] } };
+        window.Office = { onReady: () => Promise.resolve({ host: "Excel" }) };
+        window.Excel = { run: async (fn) => fn({
+          workbook: { worksheets: { items: Object.keys(sheets).map((name) => ({ name })), load() {},
+            getItemOrNullObject(n) { return { name: n, isNullObject: !(n in sheets), load() {},
+              getUsedRangeOrNullObject() { return { isNullObject: false, values: sheets[n]?.values ?? [], text: sheets[n]?.text ?? [], load() {} }; } }; } } },
+          sync: async () => {} }) };`,
+    }),
+  );
+  await page.goto("/excel-addin");
+  await page.getByTestId("addin-add").click();
+  await page.getByTestId("addin-sheet-0").selectOption("1分足");
+  await page.getByTestId("addin-check-btn").click();
+  await expect(page.getByTestId("addin-log")).toContainText("開始");
+  await page.getByTestId("addin-bartime-0").selectOption("start");
+  await page.getByTestId("addin-check-btn").click();
+  await expect(page.getByTestId("addin-check")).toContainText("読み取り 2行");
+  await expect(page.getByTestId("addin-check")).toContainText("正しい");
+  // アプリの転送（/api）を通る送信は、合言葉のないサーバーでは受け付けない
+  await page.getByTestId("addin-start").click();
+  await expect(page.getByTestId("addin-log")).toContainText("合言葉");
+});
+
 test("銘柄のデータ品質と外部リンク（自動取得しない）", async ({ page }) => {
   await page.goto("/analysis/7203");
   await expect(page.getByTestId("stock-quality")).toContainText("サンプル");

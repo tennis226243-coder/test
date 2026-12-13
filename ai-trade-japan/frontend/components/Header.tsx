@@ -1,11 +1,14 @@
 "use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useApp } from "./AppContext";
 import { DataStatusBadge } from "./DataStatusBadge";
 import { BellIcon, GearIcon } from "./Icons";
 
 export function Header() {
   const { status } = useApp();
+  const path = usePathname();
+  if (path.startsWith("/excel-addin")) return null; // Excel の作業ウィンドウでは出さない
   const unread = status?.unread ?? 0;
   return (
     <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#04060c]/75 backdrop-blur-xl pt-[env(safe-area-inset-top)]">

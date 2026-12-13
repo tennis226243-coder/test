@@ -13,6 +13,7 @@ const TABS = [
 
 export function BottomNav() {
   const path = usePathname();
+  if (path.startsWith("/excel-addin")) return null; // Excel の作業ウィンドウでは出さない
   return (
     <nav aria-label="メインメニュー" className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[calc(8px+env(safe-area-inset-bottom))]">
       <ul className="glass-strong mx-auto grid max-w-xl grid-cols-5 rounded-[28px] p-1.5 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.85)]">

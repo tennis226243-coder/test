@@ -140,7 +140,9 @@ def bridge_auth(request: Request, ctx: AppContext = Depends(get_ctx),
         require_token(ctx, authorization)
         return
     host = request.client.host if request.client else ""
-    if host not in ("127.0.0.1", "::1", "localhost", "testclient"):
+    # フロントエンド（Next.js）の /api 転送を通った要求は、送信元が 127.0.0.1 に見えるため「同じ PC」とはみなさない
+    forwarded = any(h in request.headers for h in ("x-forwarded-for", "x-forwarded-host", "forwarded", "x-real-ip"))
+    if forwarded or host not in ("127.0.0.1", "::1", "localhost", "testclient"):
         raise HTTPException(403, "中継を別の PC から送るには、サーバーに合言葉（APP_ACCESS_TOKEN）を設定してください")
 
 

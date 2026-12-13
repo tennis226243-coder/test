@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useApp } from "@/components/AppContext";
 import { Button, Card, Empty, ErrorBox, Loading, Section } from "@/components/ui";
 import { ApiError, api, post } from "@/lib/api";
@@ -248,6 +248,8 @@ function CsvImport({ summary, reload }: { summary: ImportSummary; reload: () => 
 
 function Bridge({ st }: { st: BridgeStatus }) {
   const badge = STATE[st.state] ?? STATE.none!;
+  const [https, setHttps] = useState(true);
+  useEffect(() => setHttps(window.location.protocol === "https:"), []);
   return (
     <>
       <Card testId="bridge-status">
@@ -260,17 +262,40 @@ function Bridge({ st }: { st: BridgeStatus }) {
         <p className="mt-1 text-xs text-ink-muted">
           {st.enabled ? st.message : "サーバーの DATA_SOURCES に rss が入っていないため、中継を受け付けていません。"}
         </p>
-        <ol className="mt-3 list-decimal space-y-1 pl-5 text-xs text-ink-muted">
+        <p className="mt-3 text-xs font-bold text-ink">共通の準備</p>
+        <ol className="mt-1 list-decimal space-y-1 pl-5 text-xs text-ink-muted">
           <li>楽天証券の口座で MARKETSPEED II をインストールし、ログインして RSS を有効にする（Windows・Excel が必要）</li>
           <li>Excel に、1分足・日足・現在値を表示するシートを作る（RSS の関数で。見出しの行に「日付・時刻・始値・高値・安値・終値・出来高」を含める）</li>
+          <li>サーバーの DATA_SOURCES に rss を入れて再起動する</li>
+        </ol>
+
+        <p className="mt-4 text-xs font-bold text-ink">方法1：Excel アドイン（HTML 製・Python 不要）</p>
+        <ol className="mt-1 list-decimal space-y-1 pl-5 text-xs text-ink-muted" data-testid="addin-steps">
+          <li>このアプリを https で公開しておく（Excel のアドインは https のページしか開けません）。サーバーに合言葉（APP_ACCESS_TOKEN）を設定する（アドインからの送信には必須）</li>
+          <li>下の「アドインのマニフェスト」を保存し、PC の共有フォルダー（例 C:\AddinCatalog を共有したもの）に置く</li>
+          <li>Excel の「ファイル → オプション → トラスト センター → トラスト センターの設定 → 信頼できるアドイン カタログ」に共有フォルダーのパス（例 \\PC名\AddinCatalog）を追加し、「メニューに表示する」にチェックして Excel を再起動する</li>
+          <li>「挿入 → アドイン（個人用アドイン）→ 共有フォルダー」から「AI TRADE JAPAN RSS 中継」を追加する（Excel のバージョンにより表示名が少し違います）</li>
+          <li>右側に出た画面で、読み取るシートと合言葉を設定し、「読み取りを確認」→「中継を始める」</li>
+        </ol>
+        <div className="mt-2 flex flex-wrap gap-3 text-xs">
+          <a href="/excel-addin/manifest.xml" download className="text-gold underline" data-testid="addin-manifest">
+            アドインのマニフェスト（ai-trade-japan-rss.xml）
+          </a>
+        </div>
+        {!https && (
+          <p className="mt-2 text-xs text-warn">今は https で開いていないため、この URL のままではアドインとして読み込めません。</p>
+        )}
+
+        <p className="mt-4 text-xs font-bold text-ink">方法2：Python の中継プログラム</p>
+        <ol className="mt-1 list-decimal space-y-1 pl-5 text-xs text-ink-muted">
           <li>同じ PC に Python 3.10 以降を入れ、<code>pip install pywin32</code> を実行する</li>
           <li>下の2つのファイルを保存し、設定の見本を <code>rss_bridge.ini</code> という名前で保存して中身を合わせる</li>
           <li>
             <code>python rss_bridge.py --check</code> で読み取りを確認してから、<code>python rss_bridge.py</code> で中継を始める
           </li>
-          <li>サーバーの DATA_SOURCES に rss を入れて再起動する{st.auth_required ? "（合言葉は PC の環境変数 ATJ_TOKEN に入れる）" : "（別の PC から送る場合は、サーバーに合言葉の設定が必要）"}</li>
+          <li>{st.auth_required ? "合言葉は PC の環境変数 ATJ_TOKEN に入れる" : "別の PC から送る場合は、サーバーに合言葉の設定が必要"}</li>
         </ol>
-        <div className="mt-3 flex flex-wrap gap-3 text-xs">
+        <div className="mt-2 flex flex-wrap gap-3 text-xs">
           <a href="/api/bridge/files/rss_bridge.py" download className="text-gold underline" data-testid="bridge-download">
             中継プログラム（rss_bridge.py）
           </a>

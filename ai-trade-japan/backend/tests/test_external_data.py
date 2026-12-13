@@ -157,6 +157,10 @@ def test_bridge_rejects_when_disabled_or_remote_without_token(tmp_path):
     with TestClient(create_app(ctx2), client=("192.168.1.20", 5000)) as c:
         r = c.post("/api/bridge/push", json={"bars": []})
         assert r.status_code == 403 and "合言葉" in r.json()["detail"]
+    with TestClient(create_app(ctx2), client=("127.0.0.1", 5000)) as c:
+        # フロントエンドの転送を通った要求（送信元は 127.0.0.1 に見える）は合言葉なしでは受け付けない
+        assert c.post("/api/bridge/push", json={"bars": []}, headers={"x-forwarded-host": "app.example"}).status_code == 403
+        assert c.post("/api/bridge/push", json={"bars": []}).status_code == 200
     ctx3 = make_ctx(tmp_path / "c", sources=[RssProvider()], refresh=False, access_token="pw-2")
     with TestClient(create_app(ctx3), client=("192.168.1.20", 5000)) as c:
         assert c.post("/api/bridge/push", json={"bars": []}).status_code == 401
