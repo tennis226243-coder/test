@@ -134,7 +134,7 @@ export default function AnalysisDetailPage() {
                   {data.features.change > 0 ? "+" : ""}
                   {num(data.features.change)}（{pct(data.features.change_pct)}）
                 </span>
-                <span className="text-[11px] text-ink-faint">{time(data.features.as_of)} の足まで</span>
+                <span className="text-xs text-ink-faint">{time(data.features.as_of)} の足まで</span>
               </div>
               <div className="mt-2 flex flex-wrap items-center gap-2">
                 <span data-testid="label" className={`rounded-md border px-2 py-1 text-xs font-bold ${labelClass(data.label)}`}>
@@ -144,7 +144,7 @@ export default function AnalysisDetailPage() {
                   {dirLabel(data.best.direction)}
                 </span>
                 {data.best.triggers.map((t) => (
-                  <span key={t.key} className="rounded-full border border-navy-500 px-2 py-0.5 text-[11px] text-ink-muted">
+                  <span key={t.key} className="rounded-full border border-navy-500 px-2 py-0.5 text-xs text-ink-muted">
                     {t.name}
                   </span>
                 ))}
@@ -182,13 +182,13 @@ export default function AnalysisDetailPage() {
                     <Stat label="リスクリワード" value={data.best.plan.rr_net !== null ? `1:${data.best.plan.rr_net}` : "—"} testId="plan-rr" />
                     <Stat label="手数料・スリッページ" value={yen(data.best.plan.costs)} />
                   </div>
-                  <ul className="mt-3 space-y-1 text-[11px] text-ink-muted">
+                  <ul className="mt-3 space-y-1 text-xs text-ink-muted">
                     <li>利確の根拠：{data.best.plan.tp_basis}</li>
                     <li>損切の根拠：{data.best.plan.sl_basis}</li>
                     {data.best.plan.notes.map((n) => <li key={n} className="text-warn">注意：{n}</li>)}
                     {data.best.plan.problems.map((n) => <li key={n} className="text-up">問題：{n}</li>)}
                   </ul>
-                  <p className="mt-2 text-[11px] text-ink-faint">
+                  <p className="mt-2 text-xs text-ink-faint">
                     1回の最大損失は資金の {data.settings.max_loss_per_trade_pct}%（{yen((data.settings.capital * data.settings.max_loss_per_trade_pct) / 100)}）までで計算
                   </p>
                 </Card>
@@ -204,7 +204,7 @@ export default function AnalysisDetailPage() {
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-2 text-[11px] text-ink-faint">
+                  <p className="mt-2 text-xs text-ink-faint">
                     {data.thresholds.strong}点以上で「強い候補」、{data.thresholds.candidate}点以上で「候補」。条件を1つでも満たさない場合は「様子見」。
                   </p>
                 </Card>
@@ -213,7 +213,7 @@ export default function AnalysisDetailPage() {
               <Section title="AIスコアの内訳">
                 <Card>
                   <Components side={data.best} />
-                  <p className="mt-3 text-[11px] text-ink-muted">
+                  <p className="mt-3 text-xs text-ink-muted">
                     反対方向（{dirLabel(data.other.direction)}）のスコアは {data.other.score} 点
                   </p>
                 </Card>
@@ -239,7 +239,7 @@ export default function AnalysisDetailPage() {
                     </Button>
                   ) : (
                     <div className="text-sm">
-                      <p className="mb-2 text-[11px] text-ink-faint">
+                      <p className="mb-2 text-xs text-ink-faint">
                         {exp.source === "llm" ? "AI（LLM）が計算結果をもとに作成" : "定型文"}・{time(exp.as_of)} の判定
                         {exp.note && <span className="block text-warn">{exp.note}</span>}
                       </p>
@@ -281,7 +281,7 @@ export default function AnalysisDetailPage() {
                 </div>
               )}
               <StockLinks code={data.code} />
-              <p className="mt-4 text-[11px] text-ink-faint">
+              <p className="mt-4 text-xs text-ink-faint">
                 このアプリは発注しません。証券会社のアプリで発注した内容を記録してください。
                 <Link href="/portfolio" className="ml-1 text-gold">取引履歴へ</Link>
               </p>

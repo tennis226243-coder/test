@@ -24,7 +24,7 @@ export function BottomNav() {
                 href={href}
                 data-testid={`tab-${id}`}
                 aria-current={active ? "page" : undefined}
-                className={`flex min-h-[60px] flex-col items-center justify-center gap-0.5 text-[10px] font-semibold ${active ? "text-gold" : "text-ink-muted"}`}
+                className={`flex min-h-[60px] flex-col items-center justify-center gap-0.5 text-xs font-semibold ${active ? "text-gold" : "text-ink-muted"}`}
               >
                 <Icon className="h-6 w-6" />
                 {label}

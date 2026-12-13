@@ -159,12 +159,12 @@ export default function BacktestPage() {
             <Metrics m={single.metrics} />
           </Card>
           {res?.skipped && Object.keys(res.skipped).length > 0 && (
-            <p className="mt-2 text-[11px] text-ink-muted" data-testid="bt-skipped">
+            <p className="mt-2 text-xs text-ink-muted" data-testid="bt-skipped">
               見送り：{Object.entries(res.skipped).map(([k, v]) => `${k} ${v}件`).join("・")}
             </p>
           )}
           {res?.notes && res.notes.length > 0 && (
-            <ul className="mt-2 space-y-0.5 text-[11px] text-ink-faint">
+            <ul className="mt-2 space-y-0.5 text-xs text-ink-faint">
               {res.notes.map((n) => (
                 <li key={n}>※{n}</li>
               ))}
@@ -219,7 +219,7 @@ export default function BacktestPage() {
           ))}
         </ul>
       </Section>
-      <p className="mt-4 text-[11px] text-ink-faint">過去の結果は将来の成績を保証しません。</p>
+      <p className="mt-4 text-xs text-ink-faint">過去の結果は将来の成績を保証しません。</p>
     </div>
   );
 }

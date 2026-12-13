@@ -7,35 +7,63 @@ import { useApi } from "@/lib/useApi";
 
 /** 銘柄ごとのデータ品質（提供元・取得時刻・検査結果） */
 export function StockQualityCard({ q }: { q: StockQuality }) {
+  const issues = q.issues.length;
   return (
-    <Card testId="stock-quality" className="text-xs">
+    <Card testId="stock-quality" className="text-sm">
       <div className="flex flex-wrap items-center gap-2">
         <StateChip state={q.state} testId="stock-state" />
-        <span className="text-ink-muted">{q.message}</span>
-      </div>
-      <div className="mt-2 space-y-0.5 text-ink-muted">
-        {q.kind_label && <p data-testid="data-kind-label">データ種別：{q.kind_label}</p>}
-        <p>提供元：{q.source_label || "—"}</p>
-        {targetDate(q) && <p data-testid="target-date">対象日：{targetDate(q)}</p>}
-        <p>最終取得：{q.fetched_at ? dateTime(q.fetched_at) : "—"}</p>
-        <p>データ時刻：{q.as_of ? dateTime(q.as_of) : "—"}</p>
-        {q.usage && <p data-testid="data-usage">用途：{q.usage}</p>}
         {q.realtime_judgement !== undefined && (
-          <p data-testid="realtime-judgement" className={q.realtime_judgement ? "" : "text-warn"}>
+          <span
+            data-testid="realtime-judgement"
+            className={`text-sm font-semibold ${q.realtime_judgement ? "text-buy" : "text-warn"}`}
+          >
             取引中のリアルタイム判定：{q.realtime_judgement ? "可" : "不可"}
-          </p>
+          </span>
         )}
-        {q.from_previous && <p className="text-up">今回の取得に失敗（前回のデータは現在値として使いません）</p>}
       </div>
-      {q.issues.length > 0 && (
-        <ul className="mt-2 space-y-0.5" data-testid="quality-issues">
-          {q.issues.map((i, k) => (
-            <li key={k} className={i.level === "invalid" ? "text-up" : i.level === "warning" ? "text-warn" : "text-ink-muted"}>
-              ・{i.message}
-            </li>
-          ))}
-        </ul>
-      )}
+      <p className="mt-2 text-ink-muted">{q.message}</p>
+      <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5">
+        {q.kind_label && (
+          <>
+            <dt className="text-ink-muted">データ種別</dt>
+            <dd data-testid="data-kind-label" aria-label={`データ種別：${q.kind_label}`}>
+              <span className="sr-only">データ種別：</span>
+              {q.kind_label}
+            </dd>
+          </>
+        )}
+        {targetDate(q) && (
+          <>
+            <dt className="text-ink-muted">対象日</dt>
+            <dd data-testid="target-date" className="tabular-nums">
+              <span className="sr-only">対象日：</span>
+              {targetDate(q)}
+            </dd>
+          </>
+        )}
+        <dt className="text-ink-muted">最終取得</dt>
+        <dd className="tabular-nums">{q.fetched_at ? dateTime(q.fetched_at) : "—"}</dd>
+      </dl>
+      {q.from_previous && <p className="mt-2 font-semibold text-up">今回の取得に失敗（前回のデータは現在値として使いません）</p>}
+      <details className="mt-2 text-ink-muted">
+        <summary className="min-h-[36px] cursor-pointer py-1.5 text-ink">
+          データの詳細{issues > 0 && <span className="text-warn">（注意 {issues}件）</span>}
+        </summary>
+        <div className="space-y-0.5">
+          <p>提供元：{q.source_label || "—"}</p>
+          <p>データ時刻：{q.as_of ? dateTime(q.as_of) : "—"}</p>
+          {q.usage && <p data-testid="data-usage">用途：{q.usage}</p>}
+        </div>
+        {issues > 0 && (
+          <ul className="mt-2 space-y-0.5" data-testid="quality-issues">
+            {q.issues.map((i, k) => (
+              <li key={k} className={i.level === "invalid" ? "text-up" : i.level === "warning" ? "text-warn" : ""}>
+                ・{i.message}
+              </li>
+            ))}
+          </ul>
+        )}
+      </details>
     </Card>
   );
 }
@@ -60,7 +88,7 @@ export function DailySummaryCard({ d }: { d: DailySummary }) {
             {num(d.change)}（{pct(d.change_pct)}）
           </span>
         </div>
-        <p className="text-[11px] text-ink-faint">{d.date} の終値（現在値ではありません）</p>
+        <p className="text-xs text-ink-faint">{d.date} の終値（現在値ではありません）</p>
         <div className="mt-3 grid grid-cols-3 gap-3">
           <Stat label="トレンド" value={d.trend} />
           <Stat label="RSI(14)" value={num(d.rsi14, 1)} />
@@ -72,7 +100,7 @@ export function DailySummaryCard({ d }: { d: DailySummary }) {
           <Stat label="20日安値" value={num(d.low_20d)} />
           <Stat label="平均売買代金" value={d.avg_turnover_20d ? `${compact(d.avg_turnover_20d)}円` : "—"} />
         </div>
-        <p className="mt-3 text-[11px] text-warn">日足のみのため、当日のエントリー・利確・損切の提示は行いません。</p>
+        <p className="mt-3 text-xs text-warn">日足のみのため、当日のエントリー・利確・損切の提示は行いません。</p>
       </Card>
     </Section>
   );

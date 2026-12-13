@@ -23,33 +23,33 @@ export function CandidateCard({ c, showPlan = true }: { c: CandidateSummary; sho
         {c.rank !== null && <span className="mt-1 w-5 text-center text-sm font-bold text-ink-faint">{c.rank}</span>}
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className={`rounded-md border px-1.5 py-0.5 text-[11px] font-bold ${labelClass(c.label)}`}>{c.label}</span>
+            <span className={`rounded-md border px-1.5 py-0.5 text-xs font-bold ${labelClass(c.label)}`}>{c.label}</span>
             <span className={`text-sm font-extrabold ${dirColor(c.direction)}`}>{dirLabel(c.direction)}</span>
-            <span className="text-[11px] text-ink-faint">{c.market}</span>
+            <span className="text-xs text-ink-faint">{c.market}</span>
             {c.reference_only && (
-              <span data-testid="reference-only" className="rounded-md border border-warn/60 px-1.5 py-0.5 text-[10px] text-warn">
+              <span data-testid="reference-only" className="rounded-md border border-warn/60 px-1.5 py-0.5 text-xs text-warn">
                 遅延データ・参考
               </span>
             )}
           </div>
-          <p className="mt-1 truncate font-bold">
-            {c.name} <span className="text-xs font-normal text-ink-muted">{c.code}</span>
+          <p className="mt-1 truncate text-lg font-bold leading-snug">
+            {c.name} <span className="text-sm font-normal text-ink-muted">{c.code}</span>
           </p>
-          <p className="text-sm tabular-nums">
+          <p className="text-base font-semibold tabular-nums">
             {num(c.price)}円{" "}
             <span className={changeColor(c.change)}>
               {c.change > 0 ? "+" : ""}
               {num(c.change)}（{pct(c.change_pct)}）
             </span>
           </p>
-          <p className="text-[11px] text-ink-muted">
+          <p className="text-xs text-ink-muted">
             出来高 {compact(c.volume)}株・売買代金 {compact(c.turnover)}円
           </p>
         </div>
         <ScoreBadge score={c.score} />
       </div>
       {showPlan && (
-        <div className="mt-3 grid grid-cols-3 gap-2 rounded-xl bg-navy-900/70 p-2 text-center text-xs tabular-nums">
+        <div className="mt-3 grid grid-cols-3 gap-2 rounded-xl bg-navy-900/70 p-2 text-center text-sm tabular-nums">
           <div>
             <p className="text-ink-muted">エントリー{c.reference_only ? "（参考）" : ""}</p>
             <p className="font-semibold">
@@ -67,14 +67,14 @@ export function CandidateCard({ c, showPlan = true }: { c: CandidateSummary; sho
         </div>
       )}
       {c.reasons.length > 0 && (
-        <ul className="mt-2 space-y-0.5 text-xs text-ink-muted">
+        <ul className="mt-2 space-y-1 text-sm text-ink-muted">
           {c.reasons.slice(0, 2).map((r) => (
             <li key={r}>・{r}</li>
           ))}
         </ul>
       )}
       {c.failed_gates.length > 0 && c.label === "様子見" && (
-        <p className="mt-2 text-[11px] text-warn">未達：{c.failed_gates.slice(0, 3).join("／")}</p>
+        <p className="mt-2 border-t border-navy-600 pt-2 text-sm text-warn">未達：{c.failed_gates.slice(0, 3).join("／")}</p>
       )}
     </Link>
   );

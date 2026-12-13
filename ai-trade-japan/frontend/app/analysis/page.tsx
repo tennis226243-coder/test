@@ -52,7 +52,7 @@ export default function AnalysisListPage() {
       >
         {fetcher.busy ? "取得中…" : "この銘柄の株価を取得"}
       </Button>
-      <p className="mt-1 text-[11px] text-ink-faint">
+      <p className="mt-1 text-xs text-ink-faint">
         データ提供元から1銘柄だけ取得します（リアルタイムとは限りません。データの種類と時刻を表示します）。
       </p>
       {fetcher.error && (

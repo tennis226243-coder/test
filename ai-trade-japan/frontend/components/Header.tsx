@@ -20,7 +20,7 @@ export function Header() {
           <Link href="/notifications" aria-label="通知" data-testid="nav-notifications" className="relative grid h-11 w-11 place-items-center rounded-xl text-ink-muted active:bg-navy-700">
             <BellIcon />
             {unread > 0 && (
-              <span data-testid="unread" className="absolute right-1.5 top-1.5 min-w-[18px] rounded-full bg-up px-1 text-center text-[10px] font-bold leading-[18px] text-white">
+              <span data-testid="unread" className="absolute right-1.5 top-1.5 min-w-[18px] rounded-full bg-up px-1 text-center text-xs font-bold leading-[18px] text-white">
                 {unread > 99 ? "99+" : unread}
               </span>
             )}

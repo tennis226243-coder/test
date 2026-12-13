@@ -11,9 +11,9 @@ export function Card({ children, className = "", testId }: { children: ReactNode
 
 export function Section({ title, action, children, testId }: { title: string; action?: ReactNode; children: ReactNode; testId?: string }) {
   return (
-    <section className="mt-5" data-testid={testId}>
+    <section className="mt-6" data-testid={testId}>
       <div className="mb-2 flex items-center justify-between">
-        <h2 className="text-sm font-semibold tracking-wide text-ink-muted">{title}</h2>
+        <h2 className="text-base font-bold text-ink">{title}</h2>
         {action}
       </div>
       {children}
@@ -87,8 +87,8 @@ export function Button({
 export function Stat({ label, value, className = "", testId }: { label: string; value: ReactNode; className?: string; testId?: string }) {
   return (
     <div className="min-w-0">
-      <p className="text-[11px] text-ink-muted">{label}</p>
-      <p data-testid={testId} className={`break-words text-[15px] font-semibold leading-snug tabular-nums ${className}`}>{value}</p>
+      <p className="text-xs text-ink-muted">{label}</p>
+      <p data-testid={testId} className={`break-words text-base font-bold leading-snug tabular-nums ${className}`}>{value}</p>
     </div>
   );
 }

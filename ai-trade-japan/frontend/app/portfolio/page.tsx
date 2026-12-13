@@ -94,18 +94,18 @@ function TradeRow({ t, reload }: { t: Trade; reload: () => void }) {
             {num(t.entry_price)}円 × {num(t.shares, 0)}株
             {t.exit_price !== null && ` → ${num(t.exit_price)}円（${EXIT_TEXT[t.exit_reason ?? "manual"]}）`}
           </p>
-          <p className="text-[11px] text-ink-faint">
+          <p className="text-xs text-ink-faint">
             {dateTime(t.opened_at)}
             {t.closed_at && ` 〜 ${dateTime(t.closed_at)}`}・{modeLabel(t.mode)}
           </p>
         </Link>
         <div className="text-right">
           <p className={`font-bold tabular-nums ${changeColor(pnl)}`}>{signedYen(pnl)}</p>
-          <p className="text-[10px] text-ink-faint">{t.closed_at ? "確定" : "含み"}</p>
+          <p className="text-xs text-ink-faint">{t.closed_at ? "確定" : "含み"}</p>
         </div>
       </div>
       {!t.closed_at && (t.planned_tp || t.planned_sl) && (
-        <p className="mt-1 text-[11px] text-ink-muted">
+        <p className="mt-1 text-xs text-ink-muted">
           利確予定 <span className="text-buy">{num(t.planned_tp)}</span>・損切予定 <span className="text-sell">{num(t.planned_sl)}</span>
         </p>
       )}
@@ -138,7 +138,7 @@ function ReviewCard({ r, reload }: { r: Review; reload: () => void }) {
   const s = r.stats;
   return (
     <Card testId="review">
-      <p className="text-[11px] text-ink-faint">
+      <p className="text-xs text-ink-faint">
         {dateTime(r.created_at)} 実施・{r.narrative_source === "llm" ? "AI（LLM）がまとめた文章" : "定型文"}
       </p>
       <p className="mt-2 whitespace-pre-wrap text-sm" data-testid="review-narrative">{r.narrative}</p>
@@ -229,7 +229,7 @@ export default function PortfolioPage() {
             <Stat label="含み損益" value={signedYen(pf.data.unrealized)} className={changeColor(pf.data.unrealized)} />
             <Stat label="決済済み" value={`${pf.data.trades_closed}件`} />
           </div>
-          <p className="mt-3 text-[11px] text-ink-muted">
+          <p className="mt-3 text-xs text-ink-muted">
             資金管理：保有 {pf.data.risk.open_positions}件・連敗 {pf.data.risk.consecutive_losses}・本日の損失上限まで残り {yen(pf.data.risk.remaining_loss_budget)}
           </p>
           {!pf.data.risk.allow_new && <p className="mt-2 text-xs text-up">新規エントリー停止中：{pf.data.risk.reasons.join("／")}</p>}

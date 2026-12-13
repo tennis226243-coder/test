@@ -43,7 +43,7 @@ export default function HomePage() {
                       {num(i.change, 2)}（{pct(i.change_pct)}）
                     </p>
                     <Sparkline values={i.spark} up={(i.change ?? 0) >= 0} />
-                    <p className="text-[10px] text-ink-faint">{time(i.as_of)} 時点</p>
+                    <p className="text-xs text-ink-faint">{time(i.as_of)} 時点</p>
                   </>
                 )}
               </Card>
@@ -64,7 +64,7 @@ export default function HomePage() {
                     新規エントリー停止中：{pf.data.risk.reasons.join("／")}
                   </p>
                 )}
-                <p className="mt-2 text-[11px] text-ink-muted">
+                <p className="mt-2 text-xs text-ink-muted">
                   本日の損失上限 {signedYen(-pf.data.risk.daily_loss_limit)}・残り {num(pf.data.risk.remaining_loss_budget, 0)}円
                 </p>
               </Card>
@@ -78,7 +78,7 @@ export default function HomePage() {
                 <Stat label="値下がり" value={ov.data.breadth.decliners} className="text-down" />
                 <Stat label="変わらず" value={ov.data.breadth.unchanged} />
               </div>
-              <p className="mt-2 text-[11px] text-ink-faint">対象 {ov.data.breadth.universe} 銘柄で集計</p>
+              <p className="mt-2 text-xs text-ink-faint">対象 {ov.data.breadth.universe} 銘柄で集計</p>
               <div className="mt-3 grid grid-cols-2 gap-3 text-xs">
                 <div>
                   <p className="mb-1 text-ink-muted">値上がり率上位</p>
@@ -129,7 +129,7 @@ export default function HomePage() {
               ))}
             </div>
           </Section>
-          <p className="mt-6 text-center text-[11px] text-ink-faint">
+          <p className="mt-6 text-center text-xs text-ink-faint">
             投資助言ではありません。自動発注は行いません。売買はご自身の判断で行ってください。
           </p>
         </>

@@ -22,7 +22,7 @@ export function StateChip({ state, testId }: { state: StockState; testId?: strin
     <span
       data-testid={testId}
       data-state={state}
-      className={`rounded-full border px-2 py-0.5 text-[11px] font-semibold ${STATE_STYLE[state] ?? STATE_STYLE.none}`}
+      className={`rounded-full border px-2 py-0.5 text-xs font-semibold ${STATE_STYLE[state] ?? STATE_STYLE.none}`}
     >
       {STATE_TEXT[state] ?? state}
     </span>
@@ -32,7 +32,7 @@ export function StateChip({ state, testId }: { state: StockState; testId?: strin
 export function DataStatusBadge({ status, compact = false }: { status: DataStatus | null; compact?: boolean }) {
   if (!status) return null;
   return (
-    <div data-testid="data-status" className="flex items-center gap-2 text-[11px]">
+    <div data-testid="data-status" className="flex items-center gap-2 text-xs">
       <StateChip state={status.state} />
       {!compact && (
         <span className="text-ink-muted">

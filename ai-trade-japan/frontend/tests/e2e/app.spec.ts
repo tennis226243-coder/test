@@ -24,7 +24,7 @@ test("起動直後はデータ未取得 → 株価データ更新で取得・判
   await expect(kindResult).toHaveAttribute("data-status", "updated");
   await expect(kindResult).toContainText("開発・画面テストのみ");
   await expect(kindResult).toContainText("取引中のリアルタイム判定：不可");
-  await expect(kindResult).toContainText("対象日 2026/12/08");
+  await expect(kindResult).toContainText("対象日2026/12/08");
   await expect(page.getByTestId("sources")).toContainText("サンプル（合成データ）");
   await toast(page, /28銘柄の株価データを更新しました/);
   await expect(page.getByTestId("data-notice")).toContainText("サンプル");

@@ -239,7 +239,7 @@ export default function SettingsPage() {
                 ))}
               </div>
               {ds.data?.refresh.options.some((o) => !o.allowed) && (
-                <p className="mt-2 text-[11px] text-warn">{ds.data.refresh.options.find((o) => !o.allowed)?.reason}</p>
+                <p className="mt-2 text-xs text-warn">{ds.data.refresh.options.find((o) => !o.allowed)?.reason}</p>
               )}
 
               <label className="mt-4 block text-xs text-ink-muted">

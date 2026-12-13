@@ -39,7 +39,7 @@ export default function ScreeningPage() {
     <div data-testid="page-screening">
       <ModeSwitch />
       <div className="mt-3">
-        <RefreshPanel />
+        <RefreshPanel compact />
       </div>
       <div className="mt-3">
         <DataNotice status={data?.status ?? null} />

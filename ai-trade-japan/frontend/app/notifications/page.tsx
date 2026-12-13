@@ -50,7 +50,7 @@ export default function NotificationsPage() {
                 onClick={() => void readOne(n)}
                 className={`block rounded-2xl border p-3 ${n.read ? "border-navy-700 bg-navy-900/60" : "border-gold/40 bg-navy-800"}`}
               >
-                <p className="flex justify-between gap-2 text-[11px] text-ink-muted">
+                <p className="flex justify-between gap-2 text-xs text-ink-muted">
                   <span>{n.type_name}</span>
                   <span>{dateTime(n.created_at)}</span>
                 </p>

@@ -18,9 +18,9 @@ const RUN_TEXT: Record<RefreshRun["status"], string> = {
 };
 
 const KIND_STATUS: Record<DataKindResult["status"], { text: string; cls: string }> = {
-  updated: { text: "更新済み", cls: "text-buy" },
-  not_updated: { text: "未更新", cls: "text-warn" },
-  failed: { text: "失敗", cls: "text-up" },
+  updated: { text: "更新済み", cls: "text-buy bg-buy/15" },
+  not_updated: { text: "未更新", cls: "text-warn bg-warn/15" },
+  failed: { text: "失敗", cls: "text-up bg-up/15" },
 };
 
 function ymd(d: string | null): string {
@@ -31,28 +31,34 @@ function ymd(d: string | null): string {
 export function DataKindResults({ items }: { items: DataKindResult[] }) {
   if (items.length === 0) return null;
   return (
-    <ul className="mt-1 space-y-1.5" data-testid="data-kinds">
+    <ul className="mt-3 space-y-2" data-testid="data-kinds">
       {items.map((k) => (
         <li
           key={`${k.source}-${k.kind}`}
           data-testid="data-kind-result"
           data-kind={k.kind}
           data-status={k.status}
-          className="rounded-lg border border-navy-600 px-2 py-1.5"
+          className="rounded-xl border border-navy-600 bg-navy-900/40 px-3 py-2.5"
         >
-          <p className="flex flex-wrap items-center gap-2">
-            <span className="font-semibold text-ink">{k.label}</span>
-            <span className="text-ink-faint">{k.source_label}</span>
-            <span className={`ml-auto font-semibold ${KIND_STATUS[k.status].cls}`}>{KIND_STATUS[k.status].text}</span>
-          </p>
-          <p>
-            対象日 {ymd(k.target_date)}・最終取得 {dateTime(k.fetched_at)}
-          </p>
-          <p>用途：{k.usage}</p>
-          <p className={k.realtime_judgement ? "" : "text-warn"}>
+          <div className="flex items-center gap-2">
+            <span className="text-sm font-bold text-ink">{k.label}</span>
+            <span className={`ml-auto rounded-full px-2.5 py-0.5 text-xs font-bold ${KIND_STATUS[k.status].cls}`}>
+              {KIND_STATUS[k.status].text}
+            </span>
+          </div>
+          <dl className="mt-1.5 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-sm">
+            <dt className="text-ink-muted">対象日</dt>
+            <dd className="tabular-nums">{ymd(k.target_date)}</dd>
+            <dt className="text-ink-muted">最終取得</dt>
+            <dd className="tabular-nums">{dateTime(k.fetched_at)}</dd>
+            <dt className="text-ink-muted">用途</dt>
+            <dd>{k.usage}</dd>
+          </dl>
+          <p className={`mt-1 text-sm font-semibold ${k.realtime_judgement ? "text-buy" : "text-warn"}`}>
             取引中のリアルタイム判定：{k.realtime_judgement ? "可" : "不可"}
           </p>
-          {k.status !== "updated" && <p className={KIND_STATUS[k.status].cls}>{k.message}</p>}
+          {k.status !== "updated" && <p className={`mt-1 text-sm ${KIND_STATUS[k.status].cls.split(" ")[0]}`}>{k.message}</p>}
+          <p className="mt-0.5 text-xs text-ink-faint">{k.source_label}</p>
         </li>
       ))}
     </ul>
@@ -64,7 +70,7 @@ export function DataKindResults({ items }: { items: DataKindResult[] }) {
  * 押すとサーバーが全提供元から取得→検査→保存→指標の再計算→AI銘柄選定のやり直しを行う。
  * 現在値を取得するボタンではない。どの提供元のどの種類のデータを、どの対象日まで取得できたかを分けて表示する。
  */
-export function RefreshPanel() {
+export function RefreshPanel({ compact = false }: { compact?: boolean }) {
   const { toast, bump, refreshStatus, version } = useApp();
   const [info, setInfo] = useState<DataStatusResponse | null>(null);
   const [run, setRun] = useState<RefreshRun | null>(null);
@@ -175,11 +181,11 @@ export function RefreshPanel() {
   const kind = (info?.sources[0]?.kind ?? null) as StockState | null;
   const counts = info?.stocks ?? {};
   return (
-    <Card testId="refresh-panel" className="text-xs">
+    <Card testId="refresh-panel" className="text-sm">
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-[11px] text-ink-muted">最終更新</p>
-          <p className="font-semibold tabular-nums" data-testid="refresh-finished">
+          <p className="text-xs text-ink-muted">最終更新</p>
+          <p className="text-base font-bold tabular-nums" data-testid="refresh-finished">
             {run?.finished_at ? dateTime(run.finished_at) : busy ? "更新中…" : "未更新"}
             {run && run.status !== "running" && (
               <span
@@ -204,64 +210,70 @@ export function RefreshPanel() {
       )}
 
       {info && (
-        <div className="mt-3 space-y-1 text-ink-muted">
-          <p className="flex flex-wrap items-center gap-2">
-            <span>データの種類</span>
-            {kind && <StateChip state={kind} testId="data-kind" />}
-            {info.status.as_of && <span>データ時刻 {dateTime(info.status.as_of)}</span>}
-          </p>
-          <p data-testid="sources">
-            提供元：
-            {info.sources.map((x, i) => (
-              <span key={x.name}>
-                {i > 0 && "、"}
-                {x.label}（{STATE_TEXT[x.kind as StockState] ?? x.kind}）
-              </span>
-            ))}
-          </p>
-          {Object.keys(counts).length > 0 && (
-            <p data-testid="stock-counts">
-              {Object.entries(counts)
-                .map(([k, v]) => `${STATE_TEXT[k as StockState] ?? k} ${v}`)
-                .join("・")}
-              銘柄
-            </p>
-          )}
-        </div>
+        <p className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+          {kind && <StateChip state={kind} testId="data-kind" />}
+          {info.status.as_of && <span className="text-ink-muted">{dateTime(info.status.as_of)} 時点</span>}
+        </p>
       )}
 
-      {s && run?.status !== "running" && (
-        <div className="mt-2 border-t border-navy-600 pt-2 text-ink-muted" data-testid="refresh-summary">
-          <p>
-            {run?.message}（成功 <span data-testid="ok-count">{s.stocks.ok}</span>・失敗 {s.stocks.failed}・不整合{" "}
-            {s.stocks.invalid}・不足 {s.stocks.insufficient}、{(s.duration_ms / 1000).toFixed(1)}秒）
-          </p>
-          {s.data_kinds && <DataKindResults items={s.data_kinds} />}
-          {s.sources.map((x) => (
-            <p key={x.name}>
-              {x.label}：成功 {x.ok}・失敗 {x.failed}・不整合 {x.invalid}
-              {x.aborted && <span className="text-up">（中断：{x.aborted}）</span>}
-              {x.errors.length > 0 && <span className="text-up">　{x.errors.map((e) => `${e.message}（${e.count}件）`).join("／")}</span>}
-            </p>
-          ))}
-          {s.screening && (
+      {!compact && s?.data_kinds && run?.status !== "running" && <DataKindResults items={s.data_kinds} />}
+
+      {!compact && s && run?.status !== "running" && (
+        <details className="mt-3 rounded-xl bg-navy-900/60 px-3 py-2 text-ink-muted" data-testid="refresh-summary">
+          <summary className="min-h-[36px] cursor-pointer py-1.5 font-semibold text-ink">
+            更新結果の詳細（成功 <span data-testid="ok-count">{s.stocks.ok}</span>銘柄
+            {s.stocks.failed + s.stocks.invalid + s.stocks.insufficient > 0 && (
+              <span className="text-up">・問題 {s.stocks.failed + s.stocks.invalid + s.stocks.insufficient}銘柄</span>
+            )}
+            ）
+          </summary>
+          <div className="mt-2 space-y-2">
             <p>
-              AI銘柄選定をやり直しました：{s.screening.scanned}銘柄を判定、候補 {s.screening.candidates}件
+              {run?.message}（成功 {s.stocks.ok}・失敗 {s.stocks.failed}・不整合 {s.stocks.invalid}・不足{" "}
+              {s.stocks.insufficient}、{(s.duration_ms / 1000).toFixed(1)}秒）
             </p>
-          )}
-          {s.screening_error && <p className="text-up">{s.screening_error}</p>}
-          {s.warnings.length > 0 && (
-            <details className="mt-1">
-              <summary className="cursor-pointer text-warn">注意 {s.warnings.length}件</summary>
-              <ul className="mt-1 space-y-0.5">
+            {info && (
+              <p data-testid="sources">
+                提供元：
+                {info.sources.map((x, i) => (
+                  <span key={x.name}>
+                    {i > 0 && "、"}
+                    {x.label}（{STATE_TEXT[x.kind as StockState] ?? x.kind}）
+                  </span>
+                ))}
+              </p>
+            )}
+            {Object.keys(counts).length > 0 && (
+              <p data-testid="stock-counts">
+                {Object.entries(counts)
+                  .map(([k, v]) => `${STATE_TEXT[k as StockState] ?? k} ${v}`)
+                  .join("・")}
+                銘柄
+              </p>
+            )}
+            {s.sources.map((x) => (
+              <p key={x.name}>
+                {x.label}：成功 {x.ok}・失敗 {x.failed}・不整合 {x.invalid}
+                {x.aborted && <span className="text-up">（中断：{x.aborted}）</span>}
+                {x.errors.length > 0 && <span className="text-up">　{x.errors.map((e) => `${e.message}（${e.count}件）`).join("／")}</span>}
+              </p>
+            ))}
+            {s.screening && (
+              <p>
+                AI銘柄選定をやり直しました：{s.screening.scanned}銘柄を判定、候補 {s.screening.candidates}件
+              </p>
+            )}
+            {s.warnings.length > 0 && (
+              <ul className="space-y-0.5 text-warn">
                 {s.warnings.map((w, i) => (
                   <li key={i}>・{w}</li>
                 ))}
               </ul>
-            </details>
-          )}
-        </div>
+            )}
+          </div>
+        </details>
       )}
+      {s?.screening_error && run?.status !== "running" && <p className="mt-2 text-up">{s.screening_error}</p>}
     </Card>
   );
 }

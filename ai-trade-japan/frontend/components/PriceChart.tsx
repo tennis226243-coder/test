@@ -130,7 +130,7 @@ export function PriceChart({ code, plan, initialTf = "5m" }: { code: string; pla
           この時間足のデータはありません（データ提供元が提供していない時間足は作り出しません）
         </p>
       )}
-      <div className="mt-1 flex flex-wrap gap-3 text-[10px] text-ink-muted">
+      <div className="mt-1 flex flex-wrap gap-3 text-xs text-ink-muted">
         {LINES.map((l) => (
           <span key={l.key} className="flex items-center gap-1">
             <span className="inline-block h-0.5 w-3" style={{ background: l.color }} />

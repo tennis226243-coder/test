@@ -54,11 +54,11 @@ export function StockFetchResultCard({ r, showLink = true }: { r: StockFetchResu
               {num(r.quote.change)}（{pct(r.quote.change_pct)}）
             </span>
           </p>
-          <p className="text-[11px] text-ink-muted" data-testid="fetch-as-of">
+          <p className="text-xs text-ink-muted" data-testid="fetch-as-of">
             {r.quote.basis}・{dateTime(r.quote.as_of)} 時点（前日終値 {num(r.quote.prev_close)}）
           </p>
           {r.data.state !== "realtime" && (
-            <p className="mt-1 text-[11px] text-warn">
+            <p className="mt-1 text-xs text-warn">
               {r.data.state === "sample"
                 ? "サンプル（合成）データです。実際の株価ではありません。"
                 : "リアルタイムの株価ではありません。現在の価格とは異なる可能性があります。"}
@@ -70,7 +70,7 @@ export function StockFetchResultCard({ r, showLink = true }: { r: StockFetchResu
           {r.note ?? "株価を取得できませんでした"}
         </p>
       )}
-      <div className="mt-2 space-y-0.5 text-[11px] text-ink-muted">
+      <div className="mt-2 space-y-0.5 text-xs text-ink-muted">
         <p>
           取得時刻 {r.data.fetched_at ? dateTime(r.data.fetched_at) : "—"}・提供元 {r.data.source_label || "—"}
         </p>
