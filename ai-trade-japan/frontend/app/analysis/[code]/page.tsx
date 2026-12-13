@@ -6,6 +6,7 @@ import { useApp } from "@/components/AppContext";
 import { ScoreBadge } from "@/components/CandidateCard";
 import { DataNotice } from "@/components/DataStatusBadge";
 import { BackIcon } from "@/components/Icons";
+import { ForecastChart } from "@/components/ForecastChart";
 import { PriceChart } from "@/components/PriceChart";
 import { DailySummaryCard, StockLinks, StockQualityCard } from "@/components/StockDataInfo";
 import { StockFetchButton } from "@/components/StockFetch";
@@ -165,6 +166,10 @@ export default function AnalysisDetailPage() {
 
               <Section title="チャート">
                 <PriceChart code={data.code} plan={data.label === "様子見" ? null : data.best.plan} />
+              </Section>
+
+              <Section title="株価の予想レンジ" testId="forecast-section">
+                <ForecastChart code={data.code} />
               </Section>
 
               <Section title="売買計画" testId="plan">

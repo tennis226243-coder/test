@@ -175,6 +175,18 @@ test("バックテストの実行と結果表示", async ({ page }) => {
   await expect(page.getByText("実データでの実行はまだありません")).toBeVisible();
 });
 
+test("株価の予想レンジ（統計的な目安・過去の検証つき）", async ({ page }) => {
+  await page.goto("/analysis/7203");
+  const fc = page.getByTestId("forecast");
+  await expect(page.getByTestId("forecast-chart")).toBeVisible();
+  await expect(page.getByTestId("forecast-summary")).toContainText("68%");
+  await expect(page.getByTestId("forecast-calibration")).toContainText("サンプルデータでの結果");
+  await expect(fc).toContainText("保証するものではありません");
+  await page.getByTestId("forecast-h-12").click();
+  await expect(page.getByTestId("forecast-h-12")).toHaveAttribute("aria-checked", "true");
+  await expect(page.getByTestId("forecast-table")).toBeVisible();
+});
+
 test("銘柄のデータ品質と外部リンク（自動取得しない）", async ({ page }) => {
   await page.goto("/analysis/7203");
   await expect(page.getByTestId("stock-quality")).toContainText("サンプル");

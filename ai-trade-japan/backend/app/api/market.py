@@ -14,6 +14,7 @@ from app.api.deps import get_ctx, get_db, require_token
 from app.core import indicators as ind
 from app.core.daily import daily_summary
 from app.core.features import load_features
+from app.core.forecast import forecast as make_forecast
 from app.core.screening import analyze, summary
 from app.core.settings_model import Mode
 from app.core.timeframes import TIMEFRAMES, resample
@@ -214,6 +215,57 @@ def bars(code: str, tf: Literal["1m", "3m", "5m", "15m", "30m", "1d"] = "5m", ct
         "oscillators": {"rsi": _series(t, ind.rsi(a["c"])), "macd": _series(t, line),
                         "signal": _series(t, sig), "hist": _series(t, hist)},
     }
+
+
+FORECAST_DISCLAIMER = ("直近の値動きの大きさから計算した統計的な目安で、将来の株価を保証するものではありません。"
+                       "急なニュースや大口の注文などは反映できません。売買はご自身の判断で行ってください。")
+FORECAST_STATES = ("realtime", "delayed", "sample")  # 予想を出してよいデータ状態（当日の分足が新しいもの）
+
+
+@router.get("/stocks/{code}/forecast")
+def stock_forecast(code: str, steps: int = Query(6, ge=1, le=12), ctx: AppContext = Depends(get_ctx)):
+    """株価の予想レンジ（5分足 steps 本先まで）。データが新しくないとき・取引時間外は出さない。"""
+    info = ctx.provider.stock(code)
+    if info is None:
+        raise HTTPException(404, "銘柄が見つかりません")
+    now = ctx.now()
+    q = ctx.quality(code, now)
+    base = {"code": code, "name": info.name, "tf": "5m", "steps": steps, "data": q.to_dict(),
+            "disclaimer": FORECAST_DISCLAIMER, "method": "ボラティリティ（5分足の値動きの標準偏差）による予想レンジ"}
+    if q.state not in FORECAST_STATES:
+        reason = {
+            "eod_minute": "日次更新の分足データ（リアルタイムではない）のため、予想しません",
+            "daily": "日足のみのデータのため、当日の予想はしません",
+            "stale": "データが古いため予想しません。株価データを更新してください",
+        }.get(q.state, f"データの状態（{q.message}）のため予想しません")
+        return {**base, "available": False, "reason": reason}
+    phase = market_phase(now)
+    if phase not in ("open", "lunch"):
+        return {**base, "available": False, "reason": "取引時間外のため予想しません（次の取引日の値動きは予想しません）"}
+    session = latest_session_date(now)
+    ds = [session]
+    for _ in range(4):
+        ds.insert(0, previous_trading_day(ds[0]))
+    try:
+        raw: list[Bar] = []
+        for d in ds:
+            try:
+                raw += ctx.provider.intraday(code, d, now)
+            except ProviderError:
+                if d == session:
+                    raise
+    except ProviderError as e:
+        return {**base, "available": False, "reason": f"分足を取得できません（{e}）"}
+    bars = [b for b in resample(raw, 5, drop_incomplete=True, now=now)]
+    f = make_forecast(bars, steps)
+    today = [b for b in bars if b.t.astimezone(JST).date() == session]
+    if f is None or not today:
+        return {**base, "available": False, "reason": "予想に必要な5分足が足りません（寄り付き直後・欠けが多いなど）"}
+    if not f.points:
+        return {**base, "available": False, "reason": "大引けが近いため予想しません"}
+    history = [{"time": b.t.isoformat(), "close": b.c, "high": b.h, "low": b.l} for b in today[-36:]]
+    return {**base, "available": True, "sample": q.state == "sample", "reference_only": q.state == "delayed",
+            "history": history, **f.to_dict()}
 
 
 @router.get("/screening")

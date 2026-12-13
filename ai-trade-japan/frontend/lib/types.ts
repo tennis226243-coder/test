@@ -612,3 +612,44 @@ export interface StockFetchResult {
   sources_tried: { source: string; label: string; status: string; error: string | null }[];
   note: string | null;
 }
+
+/** 株価の予想レンジ（統計的な目安。保証ではない） */
+export interface ForecastPoint {
+  time: string;
+  center: number;
+  lo68: number;
+  hi68: number;
+  lo95: number;
+  hi95: number;
+}
+
+export interface ForecastResponse {
+  code: string;
+  name: string;
+  tf: "5m";
+  steps: number;
+  data: StockQuality;
+  disclaimer: string;
+  method: string;
+  available: boolean;
+  reason?: string;
+  sample?: boolean;
+  reference_only?: boolean;
+  history?: { time: string; close: number; high: number; low: number }[];
+  base_time?: string;
+  base_price?: number;
+  sigma_pct?: number;
+  drift_pct?: number;
+  points?: ForecastPoint[];
+  calibration?: {
+    samples: number;
+    within68_pct: number | null;
+    within95_pct: number | null;
+    direction_samples: number;
+    direction_hit_pct: number | null;
+  };
+  returns_used?: number;
+  notes?: string[];
+  z68?: number;
+  z95?: number;
+}
