@@ -11,7 +11,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from app.api import data, free_data, jobs, market, research, user, ws
+from app.api import data, external, free_data, jobs, market, research, user, ws
 from app.config import Config, load_config
 from app.data.providers.base import ProviderError
 from app.data.providers.registry import make_sources
@@ -81,7 +81,7 @@ def create_app(ctx: AppContext | None = None, cfg: Config | None = None) -> Fast
             resp.headers.setdefault("Cache-Control", "no-store")
         return resp
 
-    for r in (market.router, user.router, jobs.router, data.router, research.router, free_data.router):
+    for r in (market.router, user.router, jobs.router, data.router, research.router, free_data.router, external.router):
         app.include_router(r, prefix="/api")
     app.include_router(ws.router)
     return app

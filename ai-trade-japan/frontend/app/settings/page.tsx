@@ -174,6 +174,9 @@ export default function SettingsPage() {
         <Link href="/free-data" data-testid="link-free-data" className="col-span-2 grid min-h-[56px] place-items-center rounded-2xl border border-white/[0.08] bg-white/[0.04] text-sm font-bold">
           無料データの取得（キーの登録）
         </Link>
+        <Link href="/import" data-testid="link-import" className="col-span-2 grid min-h-[56px] place-items-center rounded-2xl border border-white/[0.08] bg-white/[0.04] text-sm font-bold">
+          API を使わない株価の取得（CSV・RSS 中継）
+        </Link>
       </div>
 
       {health.data && (

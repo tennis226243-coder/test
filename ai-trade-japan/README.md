@@ -56,7 +56,7 @@ npm run build && npm run e2e     # e2e (Playwright; starts the backend with a de
 | Name | Description | Default |
 |---|---|---|
 | `DATABASE_URL` | `sqlite:///./data/app.db` or `postgresql+psycopg://...` (Supabase) | SQLite |
-| `DATA_SOURCES` | Data providers in priority order (comma-separated): `sample` or `jquants` (`public` = links only). Sample data cannot be mixed with real providers | `sample` |
+| `DATA_SOURCES` | Data providers in priority order (comma-separated): `sample`, `jquants`, `rss` (MARKETSPEED II RSS relayed from your PC), `csv` (CSV files you import in the app) (`public` = links only). Sample data cannot be mixed with real providers | `sample` |
 | `JQUANTS_API_KEY` | J-Quants API V2 key (`x-api-key`; backend only, never logged) | none |
 | `JQUANTS_PLAN` / `JQUANTS_MINUTE_ADDON` | `free` / `light` / `standard` / `premium` and whether the minute-bar add-on is contracted (`1`/`true` or `0`/`false`) | `free` / `false` |
 | `UNIVERSE_CODES` | Stock codes fetched on each refresh (comma-separated) | 27 large-cap codes |
@@ -89,7 +89,7 @@ Generate VAPID keys with, for example, `npx web-push generate-vapid-keys`.
    daily analysis only and produces no day-trade candidates. Data is "not updated" until the new target date has actually been fetched,
    even after 16:30. See `docs/DATA_SOURCES.md` (section 6).
 3. **Claude API**: issue an API key in the Anthropic Console and set `ANTHROPIC_API_KEY` (usage is billed).
-4. **Supabase**: create a project, apply `supabase/migrations/0001_init.sql`, `0002_market_data.sql`, `0003_target_dates_turnover.sql` and `0004_research.sql` in order, and set `DATABASE_URL`.
+4. **Supabase**: create a project, apply `supabase/migrations/0001_init.sql`, `0002_market_data.sql`, `0003_target_dates_turnover.sql`, `0004_research.sql` and `0005_external_bars.sql` in order, and set `DATABASE_URL`.
    The app is single-user (one passphrase); per-user separation would need a schema and auth change and is a human decision.
    RLS is enabled with no policies (the backend connects directly as the service role).
 5. **Web Push**: generate VAPID keys and set them. On iPhone, notifications work only after you add the app to the home screen.
@@ -101,6 +101,15 @@ Generate VAPID keys with, for example, `npx web-push generate-vapid-keys`.
    point-in-time readers are ready (`0004_research.sql`). Results on sample data are not real performance.
    A research result is used by the "AI総合予測" panel only after you approve it on the research page.
    See `docs/RESEARCH_PLAN.md` and `docs/RESEARCH_RESULTS.md`.
+
+## Stock prices without an API
+
+Settings → 「API を使わない株価の取得」 (`/import`):
+
+- **CSV import (`csv`)**: import daily or 1-minute bars exported from your broker. Rows that are out of session, in the future, unfinished, duplicated or inconsistent are not saved, and the reason is shown. Imported data is treated as end-of-day data (never shown as real-time). For 1-minute files you must say whether the time is the bar's start or end.
+- **MARKETSPEED II RSS relay (`rss`)**: `bridge/rss_bridge.py` runs on your Windows PC next to Excel (MARKETSPEED II RSS), reads the sheets every few seconds and posts the values to `/api/bridge/push`. The bar currently forming is not used; if the relay stops, data becomes stale and no new candidates are produced. Without `APP_ACCESS_TOKEN` the server accepts pushes only from the same machine. **Not tested on Windows/Excel in this environment** (only the parsing logic and the server side are tested). Check the RSS terms of use yourself (personal use, no redistribution).
+- Websites are never scraped.
+- Supabase: apply `supabase/migrations/0005_external_bars.sql`.
 
 ## Security
 

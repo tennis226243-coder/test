@@ -241,6 +241,29 @@ test("無料データ：キーを貼り付けて保存（値は画面に戻ら�
   await expect(page.getByTestId("free-key-state-FRED_API_KEY")).toHaveText("未設定");
 });
 
+test("CSV の取り込みと RSS 中継の案内", async ({ page }) => {
+  await page.goto("/settings");
+  await page.getByTestId("link-import").click();
+  await expect(page.getByTestId("page-import")).toBeVisible();
+  await expect(page.getByTestId("csv-disabled")).toBeVisible(); // e2e のサーバーはサンプルのみ
+  await expect(page.getByTestId("bridge-state")).toHaveText("未設定");
+  const csv = "日付,始値,高値,安値,終値,出来高\n2026/12/03,2800,2820,2790,2810,1000\n2026/12/04,2810,2830,2800,2820,1100\n2026/12/06,1,1,1,1,1\n";
+  await page.getByTestId("csv-file").setInputFiles({ name: "t.csv", mimeType: "text/csv", buffer: Buffer.from(csv) });
+  await page.getByTestId("csv-code").fill("7203");
+  await page.getByTestId("csv-submit").click();
+  await expect(page.getByTestId("csv-result")).toContainText("1銘柄・2行を取り込みました");
+  await expect(page.getByTestId("csv-result")).toContainText("取引日ではない日付");
+  await expect(page.getByTestId("csv-list")).toContainText("トヨタ自動車（7203）");
+  await expect(page.getByTestId("csv-list")).toContainText("日足 2本");
+  await page.getByTestId("csv-tf-1m").click();
+  await page.getByTestId("csv-submit").click();
+  await expect(page.getByText("1分足の時刻が足の「開始」か「終了」かを選んでください")).toBeVisible();
+  await page.getByTestId("csv-list").getByText("削除").click();
+  await expect(page.getByTestId("csv-list")).toContainText("まだ取り込んでいません");
+  const r = await page.request.get("/api/bridge/files/rss_bridge.py");
+  expect(r.ok()).toBeTruthy();
+});
+
 test("銘柄のデータ品質と外部リンク（自動取得しない）", async ({ page }) => {
   await page.goto("/analysis/7203");
   await expect(page.getByTestId("stock-quality")).toContainText("サンプル");

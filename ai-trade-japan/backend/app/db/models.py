@@ -289,3 +289,52 @@ class ResearchRun(Base):
     approval: Mapped[str] = mapped_column(String(10), default="pending")
     decided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     error: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+# ---- API を使わずに得た株価（CSV の手動取り込み・利用者の PC からの中継）。提供元ごとに分けて保存する ----
+class ExternalBar(Base):
+    """取り込み・中継で受け取った足。source は csv（手動取り込み）/ rss（MARKETSPEED II RSS の中継）。"""
+    __tablename__ = "external_bars"
+    __table_args__ = (UniqueConstraint("source", "code", "tf", "t", name="uq_external_bar"),)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    source: Mapped[str] = mapped_column(String(10))
+    code: Mapped[str] = mapped_column(String(10))
+    tf: Mapped[str] = mapped_column(String(4))  # 1m / 1d
+    t: Mapped[datetime] = mapped_column(DateTime(timezone=True))  # 足の開始時刻
+    o: Mapped[float] = mapped_column(Float)
+    h: Mapped[float] = mapped_column(Float)
+    l: Mapped[float] = mapped_column(Float)
+    c: Mapped[float] = mapped_column(Float)
+    v: Mapped[float] = mapped_column(Float)
+    va: Mapped[float | None] = mapped_column(Float, nullable=True)
+    received_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))  # 受け取った日時（データの時刻とは別）
+
+
+class ExternalQuote(Base):
+    """中継で受け取った現在値・気配（銘柄ごとに最新の1行）。"""
+    __tablename__ = "external_quotes"
+    __table_args__ = (UniqueConstraint("source", "code", name="uq_external_quote"),)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    source: Mapped[str] = mapped_column(String(10))
+    code: Mapped[str] = mapped_column(String(10))
+    price: Mapped[float] = mapped_column(Float)
+    prev_close: Mapped[float | None] = mapped_column(Float, nullable=True)
+    bid: Mapped[float | None] = mapped_column(Float, nullable=True)
+    ask: Mapped[float | None] = mapped_column(Float, nullable=True)
+    as_of: Mapped[datetime] = mapped_column(DateTime(timezone=True))  # 値の時刻（Excel に表示された時刻）
+    received_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class ExternalStock(Base):
+    """取り込み・中継した銘柄の情報（利用者の入力。市場区分などは未確認なら「不明」）。"""
+    __tablename__ = "external_stocks"
+    __table_args__ = (UniqueConstraint("source", "code", name="uq_external_stock"),)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    source: Mapped[str] = mapped_column(String(10))
+    code: Mapped[str] = mapped_column(String(10))
+    name: Mapped[str] = mapped_column(String(100), default="")
+    market: Mapped[str] = mapped_column(String(10), default="不明")
+    topix100: Mapped[bool] = mapped_column(Boolean, default=False)
+    shortable: Mapped[bool] = mapped_column(Boolean, default=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    filename: Mapped[str] = mapped_column(String(200), default="")

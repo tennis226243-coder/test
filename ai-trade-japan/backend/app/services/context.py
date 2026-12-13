@@ -25,6 +25,9 @@ class AppContext:
         self.cfg = cfg
         self.db = db
         self.sources: list[MarketDataProvider] = sources if isinstance(sources, list) else [sources]
+        for s in self.sources:  # DB から読む提供元（CSV の取り込み・RSS の中継）に DB を渡す
+            if hasattr(s, "attach"):
+                s.attach(db)
         self.store = MarketStore()
         self.provider = StoreProvider(self.store)  # 画面・判定は取得済みデータだけを読む
         self.explainer = explainer or Explainer(cfg.anthropic_api_key, cfg.llm_model, cfg.llm_enabled,

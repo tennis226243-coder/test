@@ -3,7 +3,7 @@ from __future__ import annotations
 from app.config import Config
 from app.data.providers.base import MarketDataProvider, ProviderError
 
-KNOWN = ("sample", "jquants", "public", "realtime")
+KNOWN = ("sample", "jquants", "public", "realtime", "csv", "rss")
 
 
 def make_source(name: str, cfg: Config) -> MarketDataProvider:
@@ -17,6 +17,12 @@ def make_source(name: str, cfg: Config) -> MarketDataProvider:
     if name == "public":
         from app.data.providers.public import PublicDataProvider
         return PublicDataProvider()
+    if name == "csv":
+        from app.data.providers.external import CsvProvider
+        return CsvProvider()
+    if name == "rss":
+        from app.data.providers.external import RssProvider
+        return RssProvider()
     if name == "realtime":
         raise ProviderError("リアルタイムの株価 API は未契約・未実装です（docs/DATA_SOURCES.md を参照）")
     raise ProviderError(f"未対応のデータ提供元です: {name}（{', '.join(KNOWN)}）")
