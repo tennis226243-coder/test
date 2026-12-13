@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 export function Card({ children, className = "", testId }: { children: ReactNode; className?: string; testId?: string }) {
   return (
-    <div data-testid={testId} className={`rounded-2xl border border-navy-600/70 bg-navy-800/80 p-4 shadow-lg shadow-black/30 ${className}`}>
+    <div data-testid={testId} className={`glass rounded-3xl p-4 ${className}`}>
       {children}
     </div>
   );
@@ -13,7 +13,10 @@ export function Section({ title, action, children, testId }: { title: string; ac
   return (
     <section className="mt-6" data-testid={testId}>
       <div className="mb-2 flex items-center justify-between">
-        <h2 className="text-base font-bold text-ink">{title}</h2>
+        <h2 className="flex items-center gap-2 text-base font-bold tracking-wide text-ink">
+          <span aria-hidden="true" className="h-4 w-1 rounded-full bg-gradient-to-b from-[#f6e3a8] to-[#a7803a]" />
+          {title}
+        </h2>
         {action}
       </div>
       {children}
@@ -35,7 +38,7 @@ export function ErrorBox({ message, onRetry }: { message: string; onRetry?: () =
     <div role="alert" data-testid="error" className="rounded-xl border border-up/40 bg-up/10 p-3 text-sm text-ink">
       <p>{message}</p>
       {onRetry && (
-        <button type="button" onClick={onRetry} className="mt-2 min-h-[44px] rounded-lg bg-navy-600 px-4 text-sm font-semibold">
+        <button type="button" onClick={onRetry} className="mt-2 min-h-[44px] rounded-lg bg-white/10 px-4 text-sm font-semibold">
           再読み込み
         </button>
       )}
@@ -44,7 +47,7 @@ export function ErrorBox({ message, onRetry }: { message: string; onRetry?: () =
 }
 
 export function Empty({ children }: { children: ReactNode }) {
-  return <p className="rounded-xl border border-dashed border-navy-500 p-4 text-center text-sm text-ink-muted">{children}</p>;
+  return <p className="rounded-3xl border border-dashed border-white/10 bg-white/[0.02] p-5 text-center text-sm text-ink-muted">{children}</p>;
 }
 
 export function Button({
@@ -65,8 +68,8 @@ export function Button({
   className?: string;
 }) {
   const styles = {
-    primary: "bg-gold text-abyss",
-    ghost: "bg-navy-600 text-ink",
+    primary: "btn-gold",
+    ghost: "glass text-ink",
     danger: "bg-up/90 text-white",
     buy: "bg-buy text-abyss",
     sell: "bg-sell text-abyss",
@@ -77,7 +80,7 @@ export function Button({
       onClick={onClick}
       disabled={disabled}
       data-testid={testId}
-      className={`min-h-[48px] rounded-xl px-4 text-sm font-bold transition active:scale-[0.98] disabled:opacity-40 ${styles} ${className}`}
+      className={`min-h-[48px] rounded-2xl px-5 text-sm font-bold tracking-wide transition active:scale-[0.98] disabled:opacity-40 ${styles} ${className}`}
     >
       {children}
     </button>

@@ -8,7 +8,7 @@ export default {
         abyss: "#05070d",
         navy: { 900: "#080d1a", 800: "#0c1426", 700: "#111c33", 600: "#1a2846", 500: "#24365c" },
         ink: { DEFAULT: "#eef2f9", muted: "#b6c2d8", faint: "#8d9ab3" },
-        gold: "#d6b25e",
+        gold: "#d9b45f",
         up: "#ff4d5e",
         down: "#3d8bff",
         buy: "#22c55e",
@@ -22,7 +22,7 @@ export default {
         base: ["16px", { lineHeight: "1.65" }],
       },
       fontFamily: {
-        sans: ["-apple-system", "BlinkMacSystemFont", "Hiragino Sans", "Noto Sans JP", "sans-serif"],
+        sans: ["var(--font-inter)", "-apple-system", "BlinkMacSystemFont", "Hiragino Sans", "Noto Sans JP", "sans-serif"],
       },
     },
   },

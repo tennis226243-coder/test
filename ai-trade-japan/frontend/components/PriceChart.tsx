@@ -107,14 +107,14 @@ export function PriceChart({ code, plan, initialTf = "5m" }: { code: string; pla
             aria-selected={tf === t.tf}
             data-testid={`tf-${t.tf}`}
             onClick={() => setTf(t.tf)}
-            className={`min-h-[40px] min-w-[52px] rounded-lg px-2 text-xs font-bold ${tf === t.tf ? "bg-gold text-abyss" : "bg-navy-700 text-ink-muted"}`}
+            className={`min-h-[40px] min-w-[52px] rounded-lg px-2 text-xs font-bold ${tf === t.tf ? "bg-gold text-abyss" : "bg-white/[0.06] text-ink-muted"}`}
           >
             {t.label}
           </button>
         ))}
       </div>
       {error && <ErrorBox message={error} onRetry={reload} />}
-      <div ref={box} className="h-[300px] w-full overflow-hidden rounded-xl border border-navy-600" data-bars={data?.bars.length ?? 0} />
+      <div ref={box} className="h-[300px] w-full overflow-hidden rounded-xl border border-white/[0.08]" data-bars={data?.bars.length ?? 0} />
       {data && data.data?.kind === "eod_minute" && data.target_date && tf !== "1d" && (
         <p data-testid="chart-target" className="mt-2 text-xs text-warn">
           日次更新の分足（対象日 {data.target_date.replaceAll("-", "/")}）です。リアルタイムではなく、現在の価格ではありません。

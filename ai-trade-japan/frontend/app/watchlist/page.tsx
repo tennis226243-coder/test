@@ -66,7 +66,7 @@ export default function WatchlistPage() {
           placeholder="銘柄名またはコードで検索"
           aria-label="銘柄検索"
           data-testid="watch-search"
-          className="min-h-[48px] flex-1 rounded-xl border border-navy-500 bg-navy-900 px-3"
+          className="min-h-[48px] flex-1 rounded-2xl border border-white/10 bg-black/30 px-3"
         />
         <Button type="submit" disabled={searching || !q.trim()} testId="watch-search-go">
           検索
@@ -76,7 +76,7 @@ export default function WatchlistPage() {
         <Card className="mt-2 p-2">
           <ul>
             {hits.map((h) => (
-              <li key={h.code} className="flex items-center justify-between gap-2 border-b border-navy-600 py-2 last:border-0">
+              <li key={h.code} className="flex items-center justify-between gap-2 border-b border-white/[0.08] py-2 last:border-0">
                 <span className="min-w-0 truncate text-sm">
                   {h.name} <span className="text-xs text-ink-muted">{h.code}・{h.market}</span>
                 </span>
@@ -95,7 +95,7 @@ export default function WatchlistPage() {
         {data && data.length > 0 && (
           <ul className="space-y-2" data-testid="watch-list">
             {data.map((w) => (
-              <li key={w.code} data-testid="watch-item" data-code={w.code} className="flex items-center gap-2 rounded-2xl border border-navy-600/70 bg-navy-800/80 p-3">
+              <li key={w.code} data-testid="watch-item" data-code={w.code} className="flex items-center gap-2 rounded-2xl border border-white/[0.07] bg-white/[0.03] p-3">
                 <Link href={`/analysis/${w.code}`} className="min-w-0 flex-1">
                   <p className="truncate font-bold">
                     {w.name} <span className="text-xs font-normal text-ink-muted">{w.code}</span>
@@ -119,7 +119,7 @@ export default function WatchlistPage() {
                   )}
                   {w.error && <p className="text-xs text-up">{w.error}</p>}
                 </Link>
-                <button type="button" onClick={() => remove(w)} data-testid="watch-remove" className="min-h-[44px] shrink-0 rounded-lg px-3 text-xs text-ink-muted active:bg-navy-700">
+                <button type="button" onClick={() => remove(w)} data-testid="watch-remove" className="min-h-[44px] shrink-0 rounded-lg px-3 text-xs text-ink-muted active:bg-white/[0.06]">
                   外す
                 </button>
               </li>

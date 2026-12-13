@@ -32,12 +32,12 @@ export default function HomePage() {
           <div className="grid grid-cols-2 gap-3" data-testid="indices">
             {ov.data.indices.map((i) => (
               <Card key={i.code} className="p-3">
-                <p className="text-xs text-ink-muted">{i.name}</p>
+                <p className="text-xs font-semibold tracking-wide text-ink-muted">{i.name}</p>
                 {i.price === null ? (
                   <p className="mt-1 text-xs text-warn">{i.error}</p>
                 ) : (
                   <>
-                    <p className="text-lg font-bold tabular-nums">{num(i.price, 2)}</p>
+                    <p className="mt-0.5 text-xl font-bold tracking-tight tabular-nums">{num(i.price, 2)}</p>
                     <p className={`text-xs tabular-nums ${changeColor(i.change)}`}>
                       {i.change !== null && i.change > 0 ? "+" : ""}
                       {num(i.change, 2)}（{pct(i.change_pct)}）

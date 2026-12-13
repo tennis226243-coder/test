@@ -59,7 +59,7 @@ export function TradeForm({ code, shortable, defaults, onDone }: { code: string;
     }
   }
 
-  const field = "min-h-[48px] w-full rounded-xl border border-navy-500 bg-navy-900 px-3 tabular-nums";
+  const field = "min-h-[48px] w-full rounded-2xl border border-white/10 bg-black/30 px-3 tabular-nums";
   return (
     <Card testId="trade-form">
       <p className="mb-3 text-xs text-ink-muted">証券会社で約定した内容を入力してください。</p>
@@ -72,7 +72,7 @@ export function TradeForm({ code, shortable, defaults, onDone }: { code: string;
             onClick={() => setDirection(d)}
             data-testid={`trade-dir-${d}`}
             className={`min-h-[48px] rounded-xl text-sm font-bold disabled:opacity-30 ${
-              direction === d ? (d === "buy" ? "bg-buy text-abyss" : "bg-sell text-abyss") : "bg-navy-700 text-ink-muted"
+              direction === d ? (d === "buy" ? "bg-buy text-abyss" : "bg-sell text-abyss") : "bg-white/[0.06] text-ink-muted"
             }`}
           >
             {d === "buy" ? "買い" : shortable ? "売り（空売り）" : "売り（貸借不可）"}

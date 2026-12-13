@@ -28,8 +28,8 @@ function Components({ side }: { side: SideAnalysis }) {
               {num(c.score, 1)} / {c.max}
             </span>
           </div>
-          <div className="mt-1 h-1.5 rounded-full bg-navy-900">
-            <div className="h-1.5 rounded-full bg-gold" style={{ width: `${(c.score / c.max) * 100}%` }} />
+          <div className="mt-1 h-2 rounded-full bg-black/40">
+            <div className="h-2 rounded-full bg-gradient-to-r from-[#a7803a] via-[#d9b45f] to-[#f6e3a8]" style={{ width: `${(c.score / c.max) * 100}%` }} />
           </div>
         </div>
       ))}
@@ -129,7 +129,7 @@ export default function AnalysisDetailPage() {
           ) : (
             <>
               <div className="mt-2 flex flex-wrap items-baseline gap-2">
-                <span className="text-2xl font-bold tabular-nums">{num(data.features.price)}円</span>
+                <span className="text-3xl font-bold tracking-tight tabular-nums">{num(data.features.price)}<span className="ml-0.5 text-lg">円</span></span>
                 <span className={`text-sm tabular-nums ${changeColor(data.features.change)}`}>
                   {data.features.change > 0 ? "+" : ""}
                   {num(data.features.change)}（{pct(data.features.change_pct)}）
@@ -144,7 +144,7 @@ export default function AnalysisDetailPage() {
                   {dirLabel(data.best.direction)}
                 </span>
                 {data.best.triggers.map((t) => (
-                  <span key={t.key} className="rounded-full border border-navy-500 px-2 py-0.5 text-xs text-ink-muted">
+                  <span key={t.key} className="rounded-full border border-white/15 px-2 py-0.5 text-xs text-ink-muted">
                     {t.name}
                   </span>
                 ))}
@@ -174,7 +174,7 @@ export default function AnalysisDetailPage() {
                     <Stat label="利確" value={num(data.best.plan.take_profit)} className="text-buy" testId="plan-tp" />
                     <Stat label="損切" value={num(data.best.plan.stop_loss)} className="text-sell" testId="plan-sl" />
                   </div>
-                  <div className="mt-3 grid grid-cols-2 gap-3 border-t border-navy-600 pt-3">
+                  <div className="mt-3 grid grid-cols-2 gap-3 border-t border-white/[0.08] pt-3">
                     <Stat label="推奨株数" value={`${num(data.best.plan.shares, 0)}株`} testId="plan-shares" />
                     <Stat label="必要資金" value={yen(data.best.plan.capital_needed)} />
                     <Stat label="想定利益（コスト込み）" value={signedYen(data.best.plan.expected_profit)} className="text-up" />

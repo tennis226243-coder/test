@@ -8,16 +8,21 @@ export function Header() {
   const { status } = useApp();
   const unread = status?.unread ?? 0;
   return (
-    <header className="sticky top-0 z-40 border-b border-navy-600/60 bg-abyss/90 backdrop-blur pt-[env(safe-area-inset-top)]">
-      <div className="mx-auto flex h-14 max-w-xl items-center justify-between px-4">
-        <div className="min-w-0">
-          <Link href="/" className="block text-[15px] font-extrabold tracking-[0.12em] text-ink">
-            AI TRADE <span className="text-gold">JAPAN</span>
+    <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#04060c]/75 backdrop-blur-xl pt-[env(safe-area-inset-top)]">
+      <div className="mx-auto flex max-w-xl items-center justify-between gap-2 px-4 py-2">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <Link href="/" aria-label="AI TRADE JAPAN ホーム" className="btn-gold grid h-9 w-9 shrink-0 place-items-center rounded-xl text-[13px] font-black tracking-tight">
+            AT
           </Link>
-          <DataStatusBadge status={status} />
+          <div className="min-w-0">
+            <Link href="/" className="block whitespace-nowrap text-[14px] font-extrabold leading-tight tracking-[0.14em] text-ink">
+              AI TRADE <span className="text-gold-grad">JAPAN</span>
+            </Link>
+            <DataStatusBadge status={status} />
+          </div>
         </div>
         <div className="flex items-center gap-1">
-          <Link href="/notifications" aria-label="通知" data-testid="nav-notifications" className="relative grid h-11 w-11 place-items-center rounded-xl text-ink-muted active:bg-navy-700">
+          <Link href="/notifications" aria-label="通知" data-testid="nav-notifications" className="relative grid h-11 w-11 place-items-center rounded-2xl text-ink-muted transition hover:text-ink active:bg-white/5">
             <BellIcon />
             {unread > 0 && (
               <span data-testid="unread" className="absolute right-1.5 top-1.5 min-w-[18px] rounded-full bg-up px-1 text-center text-xs font-bold leading-[18px] text-white">
@@ -25,7 +30,7 @@ export function Header() {
               </span>
             )}
           </Link>
-          <Link href="/settings" aria-label="設定" data-testid="nav-settings" className="grid h-11 w-11 place-items-center rounded-xl text-ink-muted active:bg-navy-700">
+          <Link href="/settings" aria-label="設定" data-testid="nav-settings" className="grid h-11 w-11 place-items-center rounded-2xl text-ink-muted transition hover:text-ink active:bg-white/5">
             <GearIcon />
           </Link>
         </div>

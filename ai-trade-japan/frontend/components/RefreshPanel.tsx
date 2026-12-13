@@ -38,7 +38,7 @@ export function DataKindResults({ items }: { items: DataKindResult[] }) {
           data-testid="data-kind-result"
           data-kind={k.kind}
           data-status={k.status}
-          className="rounded-xl border border-navy-600 bg-navy-900/40 px-3 py-2.5"
+          className="rounded-xl border border-white/[0.08] bg-black/20 px-3 py-2.5"
         >
           <div className="flex items-center gap-2">
             <span className="text-sm font-bold text-ink">{k.label}</span>
@@ -219,7 +219,7 @@ export function RefreshPanel({ compact = false }: { compact?: boolean }) {
       {!compact && s?.data_kinds && run?.status !== "running" && <DataKindResults items={s.data_kinds} />}
 
       {!compact && s && run?.status !== "running" && (
-        <details className="mt-3 rounded-xl bg-navy-900/60 px-3 py-2 text-ink-muted" data-testid="refresh-summary">
+        <details className="mt-3 rounded-xl bg-black/25 px-3 py-2 text-ink-muted" data-testid="refresh-summary">
           <summary className="min-h-[36px] cursor-pointer py-1.5 font-semibold text-ink">
             更新結果の詳細（成功 <span data-testid="ok-count">{s.stocks.ok}</span>銘柄
             {s.stocks.failed + s.stocks.invalid + s.stocks.insufficient > 0 && (

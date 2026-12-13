@@ -14,8 +14,8 @@ const TABS = [
 export function BottomNav() {
   const path = usePathname();
   return (
-    <nav aria-label="メインメニュー" className="fixed inset-x-0 bottom-0 z-40 border-t border-navy-600/70 bg-navy-900/95 backdrop-blur pb-[env(safe-area-inset-bottom)]">
-      <ul className="mx-auto grid max-w-xl grid-cols-5">
+    <nav aria-label="メインメニュー" className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[calc(8px+env(safe-area-inset-bottom))]">
+      <ul className="glass-strong mx-auto grid max-w-xl grid-cols-5 rounded-[28px] p-1.5 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.85)]">
         {TABS.map(({ href, label, Icon, id }) => {
           const active = href === "/" ? path === "/" : path.startsWith(href);
           return (
@@ -24,9 +24,9 @@ export function BottomNav() {
                 href={href}
                 data-testid={`tab-${id}`}
                 aria-current={active ? "page" : undefined}
-                className={`flex min-h-[60px] flex-col items-center justify-center gap-0.5 text-xs font-semibold ${active ? "text-gold" : "text-ink-muted"}`}
+                className={`flex min-h-[58px] flex-col items-center justify-center gap-0.5 rounded-[22px] text-[11px] font-semibold tracking-tight transition ${active ? "bg-gradient-to-b from-[#d9b45f]/25 to-[#d9b45f]/5 text-gold" : "text-ink-muted"}`}
               >
-                <Icon className="h-6 w-6" />
+                <Icon className={`h-6 w-6 ${active ? "drop-shadow-[0_0_8px_rgba(217,180,95,0.6)]" : ""}`} />
                 {label}
               </Link>
             </li>

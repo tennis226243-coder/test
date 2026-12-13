@@ -69,9 +69,9 @@ export function modeLabel(m: Mode): string {
 }
 
 export function labelClass(l: Label): string {
-  if (l === "強い候補") return "bg-gold/15 text-gold border-gold/40";
-  if (l === "候補") return "bg-navy-600 text-ink border-navy-500";
-  return "bg-navy-800 text-ink-muted border-navy-600";
+  if (l === "強い候補") return "bg-gold/15 text-gold border-gold/50";
+  if (l === "候補") return "bg-white/[0.06] text-ink border-white/15";
+  return "bg-black/20 text-ink-muted border-white/10";
 }
 
 export const STATE_TEXT: Record<StockState, string> = {

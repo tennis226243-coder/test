@@ -137,7 +137,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
             role="status"
             data-testid="toast"
             className={`pointer-events-auto max-w-md rounded-xl border px-4 py-2 text-sm shadow-xl ${
-              t.kind === "error" ? "border-up/50 bg-[#2a0f14] text-up" : "border-gold/40 bg-navy-700 text-ink"
+              t.kind === "error" ? "border-up/50 bg-[#2a0f14] text-up" : "border-gold/40 bg-white/[0.06] text-ink"
             }`}
           >
             {t.text}

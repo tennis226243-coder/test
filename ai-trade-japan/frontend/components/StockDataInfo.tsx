@@ -120,7 +120,7 @@ export function StockLinks({ code }: { code: string }) {
               href={l.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-[40px] rounded-lg border border-navy-500 px-3 py-2 text-ink"
+              className="min-h-[40px] rounded-lg border border-white/15 px-3 py-2 text-ink"
             >
               {l.label}
             </a>

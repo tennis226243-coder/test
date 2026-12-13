@@ -48,7 +48,7 @@ export default function NotificationsPage() {
               <Link
                 href={n.code ? `/analysis/${n.code}` : "/"}
                 onClick={() => void readOne(n)}
-                className={`block rounded-2xl border p-3 ${n.read ? "border-navy-700 bg-navy-900/60" : "border-gold/40 bg-navy-800"}`}
+                className={`block rounded-2xl border p-3 ${n.read ? "border-white/[0.06] bg-black/25" : "border-gold/40 bg-white/[0.04]"}`}
               >
                 <p className="flex justify-between gap-2 text-xs text-ink-muted">
                   <span>{n.type_name}</span>

@@ -93,7 +93,7 @@ export default function ScreeningPage() {
             <Card className="text-xs text-ink-muted">
               <div className="flex flex-wrap gap-1.5">
                 {CONDITIONS.map((c) => (
-                  <span key={c} className="rounded-full border border-navy-500 px-2 py-1">{c}</span>
+                  <span key={c} className="rounded-full border border-white/15 px-2 py-1">{c}</span>
                 ))}
               </div>
               <p className="mt-2">流動性が低い銘柄・データが不足している銘柄は除外します。売り候補は貸借銘柄（空売り可）のみです。</p>

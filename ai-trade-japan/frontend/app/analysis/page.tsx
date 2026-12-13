@@ -37,7 +37,7 @@ export default function AnalysisListPage() {
           placeholder="銘柄コード（例 7203）"
           aria-label="銘柄コード"
           data-testid="code-input"
-          className="min-h-[48px] flex-1 rounded-xl border border-navy-500 bg-navy-900 px-3"
+          className="min-h-[48px] flex-1 rounded-2xl border border-white/10 bg-black/30 px-3"
         />
         <Button type="submit" disabled={!valid} testId="code-go">
           分析

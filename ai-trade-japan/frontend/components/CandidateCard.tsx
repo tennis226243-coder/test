@@ -3,10 +3,18 @@ import Link from "next/link";
 import { changeColor, compact, dirColor, dirLabel, labelClass, num, pct } from "@/lib/format";
 import type { CandidateSummary } from "@/lib/types";
 
+/** AIスコア（0〜100）をリングの長さで示す */
 export function ScoreBadge({ score }: { score: number }) {
+  const v = Math.max(0, Math.min(100, score));
   return (
-    <div className="grid h-12 w-12 shrink-0 place-items-center rounded-full border-2 border-gold/60 bg-navy-900">
-      <span className="text-lg font-extrabold tabular-nums text-gold">{score}</span>
+    <div
+      className="grid h-14 w-14 shrink-0 place-items-center rounded-full p-[3px]"
+      style={{ background: `conic-gradient(#e9cc7f ${v * 3.6}deg, rgba(255,255,255,0.08) 0deg)` }}
+      aria-label={`AIスコア ${score}`}
+    >
+      <div className="grid h-full w-full place-items-center rounded-full bg-[#0a1020]">
+        <span className="text-lg font-extrabold tabular-nums text-gold-grad">{score}</span>
+      </div>
     </div>
   );
 }
@@ -17,7 +25,7 @@ export function CandidateCard({ c, showPlan = true }: { c: CandidateSummary; sho
       href={`/analysis/${c.code}`}
       data-testid="candidate"
       data-code={c.code}
-      className="block rounded-2xl border border-navy-600/70 bg-navy-800/80 p-4 active:bg-navy-700"
+      className="glass block rounded-3xl p-4 transition active:scale-[0.99]"
     >
       <div className="flex items-start gap-3">
         {c.rank !== null && <span className="mt-1 w-5 text-center text-sm font-bold text-ink-faint">{c.rank}</span>}
@@ -49,7 +57,7 @@ export function CandidateCard({ c, showPlan = true }: { c: CandidateSummary; sho
         <ScoreBadge score={c.score} />
       </div>
       {showPlan && (
-        <div className="mt-3 grid grid-cols-3 gap-2 rounded-xl bg-navy-900/70 p-2 text-center text-sm tabular-nums">
+        <div className="mt-3 grid grid-cols-3 gap-2 rounded-2xl border border-white/5 bg-black/25 p-2.5 text-center text-sm tabular-nums">
           <div>
             <p className="text-ink-muted">エントリー{c.reference_only ? "（参考）" : ""}</p>
             <p className="font-semibold">
@@ -74,7 +82,7 @@ export function CandidateCard({ c, showPlan = true }: { c: CandidateSummary; sho
         </ul>
       )}
       {c.failed_gates.length > 0 && c.label === "様子見" && (
-        <p className="mt-2 border-t border-navy-600 pt-2 text-sm text-warn">未達：{c.failed_gates.slice(0, 3).join("／")}</p>
+        <p className="mt-2 border-t border-white/[0.06] pt-2 text-sm text-warn">未達：{c.failed_gates.slice(0, 3).join("／")}</p>
       )}
     </Link>
   );

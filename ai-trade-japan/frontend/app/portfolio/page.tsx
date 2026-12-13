@@ -40,10 +40,10 @@ function CloseForm({ t, onDone }: { t: Trade; onDone: () => void }) {
     }
   }
   return (
-    <div className="mt-3 space-y-2 border-t border-navy-600 pt-3" data-testid="close-form">
+    <div className="mt-3 space-y-2 border-t border-white/[0.08] pt-3" data-testid="close-form">
       <div className="grid grid-cols-2 gap-2">
         <input
-          className="min-h-[48px] rounded-xl border border-navy-500 bg-navy-900 px-3 tabular-nums"
+          className="min-h-[48px] rounded-2xl border border-white/10 bg-black/30 px-3 tabular-nums"
           inputMode="decimal"
           aria-label="決済価格"
           value={price}
@@ -51,7 +51,7 @@ function CloseForm({ t, onDone }: { t: Trade; onDone: () => void }) {
           data-testid="close-price"
         />
         <select
-          className="min-h-[48px] rounded-xl border border-navy-500 bg-navy-900 px-3"
+          className="min-h-[48px] rounded-2xl border border-white/10 bg-black/30 px-3"
           aria-label="決済理由"
           value={reason}
           onChange={(e) => setReason(e.target.value as typeof reason)}
@@ -83,7 +83,7 @@ function TradeRow({ t, reload }: { t: Trade; reload: () => void }) {
     }
   }
   return (
-    <li data-testid={t.closed_at ? "closed-trade" : "open-trade"} className="rounded-2xl border border-navy-600/70 bg-navy-800/80 p-3">
+    <li data-testid={t.closed_at ? "closed-trade" : "open-trade"} className="rounded-2xl border border-white/[0.07] bg-white/[0.03] p-3">
       <div className="flex items-start justify-between gap-2">
         <Link href={`/analysis/${t.code}`} className="min-w-0">
           <p className="truncate font-bold">

@@ -35,7 +35,7 @@ function KindNotice({ run }: { run: BacktestRun }) {
       サンプル（合成）データでの結果です。実際の相場での成績を表すものではありません。
     </p>
   ) : (
-    <p className="mt-3 rounded-xl bg-navy-800 px-3 py-2 text-xs text-ink-muted">
+    <p className="mt-3 rounded-xl bg-white/[0.04] px-3 py-2 text-xs text-ink-muted">
       実データ（{run.params.provider_label ?? run.params.provider}）での結果です。
     </p>
   );
@@ -107,7 +107,7 @@ export default function BacktestPage() {
               type="button"
               onClick={() => setMode(x)}
               data-testid={`bt-mode-${x}`}
-              className={`min-h-[44px] rounded-xl text-sm font-bold ${mode === x ? "bg-gold text-abyss" : "bg-navy-700 text-ink-muted"}`}
+              className={`min-h-[44px] rounded-xl text-sm font-bold ${mode === x ? "bg-gold text-abyss" : "bg-white/[0.06] text-ink-muted"}`}
             >
               {x === "compare" ? "両方を比較" : `${modeLabel(x)}モード`}
             </button>
@@ -119,7 +119,7 @@ export default function BacktestPage() {
             value={days}
             onChange={(e) => setDays(Number(e.target.value))}
             data-testid="bt-days"
-            className="mt-1 min-h-[48px] w-full rounded-xl border border-navy-500 bg-navy-900 px-3 text-ink"
+            className="mt-1 min-h-[48px] w-full rounded-2xl border border-white/10 bg-black/30 px-3 text-ink"
           >
             {[1, 3, 5, 10, 20].map((d) => (
               <option key={d} value={d}>
@@ -173,7 +173,7 @@ export default function BacktestPage() {
           {res && res.trades.length > 0 ? (
             <ul className="mt-3 space-y-2 text-xs">
               {res.trades.map((t, i) => (
-                <li key={i} className="flex justify-between gap-2 rounded-xl bg-navy-800 p-2">
+                <li key={i} className="flex justify-between gap-2 rounded-xl bg-white/[0.04] p-2">
                   <span className="min-w-0 truncate">
                     {t.day.slice(5)} {t.entry_time}→{t.exit_time} <span className={dirColor(t.direction)}>{dirLabel(t.direction)}</span> {t.name}（{EXIT_TEXT[t.reason]}）
                   </span>
@@ -197,7 +197,7 @@ export default function BacktestPage() {
               aria-selected={kind === k}
               onClick={() => setKind(k)}
               data-testid={`bt-kind-${k}`}
-              className={`min-h-[40px] rounded-xl text-xs font-bold ${kind === k ? "bg-navy-600 text-ink" : "bg-navy-800 text-ink-muted"}`}
+              className={`min-h-[40px] rounded-xl text-xs font-bold ${kind === k ? "bg-white/10 text-ink" : "bg-white/[0.04] text-ink-muted"}`}
             >
               {k === "sample" ? "サンプルデータ" : "実データ"}
             </button>
@@ -207,7 +207,7 @@ export default function BacktestPage() {
         <ul className="space-y-2">
           {list.data?.map((r) => (
             <li key={r.id}>
-              <button type="button" onClick={() => open(r.id)} className="flex min-h-[48px] w-full items-center justify-between rounded-xl bg-navy-800 px-3 text-left text-xs">
+              <button type="button" onClick={() => open(r.id)} className="flex min-h-[48px] w-full items-center justify-between rounded-xl bg-white/[0.04] px-3 text-left text-xs">
                 <span>
                   {dateTime(r.created_at)}・{modeLabel(r.params.mode)}・{r.params.days}日{r.params.group ? "・比較" : ""}
                 </span>

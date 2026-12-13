@@ -10,9 +10,9 @@ export const STATE_STYLE: Record<StockState, string> = {
   sample: "border-gold/50 text-gold",
   stale: "border-up/60 text-up",
   error: "border-up/60 text-up",
-  none: "border-navy-500 text-ink-muted",
+  none: "border-white/15 text-ink-muted",
   invalid: "border-up/60 text-up",
-  insufficient: "border-navy-500 text-ink-muted",
+  insufficient: "border-white/15 text-ink-muted",
 };
 
 const PHASE = { pre: "寄り前", open: "取引中", lunch: "昼休み", closed: "取引終了" } as const;
@@ -22,8 +22,9 @@ export function StateChip({ state, testId }: { state: StockState; testId?: strin
     <span
       data-testid={testId}
       data-state={state}
-      className={`rounded-full border px-2 py-0.5 text-xs font-semibold ${STATE_STYLE[state] ?? STATE_STYLE.none}`}
+      className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border bg-black/20 px-2.5 py-0.5 text-xs font-semibold ${STATE_STYLE[state] ?? STATE_STYLE.none}`}
     >
+      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-current" />
       {STATE_TEXT[state] ?? state}
     </span>
   );
@@ -32,11 +33,11 @@ export function StateChip({ state, testId }: { state: StockState; testId?: strin
 export function DataStatusBadge({ status, compact = false }: { status: DataStatus | null; compact?: boolean }) {
   if (!status) return null;
   return (
-    <div data-testid="data-status" className="flex items-center gap-2 text-xs">
+    <div data-testid="data-status" className="mt-1 flex items-center gap-2 text-xs">
       <StateChip state={status.state} />
       {!compact && (
-        <span className="text-ink-muted">
-          {PHASE[status.phase]}・データ <span data-testid="as-of">{status.as_of ? time(status.as_of) : "—"}</span>
+        <span className="truncate whitespace-nowrap text-ink-muted">
+          {PHASE[status.phase]} <span data-testid="as-of" className="tabular-nums">{status.as_of ? time(status.as_of) : "—"}</span>
         </span>
       )}
     </div>

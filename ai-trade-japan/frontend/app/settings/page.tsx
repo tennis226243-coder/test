@@ -162,10 +162,10 @@ export default function SettingsPage() {
     <div data-testid="page-settings">
       <h1 className="text-lg font-extrabold">設定</h1>
       <div className="mt-3 grid grid-cols-2 gap-3">
-        <Link href="/backtest" data-testid="link-backtest" className="grid min-h-[56px] place-items-center rounded-2xl border border-navy-600 bg-navy-800 text-sm font-bold">
+        <Link href="/backtest" data-testid="link-backtest" className="grid min-h-[56px] place-items-center rounded-2xl border border-white/[0.08] bg-white/[0.04] text-sm font-bold">
           バックテスト
         </Link>
-        <Link href="/notifications" className="grid min-h-[56px] place-items-center rounded-2xl border border-navy-600 bg-navy-800 text-sm font-bold">
+        <Link href="/notifications" className="grid min-h-[56px] place-items-center rounded-2xl border border-white/[0.08] bg-white/[0.04] text-sm font-bold">
           通知一覧
         </Link>
       </div>
@@ -193,7 +193,7 @@ export default function SettingsPage() {
               aria-label="合言葉"
               data-testid="token-input"
               autoComplete="off"
-              className="min-h-[48px] flex-1 rounded-xl border border-navy-500 bg-navy-900 px-3"
+              className="min-h-[48px] flex-1 rounded-2xl border border-white/10 bg-black/30 px-3"
             />
             <Button
               variant="ghost"
@@ -222,7 +222,7 @@ export default function SettingsPage() {
                     key={o.value}
                     title={o.reason ?? undefined}
                     className={`flex min-h-[44px] items-center gap-2 rounded-xl border px-3 text-sm ${
-                      interval === o.value ? "border-gold text-gold" : "border-navy-500"
+                      interval === o.value ? "border-gold text-gold" : "border-white/15"
                     } ${o.allowed ? "" : "opacity-40"}`}
                   >
                     <input
@@ -248,7 +248,7 @@ export default function SettingsPage() {
                   value={delayedPolicy}
                   onChange={(e) => setDelayedPolicy(e.target.value as Settings["delayed_policy"])}
                   data-testid="delayed-policy"
-                  className="mt-1 min-h-[48px] w-full rounded-xl border border-navy-500 bg-navy-900 px-3 text-ink"
+                  className="mt-1 min-h-[48px] w-full rounded-2xl border border-white/10 bg-black/30 px-3 text-ink"
                 >
                   <option value="reference">参考として表示する（「遅延データ・参考」と明示）</option>
                   <option value="exclude">候補を出さない</option>
@@ -262,15 +262,15 @@ export default function SettingsPage() {
                     {priority.map((name, i) => {
                       const src = ds.data?.sources.find((x) => x.name === name);
                       return (
-                        <li key={name} className="flex min-h-[44px] items-center justify-between rounded-xl border border-navy-500 px-3">
+                        <li key={name} className="flex min-h-[44px] items-center justify-between rounded-xl border border-white/15 px-3">
                           <span>
                             {i + 1}. {src?.label ?? name}
                             {src && <span className="ml-1 text-ink-faint">（{src.capabilities.notes}）</span>}
                           </span>
                           {priority.length > 1 && (
                             <span className="flex gap-1">
-                              <button type="button" aria-label="上へ" onClick={() => move(i, -1)} className="h-9 w-9 rounded-lg bg-navy-600">↑</button>
-                              <button type="button" aria-label="下へ" onClick={() => move(i, 1)} className="h-9 w-9 rounded-lg bg-navy-600">↓</button>
+                              <button type="button" aria-label="上へ" onClick={() => move(i, -1)} className="h-9 w-9 rounded-lg bg-white/10">↑</button>
+                              <button type="button" aria-label="下へ" onClick={() => move(i, 1)} className="h-9 w-9 rounded-lg bg-white/10">↓</button>
                             </span>
                           )}
                         </li>
@@ -295,7 +295,7 @@ export default function SettingsPage() {
                       value={form[f.key] ?? ""}
                       onChange={(e) => setForm((s) => ({ ...s, [f.key]: e.target.value }))}
                       data-testid={`setting-${f.key}`}
-                      className="mt-1 min-h-[48px] w-full rounded-xl border border-navy-500 bg-navy-900 px-3 tabular-nums text-ink"
+                      className="mt-1 min-h-[48px] w-full rounded-2xl border border-white/10 bg-black/30 px-3 tabular-nums text-ink"
                     />
                   </label>
                 ))}
