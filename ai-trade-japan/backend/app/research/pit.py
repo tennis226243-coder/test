@@ -101,6 +101,7 @@ def data_catalog(db: Session, is_sample: bool) -> list[DomainStatus]:
     price = "sample" if is_sample else "available"
     price_detail = "サンプル（合成データ）。実際の株価ではありません" if is_sample else "取得済みの株価（データ状態は銘柄ごとに表示）"
     econ = count(EconObservation)
+    series = sorted(set(db.scalars(select(EconObservation.series).distinct()).all())) if econ else []
     fund = count(CompanyFundamental)
     news = count(NewsItem)
     reg = count(RegionalExposure)
@@ -113,13 +114,15 @@ def data_catalog(db: Session, is_sample: bool) -> list[DomainStatus]:
                      "業種は手入力の暫定対応表（要確認）。業種指数は未取得のため同業種の銘柄の平均で代用",
                      "J-Quants 上場銘柄情報（Sector33Code）・業種別指数"),
         DomainStatus("macro", "マクロ経済（日本・世界）", "available" if econ else "missing",
-                     "保存済みの経済指標あり" if econ else "未取得（米国指数・金利・VIX・為替・CPI・GDP など）",
-                     "FRED / e-Stat 等の利用登録・API キーと、この環境のネットワーク許可"),
+                     (f"保存済み：{'、'.join(series)}（それ以外の指標は未取得）" if econ
+                      else "未取得（米国指数・金利・VIX・為替・CPI・GDP など）"),
+                     "FRED（無料キー）・e-Stat（無料アプリケーションID）の登録と、この環境のネットワーク許可"),
         DomainStatus("regional", "地域", "available" if reg else "missing",
                      "保存済みの地域エクスポージャーあり" if reg else "未取得（地域別売上の構成がない）",
                      "有価証券報告書のセグメント情報（EDINET API）など"),
         DomainStatus("company", "企業（財務・決算）", "available" if fund else "missing",
-                     "保存済みの財務データあり" if fund else "未取得", "J-Quants 財務情報 API（契約プランによる）"),
+                     "EDINET の提出日時あり（財務の数値は未取得）" if fund else "未取得",
+                     "EDINET API（無料キー）・J-Quants 財務情報（Free プランは遅延あり）"),
         DomainStatus("news", "ニュース・センチメント", "available" if news else "missing",
                      "保存済みのニュースあり" if news else "未取得", "利用規約で許可されたニュース配信 API の契約"),
     ]
