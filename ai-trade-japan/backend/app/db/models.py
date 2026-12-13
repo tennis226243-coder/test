@@ -216,3 +216,76 @@ class LlmUsage(Base):
     ok: Mapped[bool] = mapped_column(Boolean, default=False)
     error: Mapped[str | None] = mapped_column(String(50), nullable=True)
     latency_ms: Mapped[int] = mapped_column(Integer, default=0)
+
+
+# ---- 研究用データ（時点管理）。発表日時と取得日時を分けて保存し、過去の予測には当時わかっていた値だけを使う ----
+class EconObservation(Base):
+    """経済指標の観測値。改定ごとに1行（revision 0 が初回発表値）。"""
+    __tablename__ = "econ_observations"
+    __table_args__ = (UniqueConstraint("series", "period", "revision", name="uq_econ_obs"),)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    series: Mapped[str] = mapped_column(String(40), index=True)  # 例: JP_CPI, US_10Y
+    period: Mapped[str] = mapped_column(String(20))  # 対象期間（例: 2026-10, 2026Q3, 2026-12-08）
+    revision: Mapped[int] = mapped_column(Integer, default=0)
+    value: Mapped[float] = mapped_column(Float)
+    released_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))  # 発表日時
+    fetched_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))  # 取得日時
+    source: Mapped[str] = mapped_column(String(40))
+
+
+class CompanyFundamental(Base):
+    """企業の財務・決算の値（開示ごとに1行）。"""
+    __tablename__ = "company_fundamentals"
+    __table_args__ = (UniqueConstraint("code", "period", "disclosed_at", name="uq_fundamental"),)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    code: Mapped[str] = mapped_column(String(10), index=True)
+    period: Mapped[str] = mapped_column(String(20))
+    disclosed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    fetched_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    metrics: Mapped[dict] = mapped_column(JSON)
+    source: Mapped[str] = mapped_column(String(40))
+
+
+class NewsItem(Base):
+    """ニュース。本文の重複は dedupe_key（正規化した見出し・本文のハッシュ）で除く。"""
+    __tablename__ = "news_items"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    dedupe_key: Mapped[str] = mapped_column(String(64), unique=True)
+    code: Mapped[str | None] = mapped_column(String(10), nullable=True, index=True)
+    title: Mapped[str] = mapped_column(Text)
+    body: Mapped[str] = mapped_column(Text, default="")
+    url: Mapped[str] = mapped_column(Text, default="")
+    source: Mapped[str] = mapped_column(String(40))
+    published_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
+    fetched_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    # 分類（AI による文章分類。価格の計算には使わない）
+    sentiment: Mapped[str | None] = mapped_column(String(12), nullable=True)  # positive/negative/neutral/uncertain
+    importance: Mapped[int | None] = mapped_column(Integer, nullable=True)  # 1〜3
+    duration: Mapped[str | None] = mapped_column(String(12), nullable=True)  # intraday/days/weeks/long
+    classified_by: Mapped[str | None] = mapped_column(String(40), nullable=True)
+
+
+class RegionalExposure(Base):
+    """企業の地域別エクスポージャー（売上比率など）。出典のある値だけを保存する。"""
+    __tablename__ = "regional_exposures"
+    __table_args__ = (UniqueConstraint("code", "region", "as_of", name="uq_regional_exposure"),)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    code: Mapped[str] = mapped_column(String(10), index=True)
+    region: Mapped[str] = mapped_column(String(20))
+    weight: Mapped[float] = mapped_column(Float)
+    as_of: Mapped[date] = mapped_column(Date)  # 開示日
+    source: Mapped[str] = mapped_column(String(80))
+
+
+class ResearchRun(Base):
+    """研究エンジンの実行結果。approval は人間の判断（pending / approved / rejected）。"""
+    __tablename__ = "research_runs"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    status: Mapped[str] = mapped_column(String(10), default="running")  # running / done / error
+    params: Mapped[dict] = mapped_column(JSON)
+    report: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    proposal: Mapped[dict | None] = mapped_column(JSON, nullable=True)  # 採用候補の設定（モデル・特徴量・重み）
+    approval: Mapped[str] = mapped_column(String(10), default="pending")
+    decided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    error: Mapped[str | None] = mapped_column(Text, nullable=True)

@@ -38,6 +38,8 @@ class AppContext:
         self.last_scan: datetime | None = None
         self.last_scan_error: str | None = None
         self._catalog: dict[str, StockInfo] | None = None
+        from app.research.predict import Predictor
+        self.predictor = Predictor()  # 研究モデル（AI総合予測）の学習結果。日ごとに作り直す
         if load:
             from app.services.refresh import load_store
             load_store(self)

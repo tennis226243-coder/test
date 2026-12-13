@@ -7,3 +7,5 @@ numpy==2.5.5
 anthropic==2.18.0
 pywebpush==2.5.0
 psycopg[binary]==3.2.13
+scikit-learn==1.10.0
+lightgbm==4.7.0

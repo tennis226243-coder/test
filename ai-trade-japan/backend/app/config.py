@@ -36,6 +36,8 @@ class Config:
     access_token: str | None = field(default_factory=lambda: os.environ.get("APP_ACCESS_TOKEN") or None)
     cors_origins: list[str] = field(default_factory=lambda: _list("CORS_ORIGINS", "http://localhost:3000"))
     scheduler_enabled: bool = field(default_factory=lambda: os.environ.get("SCHEDULER_ENABLED", "1") == "1")
+    # AI総合予測のモデル学習を要求の中で行う（テスト用）。通常は別スレッドで学習し、終わるまで「学習中」を返す
+    research_sync_training: bool = field(default_factory=lambda: os.environ.get("RESEARCH_SYNC_TRAINING", "0") == "1")
     # ザラ場中に最終データがこの秒数より古いと「データが古い」（新規の候補を出さない）
     stale_after_sec: int = field(default_factory=lambda: int(os.environ.get("STALE_AFTER_SEC", "180")))
     # テスト・デモ用：現在時刻を固定する（例 2026-12-08T10:30:00+09:00）
