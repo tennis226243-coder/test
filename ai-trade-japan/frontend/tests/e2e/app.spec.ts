@@ -187,6 +187,38 @@ test("株価の予想レンジ（統計的な目安・過去の検証つき）",
   await expect(page.getByTestId("forecast-table")).toBeVisible();
 });
 
+test("AI総合予測（AITJ・6つの予測期間・未取得の表示）", async ({ page }) => {
+  test.setTimeout(180_000);
+  await page.goto("/analysis/7203");
+  const panel = page.getByTestId("ai-forecast");
+  await panel.scrollIntoViewIfNeeded();
+  // 初回はモデルの学習が終わるまで「学習中」を表示し、終わると予測が出る
+  await expect(page.getByTestId("ai-h-detail")).toBeVisible({ timeout: 150_000 });
+  await expect(page.getByTestId("ai-model-status")).toContainText("未承認");
+  await expect(page.getByTestId("ai-sample")).toContainText("実際の成績ではありません");
+  await expect(page.getByTestId("ai-dfi")).toContainText("データ信頼度");
+  await expect(page.getByTestId("aitj-R")).toContainText("未取得");
+  await expect(page.getByTestId("aitj-F")).toContainText("未取得");
+  await expect(page.getByTestId("aitj-N")).toContainText("未取得");
+  await expect(page.getByTestId("ai-range")).toContainText("95%");
+  await page.getByTestId("ai-h-5m").click();
+  await expect(page.getByTestId("ai-h-5m")).toHaveAttribute("aria-checked", "true");
+  await expect(page.getByTestId("ai-p-up")).toContainText("%");
+  await page.getByTestId("ai-domains").locator("summary").click();
+  await expect(page.getByTestId("domain-news")).toHaveText("未取得");
+  await expect(page.getByTestId("domain-macro")).toHaveText("未取得");
+  await expect(panel).toContainText("自動で発注することはありません");
+});
+
+test("研究画面（モデルの検証・承認制）", async ({ page }) => {
+  await page.goto("/settings");
+  await page.getByTestId("link-research").click();
+  await expect(page.getByTestId("page-research")).toBeVisible();
+  await expect(page.getByTestId("research-active")).toContainText("基準モデル");
+  await expect(page.getByTestId("research-start")).toBeEnabled();
+  await expect(page.getByTestId("page-research")).toContainText("既存の売買ロジック（100点スコア・売買計画）は変わりません");
+});
+
 test("銘柄のデータ品質と外部リンク（自動取得しない）", async ({ page }) => {
   await page.goto("/analysis/7203");
   await expect(page.getByTestId("stock-quality")).toContainText("サンプル");

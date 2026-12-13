@@ -168,6 +168,9 @@ export default function SettingsPage() {
         <Link href="/notifications" className="grid min-h-[56px] place-items-center rounded-2xl border border-white/[0.08] bg-white/[0.04] text-sm font-bold">
           通知一覧
         </Link>
+        <Link href="/research" data-testid="link-research" className="col-span-2 grid min-h-[56px] place-items-center rounded-2xl border border-white/[0.08] bg-white/[0.04] text-sm font-bold">
+          研究（予測モデルの検証・承認）
+        </Link>
       </div>
 
       {health.data && (

@@ -87,12 +87,18 @@ Generate VAPID keys with, for example, `npx web-push generate-vapid-keys`.
    daily analysis only and produces no day-trade candidates. Data is "not updated" until the new target date has actually been fetched,
    even after 16:30. See `docs/DATA_SOURCES.md` (section 6).
 3. **Claude API**: issue an API key in the Anthropic Console and set `ANTHROPIC_API_KEY` (usage is billed).
-4. **Supabase**: create a project, apply `supabase/migrations/0001_init.sql`, `0002_market_data.sql` and `0003_target_dates_turnover.sql` in order, and set `DATABASE_URL`.
+4. **Supabase**: create a project, apply `supabase/migrations/0001_init.sql`, `0002_market_data.sql`, `0003_target_dates_turnover.sql` and `0004_research.sql` in order, and set `DATABASE_URL`.
    The app is single-user (one passphrase); per-user separation would need a schema and auth change and is a human decision.
    RLS is enabled with no policies (the backend connects directly as the service role).
 5. **Web Push**: generate VAPID keys and set them. On iPhone, notifications work only after you add the app to the home screen.
 6. **Hosting**: the frontend on Vercel or similar (set `BACKEND_URL`); the backend needs a resident process (Render, Fly.io, Cloud Run with min instances = 1, etc.)
    so the scheduler can keep running. Use HTTPS and always set `APP_ACCESS_TOKEN`.
+7. **Research engine (multi-factor forecasting, `backend/app/research/`)**: separate from the existing trading logic.
+   Only price data (sample in this environment) is used today. Macro (FRED / e-Stat / BOJ), news, company financials, margin data
+   and regional exposure are **not obtained** and need contracts or API keys plus network permission; the tables and
+   point-in-time readers are ready (`0004_research.sql`). Results on sample data are not real performance.
+   A research result is used by the "AI総合予測" panel only after you approve it on the research page.
+   See `docs/RESEARCH_PLAN.md` and `docs/RESEARCH_RESULTS.md`.
 
 ## Security
 

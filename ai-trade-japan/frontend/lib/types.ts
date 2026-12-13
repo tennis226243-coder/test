@@ -653,3 +653,164 @@ export interface ForecastResponse {
   z68?: number;
   z95?: number;
 }
+
+// ---- 研究モジュール（AI総合予測・AITJ） ----
+export type DomainState = "sample" | "partial" | "missing" | "available";
+export interface DataDomain {
+  key: string;
+  label: string;
+  status: DomainState;
+  detail: string;
+  needs: string;
+}
+export interface AitjComponent {
+  label: string;
+  score: number | null;
+  weight: number;
+}
+export interface Aitj {
+  value: number | null;
+  coverage: number;
+  components: Record<string, AitjComponent>;
+  missing: string[];
+}
+export interface ReasonItem {
+  feature: string;
+  label: string;
+  component: string;
+  value: number | null;
+  x: number | null;
+}
+export interface HorizonPrediction {
+  available: boolean;
+  label: string;
+  reason?: string;
+  horizon?: string;
+  group?: string;
+  base_price?: number;
+  base_time?: string;
+  target_time?: string;
+  pred_logret?: number;
+  pred_price?: number;
+  pred_change_pct?: number;
+  p_up?: number;
+  p_down?: number;
+  direction?: "up" | "down" | "flat";
+  range?: { lo68: number; hi68: number; lo95: number; hi95: number } | null;
+  max_up_est?: number | null;
+  max_down_est?: number | null;
+  confidence?: number;
+  confidence_label?: string;
+  model?: {
+    candidate: string;
+    label: string;
+    n_train: number;
+    validation: { auc: number | null; hit: number | null; n: number; base_up: number | null; period: [string, string] };
+  };
+  aitj?: Aitj;
+  reasons?: { available: boolean; method?: string; plus?: ReasonItem[]; minus?: ReasonItem[]; note?: string };
+  note?: string;
+}
+export interface Dfi {
+  value: number | null;
+  freshness: number;
+  quality: number;
+  consistency: number | null;
+  source: number;
+  usable: boolean;
+  min: number;
+  notes: string[];
+}
+export interface AiForecastResponse {
+  code: string;
+  name: string;
+  sector: string | null;
+  sector_source: string;
+  sample: boolean;
+  domains: DataDomain[];
+  status: "ready" | "training" | "unavailable";
+  reason?: string;
+  dfi?: Dfi;
+  disclaimer?: string;
+  model_status?: {
+    approved: boolean;
+    run_id: number | null;
+    label: string;
+    trained_at: string;
+    train_end: string;
+    periods: Record<string, [string, string]>;
+    data_kind: "sample" | "real";
+  };
+  horizons?: Record<string, HorizonPrediction>;
+}
+
+export interface ResearchSummaryRow {
+  horizon: string;
+  label: string;
+  candidate: string;
+  auc: number | null;
+  hit: number | null;
+  logloss: number | null;
+  brier: number | null;
+  ece: number | null;
+  base_up: number | null;
+  expectancy: number | null;
+  pf: number | null;
+  trades: number;
+  proposed: boolean;
+}
+export interface GroupMetric {
+  key: string;
+  n: number;
+  auc: number | null;
+  hit: number | null;
+  base_up: number | null;
+}
+export interface HorizonReport {
+  horizon: string;
+  label: string;
+  group: string;
+  error?: string;
+  periods?: { dev: [string, string]; holdout: [string, string] };
+  n?: { dev: number; holdout: number };
+  univariate?: { feature: string; ic: number | null; stable: boolean; component: string }[];
+  redundant_pairs?: { a: string; b: string; rho: number }[];
+  candidates?: { name: string; label: string; auc: number | null; hit: number | null; logloss: number | null; fold_auc: (number | null)[] }[];
+  selection?: { chosen: string; reason: string; holdout_confirmed: boolean; proposed: string; note: string };
+  adoption_rule?: string;
+  auc_ci?: Record<string, [number, number] | null>;
+  by_regime?: { trend: GroupMetric[]; volatility: GroupMetric[] };
+  by_sector?: GroupMetric[];
+  by_stock?: { worst: GroupMetric[]; best: GroupMetric[] };
+  regression?: { rmse: number | null; mae: number | null; rmse_zero: number | null; ic: number | null };
+  range?: { coverage68: number | null; coverage95: number | null };
+  importance?: { feature: string; value: number | null }[];
+  shap_like?: { feature: string; value: number | null }[];
+  existing_comparison?: {
+    n: number;
+    existing: { auc: number | null; hit: number | null };
+    new: { auc: number | null; hit: number | null };
+    note: string;
+  };
+  base_up_holdout?: number | null;
+}
+export interface ResearchRun {
+  id: number;
+  created_at: string;
+  status: "running" | "done" | "error";
+  approval: "pending" | "approved" | "rejected" | "replaced";
+  decided_at: string | null;
+  error: string | null;
+  data_kind: "sample" | "real" | null;
+  params: Record<string, unknown>;
+  proposal: Record<string, { candidate: string; aitj_weights: Record<string, number> | null }> | null;
+  summary: ResearchSummaryRow[] | null;
+  report?: {
+    disclaimers: string[];
+    provider_label: string;
+    horizons: Record<string, HorizonReport>;
+    dataset_intraday?: { rows: number; from: string; to: string; codes: number };
+    dataset_daily?: { rows: number; from: string; to: string; codes: number };
+    elapsed_sec: number;
+  };
+}

@@ -6,6 +6,7 @@ import { useApp } from "@/components/AppContext";
 import { ScoreBadge } from "@/components/CandidateCard";
 import { DataNotice } from "@/components/DataStatusBadge";
 import { BackIcon } from "@/components/Icons";
+import { AiForecastPanel } from "@/components/AiForecastPanel";
 import { ForecastChart } from "@/components/ForecastChart";
 import { PriceChart } from "@/components/PriceChart";
 import { DailySummaryCard, StockLinks, StockQualityCard } from "@/components/StockDataInfo";
@@ -170,6 +171,10 @@ export default function AnalysisDetailPage() {
 
               <Section title="株価の予想レンジ" testId="forecast-section">
                 <ForecastChart code={data.code} />
+              </Section>
+
+              <Section title="AI総合予測（AITJ・研究段階）" testId="ai-forecast-section">
+                <AiForecastPanel code={data.code} />
               </Section>
 
               <Section title="売買計画" testId="plan">
