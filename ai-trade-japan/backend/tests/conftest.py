@@ -38,7 +38,8 @@ def make_ctx(tmp_path, sources=None, refresh: bool = True, **kw) -> AppContext:
     url = kw.pop("database_url", None) or TEST_DB or f"sqlite:///{tmp_path}/t.db"
     cfg = Config(database_url=url, anthropic_api_key=None,
                  scheduler_enabled=False, fixed_now=kw.pop("fixed_now", FIXED), vapid_public_key=None,
-                 vapid_private_key=None, **kw)
+                 vapid_private_key=None,
+                 free_keys_file=kw.pop("free_keys_file", f"{tmp_path}/free_keys.json"), **kw)
     db = Database(cfg.database_url)
     if TEST_DB and url == TEST_DB:
         from app.db.models import Base

@@ -69,6 +69,8 @@ npm run build && npm run e2e     # e2e (Playwright; starts the backend with a de
 | `CORS_ORIGINS` | Allowed origins (comma-separated) | `http://localhost:3000` |
 | `SCHEDULER_ENABLED` | Automatic refresh loop (interval is set in the app, limited by the provider) / `0` stops it | `1` |
 | `STALE_AFTER_SEC` | Seconds after which intraday data counts as stale (no new candidates) | `180` |
+| `FRED_API_KEY` / `ESTAT_APP_ID` / `EDINET_API_KEY` / `ESTAT_TABLES` | Free research data keys. They can also be pasted on the 「無料データの取得」 screen (Settings → 無料データの取得); keys saved there are stored only in `FREE_KEYS_FILE` on the backend (owner-only permissions) and are never returned to the browser. Environment variables take priority | none |
+| `FREE_KEYS_FILE` | Where keys pasted in the app are stored | `./data/free_keys.json` |
 | `FIXED_NOW` | Fixed current time for testing and demos | none |
 
 Generate VAPID keys with, for example, `npx web-push generate-vapid-keys`.

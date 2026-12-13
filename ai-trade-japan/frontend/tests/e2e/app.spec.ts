@@ -219,6 +219,28 @@ test("研究画面（モデルの検証・承認制）", async ({ page }) => {
   await expect(page.getByTestId("page-research")).toContainText("既存の売買ロジック（100点スコア・売買計画）は変わりません");
 });
 
+test("無料データ：キーを貼り付けて保存（値は画面に戻らない）", async ({ page }) => {
+  const key = "abcdefghijklmnopqrstuvwxyz123456";
+  await page.goto("/settings");
+  await page.getByTestId("link-free-data").click();
+  await expect(page.getByTestId("page-free-data")).toBeVisible();
+  await expect(page.getByTestId("free-key-state-FRED_API_KEY")).toHaveText("未設定");
+  await expect(page.getByTestId("free-fetch")).toBeDisabled();
+  await page.getByTestId("free-key-input-FRED_API_KEY").fill("wrong");
+  await page.getByTestId("free-key-save-FRED_API_KEY").click();
+  await expect(page.getByText("FRED の API キーの形式が正しくありません")).toBeVisible();
+  await page.getByTestId("free-key-input-FRED_API_KEY").fill(key);
+  await page.getByTestId("free-key-save-FRED_API_KEY").click();
+  await expect(page.getByTestId("free-key-state-FRED_API_KEY")).toHaveText("設定済み（アプリに保存）");
+  await expect(page.getByTestId("free-key-input-FRED_API_KEY")).toHaveValue("");
+  await expect(page.getByTestId("free-fetch")).toBeEnabled();
+  await page.reload();
+  await expect(page.getByTestId("free-key-state-FRED_API_KEY")).toHaveText("設定済み（アプリに保存）");
+  expect(await page.content()).not.toContain(key);
+  await page.getByText("アプリに保存したキーを削除").click();
+  await expect(page.getByTestId("free-key-state-FRED_API_KEY")).toHaveText("未設定");
+});
+
 test("銘柄のデータ品質と外部リンク（自動取得しない）", async ({ page }) => {
   await page.goto("/analysis/7203");
   await expect(page.getByTestId("stock-quality")).toContainText("サンプル");

@@ -171,6 +171,9 @@ export default function SettingsPage() {
         <Link href="/research" data-testid="link-research" className="col-span-2 grid min-h-[56px] place-items-center rounded-2xl border border-white/[0.08] bg-white/[0.04] text-sm font-bold">
           研究（予測モデルの検証・承認）
         </Link>
+        <Link href="/free-data" data-testid="link-free-data" className="col-span-2 grid min-h-[56px] place-items-center rounded-2xl border border-white/[0.08] bg-white/[0.04] text-sm font-bold">
+          無料データの取得（キーの登録）
+        </Link>
       </div>
 
       {health.data && (

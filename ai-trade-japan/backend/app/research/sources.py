@@ -15,7 +15,9 @@
 from __future__ import annotations
 
 import logging
+import re
 import os
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import date, datetime, time, timedelta, timezone
 from zoneinfo import ZoneInfo
@@ -162,15 +164,25 @@ class EstatTable:
     filters: dict  # 例: {"cdCat01": "0001"}（統計表ごとに異なる。e-Stat の画面で確認する）
 
 
-def estat_tables_from_env() -> list[EstatTable]:
-    """ESTAT_TABLES="JP_CPI:0003427113:cdCat01=0001;JP_IP:..." の形式（ID は利用者が e-Stat で確認して設定する）。"""
-    raw = os.environ.get("ESTAT_TABLES", "").strip()
+def parse_estat_tables(raw: str | None) -> list[EstatTable]:
+    """"JP_CPI:0003427113:cdCat01=0001;JP_IP:..." の形式（ID は利用者が e-Stat で確認して設定する）。
+
+    形式が正しくなければ ValueError。"""
     out = []
-    for part in filter(None, raw.split(";")):
-        code, sid, *rest = part.split(":")
-        filters = dict(kv.split("=", 1) for kv in (rest[0].split(",") if rest and rest[0] else []))
-        out.append(EstatTable(code, sid, code, filters))
+    for part in filter(None, (raw or "").strip().split(";")):
+        code, sid, *rest = part.strip().split(":")
+        if not re.fullmatch(r"[A-Z][A-Z0-9_]{1,30}", code) or not re.fullmatch(r"\d{6,12}", sid) or len(rest) > 1:
+            raise ValueError(f"e-Stat の統計表の指定が正しくありません：{part.strip()[:40]}")
+        pairs = rest[0].split(",") if rest and rest[0] else []
+        if any(not re.fullmatch(r"cd[A-Za-z0-9]+=[A-Za-z0-9_]+", kv) for kv in pairs):
+            raise ValueError(f"e-Stat の絞り込み条件が正しくありません：{part.strip()[:40]}")
+        out.append(EstatTable(code, sid, code, dict(kv.split("=", 1) for kv in pairs)))
     return out
+
+
+def estat_tables_from_env() -> list[EstatTable]:
+    """環境変数 ESTAT_TABLES から読む。"""
+    return parse_estat_tables(os.environ.get("ESTAT_TABLES"))
 
 
 def _estat_period(time_code: str) -> str | None:
@@ -186,7 +198,7 @@ def fetch_estat(db: Session, app_id: str | None, tables: list[EstatTable], clien
     if not app_id:
         return FetchResult("e-Stat", "skipped", "未取得：e-Stat のアプリケーションID（ESTAT_APP_ID）が設定されていません")
     if not tables:
-        return FetchResult("e-Stat", "skipped", "未取得：取得する統計表（ESTAT_TABLES）が設定されていません")
+        return FetchResult("e-Stat", "skipped", "未取得：取得する統計表（ESTAT_TABLES）が設定されていません（アプリの「無料データ」画面で設定できます）")
     c = client or httpx.Client(timeout=60, headers={"User-Agent": UA})
     fetched_at = now or datetime.now(timezone.utc)
     saved, details, errors = 0, {}, []
@@ -268,12 +280,19 @@ def fetch_edinet(db: Session, api_key: str | None, days: list[date], codes: set[
 
 
 def fetch_all(db: Session, codes: set[str], start: date, today: date, edinet_days: int = 30,
-              client: httpx.Client | None = None) -> list[FetchResult]:
-    """設定されているキーで取れる無料データをすべて取得する。キーがないものは「未取得」と報告する。"""
-    env = os.environ
+              client: httpx.Client | None = None, keys: Callable[[str], str | None] | None = None) -> list[FetchResult]:
+    """設定されているキーで取れる無料データをすべて取得する。キーがないものは「未取得」と報告する。
+
+    keys はキーの名前から値を返す関数（既定は環境変数）。"""
+    get = keys or os.environ.get
     days = [today - timedelta(days=i) for i in range(edinet_days)]
+    try:
+        tables = parse_estat_tables(get("ESTAT_TABLES"))
+        estat = fetch_estat(db, get("ESTAT_APP_ID"), tables, client)
+    except ValueError as e:
+        estat = FetchResult("e-Stat", "error", str(e))
     return [
-        fetch_fred(db, env.get("FRED_API_KEY"), start, client, env.get("FRED_THIRD_PARTY") == "1"),
-        fetch_estat(db, env.get("ESTAT_APP_ID"), estat_tables_from_env(), client),
-        fetch_edinet(db, env.get("EDINET_API_KEY"), days, codes, client),
+        fetch_fred(db, get("FRED_API_KEY"), start, client, os.environ.get("FRED_THIRD_PARTY") == "1"),
+        estat,
+        fetch_edinet(db, get("EDINET_API_KEY"), days, codes, client),
     ]

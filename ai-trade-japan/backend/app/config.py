@@ -40,6 +40,8 @@ class Config:
     research_sync_training: bool = field(default_factory=lambda: os.environ.get("RESEARCH_SYNC_TRAINING", "0") == "1")
     # ザラ場中に最終データがこの秒数より古いと「データが古い」（新規の候補を出さない）
     stale_after_sec: int = field(default_factory=lambda: int(os.environ.get("STALE_AFTER_SEC", "180")))
+    # 無料データ（FRED・e-Stat・EDINET）のキーを画面から登録したときの保存先（バックエンドのみ。所有者だけが読める）
+    free_keys_file: str = field(default_factory=lambda: os.environ.get("FREE_KEYS_FILE", "./data/free_keys.json"))
     # テスト・デモ用：現在時刻を固定する（例 2026-12-08T10:30:00+09:00）
     fixed_now: str | None = field(default_factory=lambda: os.environ.get("FIXED_NOW") or None)
 
