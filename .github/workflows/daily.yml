@@ -50,6 +50,9 @@ jobs:
 
   deploy:
     needs: collect
+    concurrency:
+      group: pages-deploy
+      cancel-in-progress: false
     if: always() && needs.collect.result != 'failure'
     runs-on: ubuntu-latest
     environment:
@@ -63,6 +66,17 @@ jobs:
         with:
           node-version: 22
       - run: npm run build:site
+      # AI TRADE JAPAN（/ai-trade/）も一緒に公開する（Pages は1つのサイトのため、ここで作らないと消える）
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: AI TRADE JAPAN（閲覧専用版）を作る
+        continue-on-error: true # 失敗しても既存のサイトは公開する
+        env:
+          DATA_SOURCES: ${{ vars.ATJ_DATA_SOURCES || 'sample' }}
+          JQUANTS_API_KEY: ${{ secrets.JQUANTS_API_KEY }}
+          JQUANTS_PLAN: ${{ vars.ATJ_JQUANTS_PLAN || 'free' }}
+        run: bash ai-trade-japan/scripts/build-pages.sh _site/ai-trade "/${{ github.event.repository.name }}/ai-trade"
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
