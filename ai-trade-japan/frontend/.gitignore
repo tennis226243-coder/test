@@ -5,3 +5,4 @@ out/
 .env.local
 test-results/
 playwright-report/
+public/data/

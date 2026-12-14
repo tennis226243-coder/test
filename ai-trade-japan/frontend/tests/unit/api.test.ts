@@ -58,3 +58,16 @@ describe("api", () => {
     expect(h.get("Content-Type")).toBe("application/json");
   });
 });
+
+describe("閲覧専用版のファイル名（backend/scripts/build_static.py と同じ規則）", () => {
+  it("staticKey", async () => {
+    const { staticKey } = await import("@/lib/api");
+    expect(staticKey("/status")).toBe("status");
+    expect(staticKey("/screening?v=3")).toBe("screening");
+    expect(staticKey("/stocks/7203/bars?tf=5m")).toBe("stocks__7203__bars--tf-5m");
+    expect(staticKey("/notifications?limit=100")).toBe("notifications--limit-100");
+    expect(staticKey("/stocks/7203/forecast?steps=6&v=2")).toBe("stocks__7203__forecast--steps-6");
+    expect(staticKey("/x?b=2&a=1")).toBe("x--a-1_b-2");
+    expect(staticKey("/a b")).toBe("a~20b");
+  });
+});

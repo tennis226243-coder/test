@@ -1,0 +1,48 @@
+name: ai-trade
+
+# AI TRADE JAPAN の閲覧専用版（GitHub Pages の /ai-trade/）を作り直して公開する。
+# GitHub Pages は1つのサイトなので、既存のサイト（site/）も一緒に作って公開する。
+on:
+  schedule:
+    - cron: '10 8 * * 1-5' # UTC 8:10 = 日本時間 平日 17:10（日足の更新 16:30 頃の後）
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['ai-trade-japan/**', '.github/workflows/ai-trade.yml']
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: 既存のサイト（日次の予測）を作る
+        run: npm run build:site
+      - name: AI TRADE JAPAN（閲覧専用版）を作る
+        env:
+          DATA_SOURCES: ${{ vars.ATJ_DATA_SOURCES || 'sample' }}
+          JQUANTS_API_KEY: ${{ secrets.JQUANTS_API_KEY }}
+          JQUANTS_PLAN: ${{ vars.ATJ_JQUANTS_PLAN || 'free' }}
+        run: bash ai-trade-japan/scripts/build-pages.sh _site/ai-trade "/${{ github.event.repository.name }}/ai-trade"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

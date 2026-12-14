@@ -1,6 +1,6 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { api, ApiError, getToken, put } from "@/lib/api";
+import { api, ApiError, getToken, put, STATIC_MODE } from "@/lib/api";
 import type { DataStatus, Mode, Notice, Settings } from "@/lib/types";
 
 interface StatusResponse extends DataStatus {
@@ -73,6 +73,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   // WebSocket：新しい通知をすぐ表示する（つながらない場合は上の定期取得で補う）
   useEffect(() => {
+    if (STATIC_MODE) return; // 閲覧専用版にはサーバーがない
     let ws: WebSocket | null = null;
     let closed = false;
     let retry: ReturnType<typeof setTimeout> | undefined;
@@ -117,7 +118,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [toast, refreshStatus]);
 
   useEffect(() => {
-    if ("serviceWorker" in navigator && process.env.NODE_ENV === "production") {
+    // 閲覧専用版ではサービスワーカーを使わない（公開先のパスが違い、殻のキャッシュが合わないため）
+    if (!STATIC_MODE && "serviceWorker" in navigator && process.env.NODE_ENV === "production") {
       navigator.serviceWorker.register("/sw.js").catch(() => undefined);
     }
   }, []);

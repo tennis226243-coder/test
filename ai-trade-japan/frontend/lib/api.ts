@@ -1,4 +1,50 @@
 // バックエンド API の呼び出し。エラーは日本語のメッセージを持つ ApiError にそろえる。
+//
+// 閲覧専用版（GitHub Pages）では、GitHub Actions が作った JSON（data/ 以下）を読む。変更系の操作はできない。
+
+/** 閲覧専用版（静的ファイル）として動いているか。 */
+export const STATIC_MODE = process.env.NEXT_PUBLIC_STATIC === "1";
+/** 公開先のパス（例 /test/ai-trade）。通常版は空。 */
+export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+export const STATIC_READONLY_MESSAGE = "閲覧専用版（GitHub Pages）のため、この操作はできません";
+
+/**
+ * API のパスを、閲覧専用版の JSON ファイル名にする（backend/scripts/build_static.py と同じ規則）。
+ * 画面の再読み込み用の v は除き、ほかの値は名前順に並べる。
+ */
+export function staticKey(path: string): string {
+  const [p, q = ""] = path.split("?", 2) as [string, string?];
+  const params = new URLSearchParams(q);
+  params.delete("v");
+  const pairs = [...params.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+  const base = p.replace(/^\/+/, "").replace(/\/+$/, "").replace(/\//g, "__") || "index";
+  const tail = pairs.map(([k, v]) => `${k}-${v}`).join("_");
+  return (tail ? `${base}--${tail}` : base).replace(/[^A-Za-z0-9_\-.]/g, (c) => `~${c.charCodeAt(0).toString(16)}`);
+}
+
+async function staticApi<T>(path: string, init: RequestInit): Promise<T> {
+  if ((init.method ?? "GET").toUpperCase() !== "GET") throw new ApiError(STATIC_READONLY_MESSAGE, 405);
+  const search = path.match(/^\/stocks\?q=(.*)$/);
+  const key = search ? "stocks" : staticKey(path);
+  let res: Response;
+  try {
+    res = await fetch(`${BASE_PATH}/data/${key}.json`, { cache: "no-cache" });
+  } catch {
+    throw new ApiError("データを読み込めません（通信を確認してください）", 0);
+  }
+  if (res.status === 404) throw new ApiError("閲覧専用版にはこのデータがありません", 404);
+  if (!res.ok) throw new ApiError(`データを読み込めません（${res.status}）`, res.status);
+  const body = (await res.json()) as unknown;
+  if (body && typeof body === "object" && "__status" in body) {
+    const b = body as { __status: number; detail?: unknown };
+    throw new ApiError(typeof b.detail === "string" ? b.detail : `エラー（${b.__status}）`, b.__status, body);
+  }
+  if (search) {
+    const q = decodeURIComponent(search[1] ?? "").trim();
+    return (body as { code: string; name: string }[]).filter((s) => !q || s.code.includes(q) || s.name.includes(q)) as T;
+  }
+  return body as T;
+}
 
 const TOKEN_KEY = "atj.accessToken";
 let memoryToken = "";
@@ -44,6 +90,7 @@ function messageFor(status: number, detail: unknown): string {
 }
 
 export async function api<T>(path: string, init: RequestInit & { timeoutMs?: number } = {}): Promise<T> {
+  if (STATIC_MODE) return staticApi<T>(path, init);
   const { timeoutMs = 20000, ...rest } = init;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
