@@ -1,112 +1,52 @@
 {
- "updatedAt": "2026-12-19T01:05:14.815Z",
+ "updatedAt": "2026-12-22T03:09:22.286Z",
  "byHorizon": {
   "1d": {
-   "n": 171,
+   "n": 178,
    "hits": 38,
-   "hitRate": 0.2222222222222222,
-   "inRangeRate": 0.6900584795321637
+   "hitRate": 0.21348314606741572,
+   "inRangeRate": 0.6910112359550562
   },
   "1w": {
-   "n": 154,
-   "hits": 39,
-   "hitRate": 0.2532467532467532,
-   "inRangeRate": 0.6428571428571429
+   "n": 160,
+   "hits": 40,
+   "hitRate": 0.25,
+   "inRangeRate": 0.61875
   },
   "1m": {
-   "n": 71,
+   "n": 79,
    "hits": 20,
-   "hitRate": 0.28169014084507044,
-   "inRangeRate": 0.8169014084507042
+   "hitRate": 0.25316455696202533,
+   "inRangeRate": 0.810126582278481
   }
  },
  "bySymbol": {
-  "^GSPC": {
+  "^N225": {
    "1d": {
-    "n": 32,
-    "hits": 7,
-    "hitRate": 0.21875,
-    "inRangeRate": 0.71875
-   },
-   "1w": {
-    "n": 29,
-    "hits": 8,
-    "hitRate": 0.27586206896551724,
-    "inRangeRate": 0.6551724137931034
-   },
-   "1m": {
-    "n": 14,
-    "hits": 1,
-    "hitRate": 0.07142857142857142,
-    "inRangeRate": 0.7142857142857143
-   }
-  },
-  "^IXIC": {
-   "1d": {
-    "n": 32,
+    "n": 25,
     "hits": 5,
-    "hitRate": 0.15625,
-    "inRangeRate": 0.71875
+    "hitRate": 0.2,
+    "inRangeRate": 0.68
    },
    "1w": {
-    "n": 29,
-    "hits": 8,
-    "hitRate": 0.27586206896551724,
-    "inRangeRate": 0.7931034482758621
-   },
-   "1m": {
-    "n": 14,
-    "hits": 3,
-    "hitRate": 0.21428571428571427,
-    "inRangeRate": 0.9285714285714286
-   }
-  },
-  "^DJI": {
-   "1d": {
-    "n": 32,
-    "hits": 8,
-    "hitRate": 0.25,
-    "inRangeRate": 0.65625
-   },
-   "1w": {
-    "n": 29,
-    "hits": 4,
-    "hitRate": 0.13793103448275862,
-    "inRangeRate": 0.5517241379310345
-   },
-   "1m": {
-    "n": 14,
-    "hits": 7,
+    "n": 22,
+    "hits": 11,
     "hitRate": 0.5,
-    "inRangeRate": 0.6428571428571429
-   }
-  },
-  "IONQ": {
-   "1d": {
-    "n": 28,
-    "hits": 6,
-    "hitRate": 0.21428571428571427,
-    "inRangeRate": 0.6785714285714286
-   },
-   "1w": {
-    "n": 24,
-    "hits": 1,
-    "hitRate": 0.041666666666666664,
-    "inRangeRate": 0.4166666666666667
+    "inRangeRate": 0.7272727272727273
    },
    "1m": {
-    "n": 10,
-    "hits": 3,
-    "hitRate": 0.3,
-    "inRangeRate": 0.7
+    "n": 12,
+    "hits": 4,
+    "hitRate": 0.3333333333333333,
+    "inRangeRate": 0.9166666666666666
    }
   },
   "1306.T": {
    "1d": {
-    "n": 24,
+    "n": 25,
     "hits": 7,
-    "hitRate": 0.2916666666666667,
-    "inRangeRate": 0.7083333333333334
+    "hitRate": 0.28,
+    "inRangeRate": 0.68
    },
    "1w": {
     "n": 22,
@@ -115,34 +55,192 @@
     "inRangeRate": 0.6818181818181818
    },
    "1m": {
-    "n": 10,
+    "n": 11,
     "hits": 2,
-    "hitRate": 0.2,
+    "hitRate": 0.18181818181818182,
     "inRangeRate": 1
    }
   },
-  "^N225": {
+  "^GSPC": {
    "1d": {
-    "n": 23,
-    "hits": 5,
-    "hitRate": 0.21739130434782608,
-    "inRangeRate": 0.6521739130434783
+    "n": 33,
+    "hits": 7,
+    "hitRate": 0.21212121212121213,
+    "inRangeRate": 0.7272727272727273
    },
    "1w": {
-    "n": 21,
-    "hits": 11,
-    "hitRate": 0.5238095238095238,
-    "inRangeRate": 0.7619047619047619
+    "n": 30,
+    "hits": 8,
+    "hitRate": 0.26666666666666666,
+    "inRangeRate": 0.6333333333333333
    },
    "1m": {
-    "n": 9,
+    "n": 15,
+    "hits": 1,
+    "hitRate": 0.06666666666666667,
+    "inRangeRate": 0.7333333333333333
+   }
+  },
+  "^IXIC": {
+   "1d": {
+    "n": 33,
+    "hits": 5,
+    "hitRate": 0.15151515151515152,
+    "inRangeRate": 0.7272727272727273
+   },
+   "1w": {
+    "n": 30,
+    "hits": 8,
+    "hitRate": 0.26666666666666666,
+    "inRangeRate": 0.7666666666666667
+   },
+   "1m": {
+    "n": 15,
+    "hits": 3,
+    "hitRate": 0.2,
+    "inRangeRate": 0.9333333333333333
+   }
+  },
+  "^DJI": {
+   "1d": {
+    "n": 33,
+    "hits": 8,
+    "hitRate": 0.24242424242424243,
+    "inRangeRate": 0.6666666666666666
+   },
+   "1w": {
+    "n": 30,
     "hits": 4,
-    "hitRate": 0.4444444444444444,
-    "inRangeRate": 1
+    "hitRate": 0.13333333333333333,
+    "inRangeRate": 0.5333333333333333
+   },
+   "1m": {
+    "n": 15,
+    "hits": 7,
+    "hitRate": 0.4666666666666667,
+    "inRangeRate": 0.6666666666666666
+   }
+  },
+  "IONQ": {
+   "1d": {
+    "n": 29,
+    "hits": 6,
+    "hitRate": 0.20689655172413793,
+    "inRangeRate": 0.6551724137931034
+   },
+   "1w": {
+    "n": 26,
+    "hits": 2,
+    "hitRate": 0.07692307692307693,
+    "inRangeRate": 0.38461538461538464
+   },
+   "1m": {
+    "n": 11,
+    "hits": 3,
+    "hitRate": 0.2727272727272727,
+    "inRangeRate": 0.6363636363636364
    }
   }
  },
  "recent": [
+  {
+   "date": "2026-12-19",
+   "symbol": "^N225",
+   "horizon": "1d",
+   "direction": "flat",
+   "expectedPct": -0.1674387761652828,
+   "rangePct": [
+    -2.4758295721834718,
+    2.140952019852906
+   ],
+   "actualPct": 1.1986599291010425,
+   "hit": false,
+   "inRange": true
+  },
+  {
+   "date": "2026-12-19",
+   "symbol": "1306.T",
+   "horizon": "1d",
+   "direction": "flat",
+   "expectedPct": -0.08308706673109185,
+   "rangePct": [
+    -1.76005682222147,
+    1.5938826887592863
+   ],
+   "actualPct": 2.3250122923268446,
+   "hit": false,
+   "inRange": false
+  },
+  {
+   "date": "2026-12-19",
+   "symbol": "^GSPC",
+   "horizon": "1d",
+   "direction": "down",
+   "expectedPct": -0.3295392823977893,
+   "rangePct": [
+    -2.221057665548479,
+    1.5619791007529003
+   ],
+   "actualPct": 0.6550871911447986,
+   "hit": false,
+   "inRange": true
+  },
+  {
+   "date": "2026-12-19",
+   "symbol": "^IXIC",
+   "horizon": "1d",
+   "direction": "down",
+   "expectedPct": -0.561525689833312,
+   "rangePct": [
+    -3.1162682108171436,
+    1.9932168311505198
+   ],
+   "actualPct": 0.5187342635984082,
+   "hit": false,
+   "inRange": true
+  },
+  {
+   "date": "2026-12-19",
+   "symbol": "^DJI",
+   "horizon": "1d",
+   "direction": "flat",
+   "expectedPct": -0.17610522610716436,
+   "rangePct": [
+    -1.5719997134376582,
+    1.2197892612233296
+   ],
+   "actualPct": 0.4542630448648888,
+   "hit": false,
+   "inRange": true
+  },
+  {
+   "date": "2026-12-19",
+   "symbol": "IONQ",
+   "horizon": "1d",
+   "direction": "flat",
+   "expectedPct": 0.4998371038067117,
+   "rangePct": [
+    -6.712408838597664,
+    7.712083046211088
+   ],
+   "actualPct": 11.10439355026438,
+   "hit": false,
+   "inRange": false
+  },
+  {
+   "date": "2026-12-18",
+   "symbol": "^N225",
+   "horizon": "1d",
+   "direction": "flat",
+   "expectedPct": -0.30356731544458887,
+   "rangePct": [
+    -2.745929530696267,
+    2.1387948998070896
+   ],
+   "actualPct": 1.116306759024699,
+   "hit": false,
+   "inRange": true
+  },
   {
    "date": "2026-12-18",
    "symbol": "^GSPC",
@@ -313,6 +411,20 @@
   },
   {
    "date": "2026-12-16",
+   "symbol": "^GSPC",
+   "horizon": "1w",
+   "direction": "down",
+   "expectedPct": -0.7760257069775448,
+   "rangePct": [
+    -4.71553186692612,
+    3.1634804529710303
+   ],
+   "actualPct": 5.219785213241779,
+   "hit": false,
+   "inRange": false
+  },
+  {
+   "date": "2026-12-16",
    "symbol": "^IXIC",
    "horizon": "1d",
    "direction": "flat",
@@ -327,6 +439,20 @@
   },
   {
    "date": "2026-12-16",
+   "symbol": "^IXIC",
+   "horizon": "1w",
+   "direction": "down",
+   "expectedPct": -0.8577755048537755,
+   "rangePct": [
+    -6.269735946643634,
+    4.554184936936083
+   ],
+   "actualPct": 7.330007843084685,
+   "hit": false,
+   "inRange": false
+  },
+  {
+   "date": "2026-12-16",
    "symbol": "^DJI",
    "horizon": "1d",
    "direction": "flat",
@@ -336,6 +462,20 @@
     1.3796888743197373
    ],
    "actualPct": -1.6207141093848687,
+   "hit": false,
+   "inRange": false
+  },
+  {
+   "date": "2026-12-16",
+   "symbol": "^DJI",
+   "horizon": "1w",
+   "direction": "down",
+   "expectedPct": -0.6829671475230695,
+   "rangePct": [
+    -3.7601289658143267,
+    2.394194670768188
+   ],
+   "actualPct": 2.681009046072824,
    "hit": false,
    "inRange": false
   },
@@ -354,6 +494,20 @@
    "inRange": true
   },
   {
+   "date": "2026-12-16",
+   "symbol": "IONQ",
+   "horizon": "1w",
+   "direction": "up",
+   "expectedPct": 3.446293869172644,
+   "rangePct": [
+    -13.38831701655642,
+    20.280904754901705
+   ],
+   "actualPct": 27.57042263689744,
+   "hit": true,
+   "inRange": false
+  },
+  {
    "date": "2026-12-12",
    "symbol": "^N225",
    "horizon": "1d",
@@ -366,6 +520,20 @@
    "actualPct": 1.9438144910542077,
    "hit": false,
    "inRange": true
+  },
+  {
+   "date": "2026-12-12",
+   "symbol": "^N225",
+   "horizon": "1w",
+   "direction": "flat",
+   "expectedPct": -0.08908501195254925,
+   "rangePct": [
+    -5.085690772916951,
+    4.907520749011853
+   ],
+   "actualPct": 5.068638907097589,
+   "hit": false,
+   "inRange": false
   },
   {
    "date": "2026-12-12",
@@ -492,6 +660,20 @@
    "actualPct": -2.0689668326542288,
    "hit": false,
    "inRange": true
+  },
+  {
+   "date": "2026-12-12",
+   "symbol": "IONQ",
+   "horizon": "1w",
+   "direction": "flat",
+   "expectedPct": 1.9817548888545071,
+   "rangePct": [
+    -15.145825468834875,
+    19.10933524654389
+   ],
+   "actualPct": 26.62069386449353,
+   "hit": false,
+   "inRange": false
   },
   {
    "date": "2026-12-11",
@@ -1358,188 +1540,6 @@
     3.229683826716733
    ],
    "actualPct": -3.925731201033833,
-   "hit": false,
-   "inRange": false
-  },
-  {
-   "date": "2026-12-04",
-   "symbol": "IONQ",
-   "horizon": "1d",
-   "direction": "flat",
-   "expectedPct": -0.3957472995291496,
-   "rangePct": [
-    -9.695390250227517,
-    8.903895651169217
-   ],
-   "actualPct": -10.536950585573656,
-   "hit": false,
-   "inRange": false
-  },
-  {
-   "date": "2026-12-04",
-   "symbol": "IONQ",
-   "horizon": "1w",
-   "direction": "flat",
-   "expectedPct": 2.785992485631974,
-   "rangePct": [
-    -18.0086413186063,
-    23.580626289870246
-   ],
-   "actualPct": -13.337179599562498,
-   "hit": false,
-   "inRange": true
-  },
-  {
-   "date": "2026-12-03",
-   "symbol": "^N225",
-   "horizon": "1d",
-   "direction": "flat",
-   "expectedPct": -0.11143608131772172,
-   "rangePct": [
-    -2.691377146789223,
-    2.4685049841537796
-   ],
-   "actualPct": 0.45874409702144625,
-   "hit": true,
-   "inRange": true
-  },
-  {
-   "date": "2026-12-03",
-   "symbol": "^N225",
-   "horizon": "1w",
-   "direction": "flat",
-   "expectedPct": -0.1932262242561803,
-   "rangePct": [
-    -5.962149824593692,
-    5.575697376081332
-   ],
-   "actualPct": -0.5691634342103069,
-   "hit": true,
-   "inRange": true
-  },
-  {
-   "date": "2026-12-03",
-   "symbol": "1306.T",
-   "horizon": "1d",
-   "direction": "flat",
-   "expectedPct": -0.15330473531711977,
-   "rangePct": [
-    -2.395829680152616,
-    2.089220209518376
-   ],
-   "actualPct": 0.21897661714949113,
-   "hit": true,
-   "inRange": true
-  },
-  {
-   "date": "2026-12-03",
-   "symbol": "1306.T",
-   "horizon": "1w",
-   "direction": "flat",
-   "expectedPct": -0.1708183152127796,
-   "rangePct": [
-    -5.1852565331039155,
-    4.8436199026783555
-   ],
-   "actualPct": -0.34063111836603044,
-   "hit": true,
-   "inRange": true
-  },
-  {
-   "date": "2026-12-03",
-   "symbol": "^GSPC",
-   "horizon": "1d",
-   "direction": "flat",
-   "expectedPct": -0.16564222758744002,
-   "rangePct": [
-    -2.193467724844858,
-    1.8621832696699778
-   ],
-   "actualPct": 0.03498186239241363,
-   "hit": true,
-   "inRange": true
-  },
-  {
-   "date": "2026-12-03",
-   "symbol": "^GSPC",
-   "horizon": "1w",
-   "direction": "flat",
-   "expectedPct": -0.31628449874891756,
-   "rangePct": [
-    -4.850640157123817,
-    4.218071159625983
-   ],
-   "actualPct": -1.962888755237302,
-   "hit": false,
-   "inRange": true
-  },
-  {
-   "date": "2026-12-03",
-   "symbol": "^IXIC",
-   "horizon": "1d",
-   "direction": "flat",
-   "expectedPct": -0.20431763144941145,
-   "rangePct": [
-    -2.917234135861957,
-    2.508598872963134
-   ],
-   "actualPct": 0.4738128379879081,
-   "hit": true,
-   "inRange": true
-  },
-  {
-   "date": "2026-12-03",
-   "symbol": "^IXIC",
-   "horizon": "1w",
-   "direction": "flat",
-   "expectedPct": -0.3184469628259429,
-   "rangePct": [
-    -6.384712683973503,
-    5.747818758321617
-   ],
-   "actualPct": -2.4043225064187435,
-   "hit": false,
-   "inRange": true
-  },
-  {
-   "date": "2026-12-03",
-   "symbol": "^DJI",
-   "horizon": "1d",
-   "direction": "flat",
-   "expectedPct": -0.15109598816531783,
-   "rangePct": [
-    -1.8144963316699325,
-    1.512304355339297
-   ],
-   "actualPct": -0.25782916268469735,
-   "hit": true,
-   "inRange": true
-  },
-  {
-   "date": "2026-12-03",
-   "symbol": "^DJI",
-   "horizon": "1w",
-   "direction": "flat",
-   "expectedPct": -0.2720234558303997,
-   "rangePct": [
-    -3.9914996977032184,
-    3.4474527860424193
-   ],
-   "actualPct": -1.0800294775054287,
-   "hit": false,
-   "inRange": true
-  },
-  {
-   "date": "2026-12-03",
-   "symbol": "IONQ",
-   "horizon": "1d",
-   "direction": "flat",
-   "expectedPct": 1.1357890254421477,
-   "rangePct": [
-    -7.145910154309838,
-    9.417488205194132
-   ],
-   "actualPct": 24.44763976648323,
    "hit": false,
    "inRange": false
   }
