@@ -1,0 +1,707 @@
+{
+ "date": "2026-12-26",
+ "assets": [
+  {
+   "symbol": "^N225",
+   "asOf": "2026-12-24",
+   "last": 60615.390625,
+   "vol20": 0.017122405531285176,
+   "prediction": {
+    "1d": {
+     "days": 1,
+     "score": 0.039975205758488064,
+     "direction": "flat",
+     "expectedPct": 0.06844716841933991,
+     "rangePct": [
+      -1.6437933847091777,
+      1.7806877215478576
+     ],
+     "confidence": "mid",
+     "contributions": [
+      {
+       "key": "rsi",
+       "weight": 0.175,
+       "score": -0.04541774410597682
+      },
+      {
+       "key": "bollinger",
+       "weight": 0.175,
+       "score": -0.3756218772382307
+      },
+      {
+       "key": "maShort",
+       "weight": 0.075,
+       "score": 0.5784748591871971
+      },
+      {
+       "key": "macd",
+       "weight": 0.075,
+       "score": 0.5438694378388033
+      },
+      {
+       "key": "news",
+       "weight": 0.5,
+       "score": 0.0589626344335487
+      }
+     ]
+    },
+    "1w": {
+     "days": 5,
+     "score": 0.189139773067001,
+     "direction": "up",
+     "expectedPct": 0.7241568523711721,
+     "rangePct": [
+      -3.1045294182560337,
+      4.552843122998378
+     ],
+     "confidence": "high",
+     "contributions": [
+      {
+       "key": "macd",
+       "weight": 0.175,
+       "score": 0.5438694378388033
+      },
+      {
+       "key": "maShort",
+       "weight": 0.175,
+       "score": 0.5784748591871971
+      },
+      {
+       "key": "rsi",
+       "weight": 0.075,
+       "score": -0.04541774410597682
+      },
+      {
+       "key": "bollinger",
+       "weight": 0.075,
+       "score": -0.3756218772382307
+      },
+      {
+       "key": "news",
+       "weight": 0.5,
+       "score": 0.04861498537653301
+      }
+     ]
+    },
+    "1m": {
+     "days": 21,
+     "score": -0.33194658367404783,
+     "direction": "down",
+     "expectedPct": -2.604609555268385,
+     "rangePct": [
+      -10.451081497952874,
+      5.241862387416103
+     ],
+     "confidence": "mid",
+     "contributions": [
+      {
+       "key": "maLong",
+       "weight": 0.21,
+       "score": -0.3252343438244901
+      },
+      {
+       "key": "slope",
+       "weight": 0.21,
+       "score": -0.8407220070404895
+      },
+      {
+       "key": "ma75",
+       "weight": 0.18,
+       "score": -0.5689038028900506
+      },
+      {
+       "key": "news",
+       "weight": 0.4,
+       "score": 0.038267336319517335
+      }
+     ]
+    }
+   }
+  },
+  {
+   "symbol": "1306.T",
+   "asOf": "2026-12-25",
+   "last": 411.20001220703125,
+   "vol20": 0.013578094771507372,
+   "prediction": {
+    "1d": {
+     "days": 1,
+     "score": 0.02737683530726994,
+     "direction": "flat",
+     "expectedPct": 0.037172526434606036,
+     "rangePct": [
+      -1.320636950716131,
+      1.3949820035853433
+     ],
+     "confidence": "mid",
+     "contributions": [
+      {
+       "key": "rsi",
+       "weight": 0.175,
+       "score": -0.06671484433838273
+      },
+      {
+       "key": "bollinger",
+       "weight": 0.175,
+       "score": -0.34483024376719995
+      },
+      {
+       "key": "maShort",
+       "weight": 0.075,
+       "score": 0.46552231058032145
+      },
+      {
+       "key": "macd",
+       "weight": 0.075,
+       "score": 0.46668980287264605
+      },
+      {
+       "key": "news",
+       "weight": 0.5,
+       "score": 0.0589626344335487
+      }
+     ]
+    },
+    "1w": {
+     "days": 5,
+     "score": 0.15657873093461713,
+     "direction": "up",
+     "expectedPct": 0.4753971858694946,
+     "rangePct": [
+      -2.5607571055330016,
+      3.5115514772719907
+     ],
+     "confidence": "high",
+     "contributions": [
+      {
+       "key": "macd",
+       "weight": 0.175,
+       "score": 0.46668980287264605
+      },
+      {
+       "key": "maShort",
+       "weight": 0.175,
+       "score": 0.46552231058032145
+      },
+      {
+       "key": "rsi",
+       "weight": 0.075,
+       "score": -0.06671484433838273
+      },
+      {
+       "key": "bollinger",
+       "weight": 0.075,
+       "score": -0.34483024376719995
+      },
+      {
+       "key": "news",
+       "weight": 0.5,
+       "score": 0.04861498537653301
+      }
+     ]
+    },
+    "1m": {
+     "days": 21,
+     "score": -0.16005293596746994,
+     "direction": "down",
+     "expectedPct": -0.9958917349416582,
+     "rangePct": [
+      -7.218156443313323,
+      5.226372973430007
+     ],
+     "confidence": "low",
+     "contributions": [
+      {
+       "key": "maLong",
+       "weight": 0.21,
+       "score": 0.04680758381935327
+      },
+      {
+       "key": "slope",
+       "weight": 0.21,
+       "score": -0.6379214144860685
+      },
+      {
+       "key": "ma75",
+       "weight": 0.18,
+       "score": -0.2845887003070371
+      },
+      {
+       "key": "news",
+       "weight": 0.4,
+       "score": 0.038267336319517335
+      }
+     ]
+    }
+   }
+  },
+  {
+   "symbol": "^GSPC",
+   "asOf": "2026-12-24",
+   "last": 7430.93017578125,
+   "vol20": 0.01327167404788339,
+   "prediction": {
+    "1d": {
+     "days": 1,
+     "score": -0.07630621875650614,
+     "direction": "flat",
+     "expectedPct": -0.10127112631628354,
+     "rangePct": [
+      -1.4284385311046226,
+      1.2258962784720555
+     ],
+     "confidence": "high",
+     "contributions": [
+      {
+       "key": "rsi",
+       "weight": 0.175,
+       "score": -0.1413063809188479
+      },
+      {
+       "key": "bollinger",
+       "weight": 0.175,
+       "score": -0.5982526704557982
+      },
+      {
+       "key": "maShort",
+       "weight": 0.075,
+       "score": 0.604391276421728
+      },
+      {
+       "key": "macd",
+       "weight": 0.075,
+       "score": 0.7420569696065183
+      },
+      {
+       "key": "news",
+       "weight": 0.5,
+       "score": -0.0957340064361231
+      }
+     ]
+    },
+    "1w": {
+     "days": 5,
+     "score": 0.13345759934351212,
+     "direction": "flat",
+     "expectedPct": 0.3960536476356466,
+     "rangePct": [
+      -2.5715828869930593,
+      3.3636901822643526
+     ],
+     "confidence": "low",
+     "contributions": [
+      {
+       "key": "macd",
+       "weight": 0.175,
+       "score": 0.7420569696065183
+      },
+      {
+       "key": "maShort",
+       "weight": 0.175,
+       "score": 0.604391276421728
+      },
+      {
+       "key": "rsi",
+       "weight": 0.075,
+       "score": -0.1413063809188479
+      },
+      {
+       "key": "bollinger",
+       "weight": 0.075,
+       "score": -0.5982526704557982
+      },
+      {
+       "key": "news",
+       "weight": 0.5,
+       "score": -0.09340782971666499
+      }
+     ]
+    },
+    "1m": {
+     "days": 21,
+     "score": -0.2311055009078086,
+     "direction": "down",
+     "expectedPct": -1.4055478565044637,
+     "rangePct": [
+      -7.487392948825125,
+      4.676297235816197
+     ],
+     "confidence": "high",
+     "contributions": [
+      {
+       "key": "maLong",
+       "weight": 0.21,
+       "score": 0.029269516666346473
+      },
+      {
+       "key": "slope",
+       "weight": 0.21,
+       "score": -0.7450226369617039
+      },
+      {
+       "key": "ma75",
+       "weight": 0.18,
+       "score": -0.2464704691494489
+      },
+      {
+       "key": "news",
+       "weight": 0.4,
+       "score": -0.09108165299720687
+      }
+     ]
+    }
+   }
+  },
+  {
+   "symbol": "^IXIC",
+   "asOf": "2026-12-24",
+   "last": 25187.150390625,
+   "vol20": 0.016865350259195812,
+   "prediction": {
+    "1d": {
+     "days": 1,
+     "score": -0.08716071589415753,
+     "direction": "flat",
+     "expectedPct": -0.1469996002397222,
+     "rangePct": [
+      -1.8335346261593035,
+      1.539535425679859
+     ],
+     "confidence": "high",
+     "contributions": [
+      {
+       "key": "rsi",
+       "weight": 0.175,
+       "score": -0.15436132760530824
+      },
+      {
+       "key": "bollinger",
+       "weight": 0.175,
+       "score": -0.7402687971581123
+      },
+      {
+       "key": "maShort",
+       "weight": 0.075,
+       "score": 0.782382940964792
+      },
+      {
+       "key": "macd",
+       "weight": 0.075,
+       "score": 0.7811711811352433
+      },
+      {
+       "key": "news",
+       "weight": 0.5,
+       "score": -0.0957340064361231
+      }
+     ]
+    },
+    "1w": {
+     "days": 5,
+     "score": 0.15982079715191713,
+     "direction": "up",
+     "expectedPct": 0.6027173032737598,
+     "rangePct": [
+      -3.1684896611167934,
+      4.3739242676643135
+     ],
+     "confidence": "low",
+     "contributions": [
+      {
+       "key": "macd",
+       "weight": 0.175,
+       "score": 0.7811711811352433
+      },
+      {
+       "key": "maShort",
+       "weight": 0.175,
+       "score": 0.782382940964792
+      },
+      {
+       "key": "rsi",
+       "weight": 0.075,
+       "score": -0.15436132760530824
+      },
+      {
+       "key": "bollinger",
+       "weight": 0.075,
+       "score": -0.7402687971581123
+      },
+      {
+       "key": "news",
+       "weight": 0.5,
+       "score": -0.09340782971666499
+      }
+     ]
+    },
+    "1m": {
+     "days": 21,
+     "score": -0.2980136275401173,
+     "direction": "down",
+     "expectedPct": -2.303250299524987,
+     "rangePct": [
+      -10.031924717995777,
+      5.425424118945804
+     ],
+     "confidence": "high",
+     "contributions": [
+      {
+       "key": "maLong",
+       "weight": 0.21,
+       "score": -0.21323555074359432
+      },
+      {
+       "key": "slope",
+       "weight": 0.21,
+       "score": -0.8117707288435232
+      },
+      {
+       "key": "ma75",
+       "weight": 0.18,
+       "score": -0.25738693126633244
+      },
+      {
+       "key": "news",
+       "weight": 0.4,
+       "score": -0.09108165299720687
+      }
+     ]
+    }
+   }
+  },
+  {
+   "symbol": "^DJI",
+   "asOf": "2026-12-24",
+   "last": 50539.1484375,
+   "vol20": 0.011468156627285859,
+   "prediction": {
+    "1d": {
+     "days": 1,
+     "score": -0.06262365536230466,
+     "direction": "flat",
+     "expectedPct": -0.07181778882680798,
+     "rangePct": [
+      -1.2186334515553938,
+      1.074997873901778
+     ],
+     "confidence": "high",
+     "contributions": [
+      {
+       "key": "rsi",
+       "weight": 0.175,
+       "score": -0.08059815467871616
+      },
+      {
+       "key": "bollinger",
+       "weight": 0.175,
+       "score": -0.2891549939744116
+      },
+      {
+       "key": "maShort",
+       "weight": 0.075,
+       "score": 0.11549062619036914
+      },
+      {
+       "key": "macd",
+       "weight": 0.075,
+       "score": 0.5505113587436875
+      },
+      {
+       "key": "news",
+       "weight": 0.5,
+       "score": -0.0957340064361231
+      }
+     ]
+    },
+    "1w": {
+     "days": 5,
+     "score": 0.04211494635614283,
+     "direction": "flat",
+     "expectedPct": 0.10799779032255141,
+     "rangePct": [
+      -2.4563599892000383,
+      2.6723555698451413
+     ],
+     "confidence": "low",
+     "contributions": [
+      {
+       "key": "macd",
+       "weight": 0.175,
+       "score": 0.5505113587436875
+      },
+      {
+       "key": "maShort",
+       "weight": 0.175,
+       "score": 0.11549062619036914
+      },
+      {
+       "key": "rsi",
+       "weight": 0.075,
+       "score": -0.08059815467871616
+      },
+      {
+       "key": "bollinger",
+       "weight": 0.075,
+       "score": -0.2891549939744116
+      },
+      {
+       "key": "news",
+       "weight": 0.5,
+       "score": -0.09340782971666499
+      }
+     ]
+    },
+    "1m": {
+     "days": 21,
+     "score": -0.21586793095968593,
+     "direction": "down",
+     "expectedPct": -1.1344657582275015,
+     "rangePct": [
+      -6.389835340842193,
+      4.12090382438719
+     ],
+     "confidence": "high",
+     "contributions": [
+      {
+       "key": "maLong",
+       "weight": 0.21,
+       "score": 0.02711281618114936
+      },
+      {
+       "key": "slope",
+       "weight": 0.21,
+       "score": -0.5834211803721172
+      },
+      {
+       "key": "ma75",
+       "weight": 0.18,
+       "score": -0.3478361848927774
+      },
+      {
+       "key": "news",
+       "weight": 0.4,
+       "score": -0.09108165299720687
+      }
+     ]
+    }
+   }
+  },
+  {
+   "symbol": "IONQ",
+   "asOf": "2026-12-24",
+   "last": 31.020000457763672,
+   "vol20": 0.07145283666289423,
+   "prediction": {
+    "1d": {
+     "days": 1,
+     "score": 0.12702427638199762,
+     "direction": "flat",
+     "expectedPct": 0.9076244872545208,
+     "rangePct": [
+      -6.237659179034902,
+      8.052908153543944
+     ],
+     "confidence": "mid",
+     "contributions": [
+      {
+       "key": "rsi",
+       "weight": 0.175,
+       "score": -0.009299839385804348
+      },
+      {
+       "key": "bollinger",
+       "weight": 0.175,
+       "score": -0.037433746783812394
+      },
+      {
+       "key": "maShort",
+       "weight": 0.075,
+       "score": 0.7865715014352267
+      },
+      {
+       "key": "macd",
+       "weight": 0.075,
+       "score": 0.23118714292763315
+      },
+      {
+       "key": "news",
+       "weight": 0.5,
+       "score": 0.11774151126893213
+      }
+     ]
+    },
+    "1w": {
+     "days": 5,
+     "score": 0.2374276618443128,
+     "direction": "up",
+     "expectedPct": 3.79346247782312,
+     "rangePct": [
+      -12.183877518518955,
+      19.770802474165194
+     ],
+     "confidence": "high",
+     "contributions": [
+      {
+       "key": "macd",
+       "weight": 0.175,
+       "score": 0.23118714292763315
+      },
+      {
+       "key": "maShort",
+       "weight": 0.175,
+       "score": 0.7865715014352267
+      },
+      {
+       "key": "rsi",
+       "weight": 0.075,
+       "score": -0.009299839385804348
+      },
+      {
+       "key": "bollinger",
+       "weight": 0.075,
+       "score": -0.037433746783812394
+      },
+      {
+       "key": "news",
+       "weight": 0.5,
+       "score": 0.1256498360870671
+      }
+     ]
+    },
+    "1m": {
+     "days": 21,
+     "score": -0.2264223257371901,
+     "direction": "down",
+     "expectedPct": -7.413928088222176,
+     "rangePct": [
+      -40.15773135092504,
+      25.329875174480687
+     ],
+     "confidence": "mid",
+     "contributions": [
+      {
+       "key": "maLong",
+       "weight": 0.21,
+       "score": -0.6196323552386143
+      },
+      {
+       "key": "slope",
+       "weight": 0.21,
+       "score": -0.44093609825729085
+      },
+      {
+       "key": "ma75",
+       "weight": 0.18,
+       "score": -0.3173678603618377
+      },
+      {
+       "key": "news",
+       "weight": 0.4,
+       "score": 0.13355816090520203
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
